@@ -1217,7 +1217,7 @@ Each step is a separate commit with a Vercel Preview deployment.
     Requires `SMTP_USER` and `SMTP_PASS` (Google App Password) in Vercel; until
     then the form reports "not accepting messages yet". New optional Site
     Settings fields: contact image, Facebook URL, Instagram URL. The street
-    address is no longer shown (location: Islamabad, Pakistan).
+    address is no longer shown (location: Ghori Town, Islamabad, Pakistan). No map; Facebook/Instagram (Simple Icons, CC0) and LinkedIn shown as small brand icons.
 
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,

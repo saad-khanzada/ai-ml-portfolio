@@ -77,6 +77,7 @@
 
 .infoGrid > li {
   display: grid;
+  align-content: start;
   justify-items: center;
   gap: 0.375rem;
   padding: 1.75rem 1.25rem;
@@ -93,9 +94,10 @@
   width: 2.75rem;
   height: 2.75rem;
   margin-bottom: 0.5rem;
+  border: 1px solid var(--site-border);
   border-radius: 0.75rem;
-  background: #f1f8f4;
-  color: #16834a;
+  background: var(--site-background-warm);
+  color: var(--site-text);
 }
 
 .infoGrid h3,
@@ -109,9 +111,16 @@
 }
 
 .infoGrid p {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
   color: var(--site-text-muted);
   font-size: 0.9375rem;
   overflow-wrap: anywhere;
+}
+
+.infoGrid .secondaryLink {
+  font-size: 0.8125rem;
 }
 
 .infoGrid a {
@@ -140,16 +149,19 @@
 }
 
 .socials a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--site-border);
   border-radius: 999px;
-  color: var(--site-text);
-  font-size: 0.9375rem;
-  text-decoration: none;
+  background: var(--site-surface);
+}
+
+.socials svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 @media (hover: hover) {
@@ -160,24 +172,17 @@
 
   .socials a:hover {
     border-color: var(--site-border-strong);
-    color: #16834a;
+    background: var(--site-background-warm);
   }
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
   .infoGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .infoGrid > li + li {
     border-top: 0;
-  }
-
-  .infoGrid > li:nth-child(n + 3) {
-    border-top: 1px solid var(--site-border);
-  }
-
-  .infoGrid > li:nth-child(even) {
     border-left: 1px solid var(--site-border);
   }
 }
@@ -191,17 +196,5 @@
   .media {
     position: sticky;
     top: 6rem;
-  }
-
-  .infoGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .infoGrid > li:nth-child(n + 3) {
-    border-top: 0;
-  }
-
-  .infoGrid > li + li {
-    border-left: 1px solid var(--site-border);
   }
 }
