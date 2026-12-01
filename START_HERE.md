@@ -1,4 +1,13 @@
-# Portfolio handover — start here
+# Website handover — start here
+
+> **V2 rebrand in progress on branch `rebuild/v2`.** The site is being rebuilt as
+> the business website for **Saad Kabeer, AI Automation Engineer** (primary:
+> lead management automation for marketing agencies; also AI chatbots, WhatsApp
+> automation and custom automation). `main` remains the live V1 until the owner
+> approves the merge. V2 decisions: Home, Services, Work (`/projects`), About
+> (with Experience), Contact; Resources deferred until real resources exist;
+> booking via a hosted Cal.com link stored in Site Settings; no invented clients,
+> results or testimonials. See README "V2 rebrand" for the change log.
 
 Reviewed against V1 source commit `a305766c399fc25ea4999af5d8fe79a82f2be3f5`
 on 2026-09-23. The owner confirmed its Vercel Production deployment was Ready.

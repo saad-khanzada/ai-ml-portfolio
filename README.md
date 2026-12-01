@@ -1183,3 +1183,33 @@ Closeout:
   after creating this local commit.
 - Future content additions and maintenance continue outside the completed
   original 16-phase roadmap.
+
+## V2 rebrand (branch `rebuild/v2`)
+
+Status: in progress; `main` and production are unchanged until the owner approves.
+Each step is a separate commit with a Vercel Preview deployment.
+
+1. Design foundation: V2 tokens, sticky header with Contact button, footer.
+2. Image quality: custom Sanity next/image loader (single encode, no upscaling),
+   16:9 CardImage that never crops diagrams, 2400px screenshot ceiling.
+3. Shared ContentCard system and pill filters.
+4. CMS: `service` type; Site Settings homepage, WhatsApp, booking URL and
+   location fields; project type, decision points, exception handling and
+   limitations; Training experience type. New fields only, so V1 is unaffected.
+5. Homepage: hero with HTML lead-flow diagram, problems, services, process,
+   selected work, reliability, final call to action.
+6. Services page from Sanity, with Available on request labels, process and FAQ.
+7. Work listing and case-study template (project-type labels, new sections).
+8. About with grouped experience; `/experience` 308 redirect; Inter-only
+   typography with sentence-case labels.
+9. Contact: WhatsApp, booking (hidden until a Cal.com URL is saved) and email.
+10. Metadata: no duplicated brand in titles, homepage JSON-LD, Articles naming,
+    sitemap adds `/services` and drops `/experience`.
+
+Content written to Sanity during V2 (owner-supplied values only): WhatsApp
+number and message, contact location, homepage label/headline/supporting text,
+project types (demo, prototype), and five service records.
+
+Owner follow-ups before launch: create and test the Cal.com event, then paste its
+URL into Site Settings; re-export the RAG cover at a higher resolution; review
+the profile introduction, footer tagline and bio wording for V2.

@@ -44,9 +44,14 @@ export async function getPageMetadata({
   const siteName = profile?.siteTitle?.trim() ||
     (profile?.name?.trim() ? profile.name.trim() + ' | AI Automation Engineer' : FALLBACK_TITLE)
 
-  const pageTitle = title?.trim()
+  // Drop stray trailing separators left in CMS titles (e.g. 'Title |').
+  const pageTitle = title?.trim().replace(/[\s|\u2013\u2014-]+$/, '')
+  const brandName = profile?.name?.trim() || 'Saad Kabeer'
+  // CMS SEO titles sometimes already include the brand; avoid repeating it.
   const resolvedTitle = pageTitle
-    ? pageTitle + ' | ' + siteName
+    ? (pageTitle.toLowerCase().includes(brandName.toLowerCase())
+        ? pageTitle
+        : pageTitle + ' | ' + siteName)
     : profile?.seoTitle?.trim() || siteName
 
   const resolvedDescription = description?.trim() ||

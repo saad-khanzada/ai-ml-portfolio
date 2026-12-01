@@ -13,6 +13,7 @@ import {
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {emailHref, safeHttpsUrl, whatsappHref} from '@/lib/contact'
 import {navigationItems} from '@/lib/navigation'
+import {StructuredData} from '@/components/StructuredData'
 
 export async function generateMetadata() {
   return getPageMetadata({path: '/'})
@@ -56,6 +57,7 @@ export default async function Home() {
 
   return (
     <main id="main-content" tabIndex={-1}>
+      <StructuredData profile={profile} />
       <Hero profile={profile} />
       <ProblemsSection />
       <ServicesOverview services={services} servicesPageAvailable={servicesPageAvailable} />

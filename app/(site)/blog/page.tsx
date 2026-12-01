@@ -10,8 +10,8 @@ import styles from './Blog.module.css'
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/blog',
-    title: 'Blog',
-    description: 'Technical articles on AI, machine learning and practical development.',
+    title: 'Articles',
+    description: 'Practical articles on lead handling, follow-up and business automation.',
   })
 }
 
@@ -24,7 +24,7 @@ export default async function BlogPage() {
     if (!(error instanceof CmsFetchError)) throw error
     return (
       <main id="main-content" tabIndex={-1} className="site-container site-section">
-        <SectionHeading as="h1" title="Blog" />
+        <SectionHeading as="h1" eyebrow="Articles" title="Notes on automation" />
         <EmptyState
           title="Articles are temporarily unavailable"
           description="Please try again shortly."
@@ -47,14 +47,19 @@ export default async function BlogPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="site-container site-section">
-      <SectionHeading as="h1" title="Blog" />
+      <SectionHeading
+        as="h1"
+        eyebrow="Articles"
+        title="Notes on automation"
+        description="Practical write-ups on handling leads, follow-ups and the workflows behind them."
+      />
       <div className={styles.listing}>
         {visible.length > 0 ? (
-          <RecentPosts posts={visible} limit={visible.length} contained />
+          <RecentPosts posts={visible} limit={visible.length} contained title="Latest articles" />
         ) : (
           <EmptyState
             title="No articles published yet"
-            description="Technical articles will appear here when published."
+            description="Articles will appear here when published."
           />
         )}
       </div>

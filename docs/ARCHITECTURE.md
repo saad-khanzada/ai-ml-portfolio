@@ -9,7 +9,7 @@ Next.js 16.3.6 App Router, React 19.2.8, TypeScript, Tailwind CSS 4 and CSS
 Modules; Sanity 6.13.0 with next-sanity. npm is the package manager.
 Public pages use Server Components and server-only content helpers. Navbar is
 an interactive client component; Studio configuration is client-side.
-The portfolio has no custom contact-form backend or runtime LLM integration.
+The website has no custom contact-form or booking backend and no runtime LLM integration. Booking links to a hosted Cal.com page; WhatsApp uses wa.me links.
 n8n, Gemini and Supabase belong to the showcased RAG project, not this website's
 content-serving infrastructure.
 
@@ -20,10 +20,14 @@ content-serving infrastructure.
 | `app/layout.tsx`, `app/globals.css` | Root layout/fonts and shared CSS foundations |
 | `app/(site)/layout.tsx` | Public shell; header, footer and content area |
 | `app/(site)/page.tsx`, `components/home/` | Homepage orchestration and sections |
-| `app/(site)/about/`, `experience/`, `contact/` | Profile and professional-information pages |
+| `app/(site)/services/` | Services page driven by Sanity `service` documents |
+| `app/(site)/about/`, `contact/` | About (includes grouped experience) and Contact; `/experience` redirects to `/about#experience` |
 | `app/(site)/projects/`, `blog/` | Listings and dynamic `[slug]` detail routes; local CSS and not-found views |
 | `app/studio/[[...tool]]/page.tsx` | Embedded Studio, outside the public shell |
-| `components/ProjectCard.*`, `ProfileImage.*` | Shared project cards and portrait presentation |
+| `components/ProjectCard.tsx`, `components/ui/ContentCard.*`, `components/ui/CardImage.*` | Shared card system and 16:9 card images |
+| `components/ContactActions.*`, `lib/contact.ts` | WhatsApp / booking / email buttons and safe link builders |
+| `components/StructuredData.tsx` | Homepage JSON-LD (Person, ProfessionalService) |
+| `components/ProfileImage.*` | Portrait presentation |
 | `components/content/` | Portable Text, code blocks and shared content images |
 | `components/ui/`, `components/info/` | UI primitives, information styling and CMS-unavailable UI |
 | `lib/navigation.ts` | Enabled public navigation |
@@ -33,7 +37,7 @@ content-serving infrastructure.
 | `sanity/constants.ts`, `sanity/structure.ts`, `sanity.config.ts` | Profile singleton identity and Studio configuration |
 | `sanity/env.ts`, `sanity/lib/client.ts` | Public CMS configuration/client |
 | `sanity/lib/queries.ts`, `content.ts`, `fetch.ts` | GROQ queries, typed helpers and published fetch boundary |
-| `sanity/lib/image.ts` | Sanity image URLs and transformations |
+| `sanity/lib/image.ts`, `sanity/lib/imageLoader.ts` | Sanity image URLs, cropped dimensions and the custom next/image loader |
 | `sanity/schema.json`, `types/sanity.generated.ts` | Generated schema snapshot and query types; not CMS backups |
 | `sanity.cli.ts` | Schema/TypeGen configuration |
 | `next.config.ts` | Image-origin restriction and response headers |

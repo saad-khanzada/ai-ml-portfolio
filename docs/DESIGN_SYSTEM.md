@@ -1,84 +1,79 @@
 # Design system
 
-Current visual baseline: Premium Editorial AI, light ivory, charcoal and restrained
-teal/gold. The source of exact behavior is the shared CSS plus component/route CSS
-Modules. This guide explains the rules; approved redesigns can supersede them.
+Current visual baseline: **V2, precise editorial minimalism** (light theme). This
+supersedes the V1 "Premium Editorial AI" ivory/teal/gold baseline. The source of
+exact behavior is `app/globals.css` plus component/route CSS Modules.
 
 ## Foundations
 
-Tokens live inside `.site-shell` in `app/globals.css`, so portfolio styling stays
+Tokens live inside `.site-shell` in `app/globals.css`, so website styling stays
 separate from Studio.
 
-| Token | Value |
+| Token | Value | Use |
+| --- | --- | --- |
+| `--site-background` / `--site-background-warm` | `#ffffff` / `#f7f6f2` | Page, alternating sections and image mats |
+| `--site-text` / `--site-text-muted` / `--site-text-subtle` | `#16181d` / `#4f545c` / `#6b7078` | Headings, body, meta |
+| `--site-border` / `--site-border-strong` | `#e6e4de` / `#cfccc4` | Hairlines, hover and inputs |
+| `--site-accent` / `-hover` / `-tint` | `#1f5f57` / `#174842` / `#eaf2ef` | Labels, focus, active filters |
+| `--site-ink` / `--site-ink-hover` | `#16181d` / `#2b2f36` | Primary buttons and the final dark band |
+| `--site-review` / `--site-review-tint` | `#8a5a12` / `#fbf2e2` | Only for "held for review" states |
+
+Typography follows a clean single-family system (reference: blog.qoder.com):
+Inter for all text (`--site-font-body` and `--site-font-display`), Geist Mono for
+code only. Headings use weight 500, tight tracking (about -0.03em) and balanced
+wrapping; paragraphs use `text-wrap: pretty`. Labels are sentence case, 0.875rem,
+accent colour. Avoid weights above 500, uppercase tracked labels and extra fonts.
+
+| Role | Size |
 | --- | --- |
-| Background / surface / muted surface | `#f7f5ef` / `#ffffff` / `#eeece5` |
-| Text / muted text | `#202b30` / `#576369` |
-| Accent / accent hover | `#24665e` / `#194c46` |
-| Gold / border / focus | `#946b2d` / `#d8dcd5` / `#24665e` |
+| Page / hero H1 (`.site-heading-lg`) | `clamp(2.25rem, 4.6vw, 3.5rem)`, line height 1.1 |
+| Section H2 (`.site-heading-md`) | `clamp(1.625rem, 2.8vw, 2.25rem)` |
+| Card titles | 1.25rem, line height 1.4 |
+| Body | 1rem, line height 1.65 |
 
-Geist Sans is used for public text; Geist Mono for code. Base text is 1rem with
-1.65 line height. Shared headings use weight 600, line height 1.12 and tracking
--0.035em. Large headings scale from 2.5rem to 4.75rem; medium from 1.875rem to
-3rem. Individual editorial pages have their own typography overrides.
-
-Container maximum: 75rem. Horizontal allowance: 2.5rem total, increasing to 4rem
-at 48rem viewport width. Section vertical padding uses clamp(3.5rem, 7vw, 6.5rem).
-Shared copy is capped at 65ch. Buttons have a 2.75rem minimum height and 0.5rem
-radius; base cards use 0.75rem radius, subtle border and shadow.
+Container maximum 72rem with 2.5rem total gutter (4rem from 48rem). Section
+padding `clamp(4rem, 8vw, 7rem)`; `.site-section-warm` alternates backgrounds.
+Buttons are pills with a 2.875rem minimum height. Cards use a 0.875rem radius,
+1px border and no shadow.
 
 ## Layout and interaction rules
 
-- Use existing buttons, headings, cards, badges and empty states. Preserve visible
-  focus, semantic headings and keyboard operation.
-- Public desktop navigation starts at 75rem. Narrow layouts use the mobile Menu;
-  do not assume common framework breakpoint defaults match this implementation.
-- Homepage featured project cards and archive listing cards are distinct variants.
-  Archives use one column below 64rem and two from 64rem. Listing thumbnails are
-  16:10; narrow layouts omit summary/technology details. At 40rem and above the
-  summary is limited to two lines. Titles remain complete.
-- Stretched card title links provide one keyboard stop. Secondary interactive
-  controls must not overlap that link target.
-- Case-study prose is centered within a 44rem column; wider images are intentional.
-  Blog prose also uses a centered 44rem column with left-aligned body copy.
-- Optional content disappears cleanly. Empty blog and hidden resume are accepted
-  launch behavior, not missing UI to fill with placeholder content.
+- Header: sticky, wordmark left, Home / Services / Work / About, Contact as the
+  pill button. Desktop navigation from 64rem; below that the `<details>` menu.
+  `lib/navigation.ts` controls items; `available: false` shows an item without a link.
+- Shared section header: `SectionHeading` (eyebrow label, heading, description).
+- Card system: `components/ui/ContentCard` for projects and articles (a resource
+  variant can be added later). Anatomy: 16:9 image with optional chip, label,
+  title, 3-line description, up to three tags (+N), action text. One stretched
+  link per card; secondary controls must not overlap it.
+- Card grid: `.site-card-grid` (1 / 2 / 3 columns at 0 / 48rem / 64rem).
+- Filters: server-rendered pill links (`?category=`), horizontally scrollable.
+- Contact options: `components/ContactActions` (WhatsApp, booking, email). The
+  booking button appears only when Site Settings has a booking URL.
+- Optional content disappears cleanly; never add placeholder content.
 
 ## Image contracts
 
-- Portrait: 4:5 crop with saved Sanity crop/hotspot. Homepage width caps are
-  14rem mobile, 16rem tablet and 20rem desktop; hero image is preloaded.
-- Detail cover: distinct 16:9 presentation requested at 1440 x 810.
-- Project screenshots and Project/Blog body images use the shared screenshot
-  presentation through ContentImage/RichText. Saved crop is respected; display
-  sizing adds no further crop or stretching.
-- Display sizes: Auto, Compact (28rem), Standard (42rem), Wide (56rem). Auto uses
-  orientation-based width caps: tall 22rem, portrait 26rem, square 36rem,
-  landscape 56rem. Native width and available space also constrain the figure.
-- Screenshot preview sizing additionally bounds proportional height to 26rem
-  on mobile and 32rem on desktop. Captions align with the displayed figure.
-- View full image opens the saved composition in a new tab; it does not promise
-  the uncropped source or restore detail absent from low-resolution uploads.
-- Missing/invalid references and unusable alt text must not create broken images.
-  Portrait may use the profile name as its alt fallback.
+- All Sanity images go through `sanity/lib/imageLoader.ts` (custom next/image
+  loader): one encode at Sanity (`fit=max`, `auto=format`, q85–90), never wider
+  than the source or saved crop. Do not reintroduce `/_next/image` for Sanity.
+- `CardImage`: 16:9 frame; images within 10% of 16:9 fill it, others are shown
+  whole on the warm mat so diagrams are never cropped.
+- Portrait: 4:5 crop with saved crop/hotspot.
+- Detail cover: 16:9 requested up to 1920x1080 within the source limit.
+- Screenshots (ContentImage `projectScreenshot`): Auto/Compact/Standard/Wide sizes
+  as before, requested up to 2400px for high-density screens; "View full image"
+  opens the saved composition.
+- Upload guidance: screenshots at 2x (2000px+ wide) as PNG. The site cannot
+  restore detail missing from low-resolution uploads.
 
 ## Motion
 
-Existing motion is CSS color/background/border feedback, generally 150–180ms
-with ease-out, enabled for appropriate hover/reduced-motion conditions. There
-is no animation library in the reviewed package dependencies. Reduced-motion
-rules disable animations/transitions and restore automatic scrolling.
-
-For requested advanced animation, keep content readable without animation,
-preserve focus and reduced-motion behavior, and check mobile layout/performance.
-Do not add scroll interception, entrance effects or a new library incidentally
-while implementing an unrelated change.
+CSS colour/border transitions only (150ms ease-out) when hover is supported and
+reduced motion is not requested. No entrance animations, scroll effects or
+animation libraries.
 
 ## Visual evidence and verification
 
-The owner accepted V1 desktop/mobile layouts, keyboard navigation and 200% zoom.
-No dedicated visual-reference screenshot set is included in this handover yet.
-Before a visual change, capture relevant desktop/mobile before views and record
-URL, viewport, date and source checkpoint. CMS content may differ at the same
-Git checkpoint. Avoid account dashboards and private editor content in shared
-screenshots. Compare the affected after views, including long titles, absent
-optional fields and related shared-component callers.
+Before visual changes, capture desktop (1440) and mobile (390) screenshots.
+Check one H1 per page, no horizontal overflow, visible focus and 200% zoom.
