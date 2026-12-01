@@ -1202,9 +1202,10 @@ Each step is a separate commit with a Vercel Preview deployment.
 7. Work listing and case-study template (project-type labels, new sections).
 8. About with grouped experience; `/experience` 308 redirect; Inter-only
    typography with sentence-case labels. Later refined into a brand
-   introduction: focus, approach (three small visuals), condensed practical
-   experience and grouped business tools. Education, certifications, dated job
-   history and research-only tools are no longer rendered (Sanity data kept).
+   introduction with owner-approved copy: intro (third-person, We/Our voice),
+   three approach principles with icons, two relevant experience entries and a
+   contact prompt. Bio, education, certifications, teaching and skills are no
+   longer rendered on About (Sanity data kept).
 9. Contact: WhatsApp, booking (hidden until a Cal.com URL is saved) and email.
 10. Metadata: no duplicated brand in titles, homepage JSON-LD, Articles naming,
     sitemap adds `/services` and drops `/experience`.
