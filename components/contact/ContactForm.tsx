@@ -17,14 +17,13 @@ type Status =
   | {state: 'error'; message: string}
 
 type ContactFormProps = {
-  inquiryTypes: string[]
   fallbackEmail: string | null
   whatsappHref: string | null
 }
 
-const FIELD_ORDER: ContactField[] = ['name', 'email', 'phone', 'inquiryType', 'message']
+const FIELD_ORDER: ContactField[] = ['name', 'email', 'phone', 'message']
 
-export function ContactForm({inquiryTypes, fallbackEmail, whatsappHref}: ContactFormProps) {
+export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
   const [status, setStatus] = useState<Status>({state: 'idle'})
   const [errors, setErrors] = useState<ContactErrors>({})
   const startedAt = useRef(0)
@@ -143,42 +142,28 @@ export function ContactForm({inquiryTypes, fallbackEmail, whatsappHref}: Contact
 
   return (
     <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate aria-busy={submitting}>
-      <div className={styles.row}>
-        <div className={styles.field}>
-          <label htmlFor="contact-name">Name <span className={styles.required} aria-hidden="true">*</span></label>
-          <input {...fieldProps('name')} type="text" autoComplete="name" required maxLength={CONTACT_LIMITS.name.max} placeholder="Your name" />
-          {errorText('name')}
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="contact-email">Email <span className={styles.required} aria-hidden="true">*</span></label>
-          <input {...fieldProps('email')} type="email" autoComplete="email" inputMode="email" required maxLength={CONTACT_LIMITS.email.max} placeholder="you@company.com" />
-          {errorText('email')}
-        </div>
+      <div className={styles.field}>
+        <label htmlFor="contact-name">Your name <span className={styles.required} aria-hidden="true">*</span></label>
+        <input {...fieldProps('name')} type="text" autoComplete="name" required maxLength={CONTACT_LIMITS.name.max} placeholder="Name" />
+        {errorText('name')}
       </div>
 
-      <div className={styles.row}>
-        <div className={styles.field}>
-          <label htmlFor="contact-phone">Phone <span className={styles.optional}>(optional)</span></label>
-          <input {...fieldProps('phone')} type="tel" autoComplete="tel" inputMode="tel" maxLength={CONTACT_LIMITS.phone.max} placeholder="+92 300 1234567" />
-          {errorText('phone')}
-        </div>
-        {inquiryTypes.length > 0 && (
-          <div className={styles.field}>
-            <label htmlFor="contact-inquiryType">What can we help with? <span className={styles.optional}>(optional)</span></label>
-            <select {...fieldProps('inquiryType')} defaultValue="">
-              <option value="">Choose a topic</option>
-              {inquiryTypes.map((type) => <option key={type} value={type}>{type}</option>)}
-              <option value="Something else">Something else</option>
-            </select>
-            {errorText('inquiryType')}
-          </div>
-        )}
+      <div className={styles.field}>
+        <label htmlFor="contact-email">Email <span className={styles.required} aria-hidden="true">*</span></label>
+        <input {...fieldProps('email')} type="email" autoComplete="email" inputMode="email" required maxLength={CONTACT_LIMITS.email.max} placeholder="you@company.com" />
+        {errorText('email')}
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="contact-phone">Phone number <span className={styles.optional}>(optional)</span></label>
+        <input {...fieldProps('phone')} type="tel" autoComplete="tel" inputMode="tel" maxLength={CONTACT_LIMITS.phone.max} placeholder="+92 300 1234567" />
+        {errorText('phone')}
       </div>
 
       <div className={styles.field}>
         <label htmlFor="contact-message">Message <span className={styles.required} aria-hidden="true">*</span></label>
         <textarea {...fieldProps('message')} rows={5} required maxLength={CONTACT_LIMITS.message.max}
-          placeholder="Tell us how inquiries reach you today and where they get stuck." />
+          placeholder="How can we help?" />
         {errorText('message')}
       </div>
 
@@ -187,8 +172,6 @@ export function ContactForm({inquiryTypes, fallbackEmail, whatsappHref}: Contact
         <label htmlFor="contact-website">Website</label>
         <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-
-      <p className={styles.note}><span aria-hidden="true">*</span> Required. We only use your details to reply to your inquiry.</p>
 
       <button type="submit" className={'site-button site-button-primary ' + styles.submit} disabled={submitting}>
         {submitting ? 'Sending…' : 'Send message'}

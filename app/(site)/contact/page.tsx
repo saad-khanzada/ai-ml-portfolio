@@ -2,7 +2,7 @@ import Image from 'next/image'
 import type {Metadata} from 'next'
 import type {ReactNode} from 'react'
 import {getPageMetadata} from '@/lib/metadata'
-import {getProfile, getServices} from '@/sanity/lib/content'
+import {getProfile} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {getImageUrl} from '@/sanity/lib/image'
 import {safeContentUrl} from '@/components/content/RichText'
@@ -27,18 +27,11 @@ const PLACEHOLDER_IMAGE = '/images/contact-placeholder.webp'
 
 export default async function ContactPage() {
   let profile: Awaited<ReturnType<typeof getProfile>>
-  let services: Awaited<ReturnType<typeof getServices>> = []
   try {
     profile = await getProfile()
   } catch (error) {
     if (!(error instanceof CmsFetchError)) throw error
     return <CmsUnavailable title="Contact" href="/contact" />
-  }
-  try {
-    services = await getServices()
-  } catch (error) {
-    // The form still works without the optional topic list.
-    if (!(error instanceof CmsFetchError)) throw error
   }
 
   const whatsapp = whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage)
@@ -46,9 +39,6 @@ export default async function ContactPage() {
   const booking = safeHttpsUrl(profile?.bookingUrl)
   const email = profile?.email?.trim() || null
   const mail = emailHref(email)
-  const inquiryTypes = services
-    .map((service) => service.title?.trim())
-    .filter((title): title is string => Boolean(title))
 
   const imageAlt = profile?.contactImage?.alt?.trim()
   const cmsImage = imageAlt
@@ -90,14 +80,12 @@ export default async function ContactPage() {
 
         <div className={styles.main}>
           <header className={styles.header}>
-            <p className="site-label">Contact</p>
-            <h1 className="site-heading site-heading-lg">Let&apos;s talk about your business</h1>
+            <h1 className={'site-heading ' + styles.title}>Let&apos;s talk about your business</h1>
             <p className={styles.intro}>
-              Tell us how inquiries reach you today and what tends to slip through. We will reply
-              with practical next steps.
+              Tell us a little about your inquiry and we will get back to you soon.
             </p>
           </header>
-          <ContactForm inquiryTypes={inquiryTypes} fallbackEmail={email} whatsappHref={whatsapp} />
+          <ContactForm fallbackEmail={email} whatsappHref={whatsapp} />
         </div>
       </div>
 
