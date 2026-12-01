@@ -7,7 +7,7 @@
 
 type LoaderArgs = {src: string; width: number; quality?: number}
 
-const DEFAULT_QUALITY = 85
+const DEFAULT_QUALITY = 80
 
 export default function sanityImageLoader({src, width, quality}: LoaderArgs): string {
   let url: URL

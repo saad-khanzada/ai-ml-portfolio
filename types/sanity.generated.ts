@@ -129,6 +129,7 @@ export type ArticleBody = Array<
       _key: string;
     } & ContentImage)
   | {
+      kind?: "code" | "command" | "prompt" | "config";
       language?: string;
       filename?: string;
       code?: string;

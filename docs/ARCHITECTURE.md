@@ -23,7 +23,8 @@ content-serving infrastructure.
 | `app/(site)/services/` | Services page driven by Sanity `service` documents |
 | `app/(site)/about/`, `contact/` | About (brand introduction: intro, approach principles, two experience entries, contact prompt; bio, education, certifications and skills are not rendered) and Contact; `/experience` redirects to `/about#experience` |
 | `app/(site)/projects/`, `articles/` | Work and Insights listings with dynamic `[slug]` detail routes; local CSS and not-found views. `/blog` URLs redirect to `/articles` (next.config.ts) |
-| `components/articles/`, `lib/articles.ts` | Article cards, article body renderer (tables, code, YouTube, dividers) and helpers (reading time, headings/TOC, YouTube IDs) |
+| `components/articles/`, `lib/articles.ts` | Article cards, article body renderer (tables, code with Copy, prompts, click-to-load YouTube, dividers), contents tracker, social links and helpers (reading time, headings/TOC, YouTube IDs) |
+| `components/icons/BrandIcons.tsx`, `lib/clipboard.ts` | Shared brand icons (Contact page and articles) and the clipboard helper |
 | `app/api/draft-mode/`, `sanity/lib/preview.ts`, `sanity/presentation/`, `components/preview/` | Signed draft preview (Presentation tool), draft-aware article reads and the preview banner |
 | `app/api/revalidate/route.ts` | Signed Sanity webhook that expires the `articles` cache tag and article paths |
 | `app/studio/[[...tool]]/page.tsx` | Embedded Studio, outside the public shell |

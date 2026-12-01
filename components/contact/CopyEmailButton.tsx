@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
+import {copyText} from '@/lib/clipboard'
 import styles from './CopyEmailButton.module.css'
 
 /** Copies the business email address and briefly confirms it. */
@@ -13,26 +14,7 @@ export function CopyEmailButton({email}: {email: string}) {
   }, [])
 
   async function copy() {
-    let ok = false
-    try {
-      await navigator.clipboard.writeText(email)
-      ok = true
-    } catch {
-      // Fallback for browsers without the async clipboard API.
-      const field = document.createElement('textarea')
-      field.value = email
-      field.setAttribute('readonly', '')
-      field.style.position = 'absolute'
-      field.style.left = '-9999px'
-      document.body.appendChild(field)
-      field.select()
-      try {
-        ok = document.execCommand('copy')
-      } catch {
-        ok = false
-      }
-      document.body.removeChild(field)
-    }
+    const ok = await copyText(email)
     setState(ok ? 'copied' : 'failed')
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => setState('idle'), 2000)

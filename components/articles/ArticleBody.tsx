@@ -5,6 +5,8 @@ import type {ArticleBody as ArticleBodyValue, ContentImage as ImageValue} from '
 import {ContentImage} from '@/components/content/ContentImage'
 import {safeContentUrl} from '@/components/content/RichText'
 import {codeLanguage, youtubeId, type ArticleHeading} from '@/lib/articles'
+import {CopyCodeButton} from './CopyCodeButton'
+import {YouTubeEmbed} from './YouTubeEmbed'
 import styles from './ArticleBody.module.css'
 
 type Member = ArticleBodyValue[number]
@@ -12,19 +14,31 @@ type CodeValue = Extract<Member, {_type: 'codeBlock'}>
 type TableValue = Extract<Member, {_type: 'table'}>
 type YouTubeValue = Extract<Member, {_type: 'youtube'}>
 
+const KIND_LABELS: Record<string, string> = {command: 'Command', prompt: 'Prompt', config: 'Configuration'}
+
 function CodeBlock({value}: {value: CodeValue}) {
   const code = value.code ?? ''
   if (!code.trim()) return null
-  const language = codeLanguage(value.language)
-  // sugar-high escapes the source and returns highlighted spans (server-side only).
-  const html = highlight(code, language ? {lang: language as LanguageName} : undefined)
-  const label = [value.filename?.trim(), value.language?.trim()].filter(Boolean).join(' · ')
+  const kind = value.kind && KIND_LABELS[value.kind] ? value.kind : 'code'
+  const kindLabel = KIND_LABELS[kind] ?? 'Code'
+  const prompt = kind === 'prompt'
+  const language = prompt ? null : codeLanguage(value.language) ?? (kind === 'command' ? 'shell' : null)
+  const label = [value.filename?.trim(), prompt ? null : value.language?.trim()].filter(Boolean).join(' · ') || kindLabel
   return (
-    <figure className={styles.code}>
-      {label && <figcaption>{label}</figcaption>}
-      <pre tabIndex={0} aria-label={value.filename?.trim() || 'Code example'}>
-        <code dangerouslySetInnerHTML={{__html: html}} />
-      </pre>
+    <figure className={styles.code} data-kind={kind}>
+      <figcaption className={styles.codeHeader}>
+        <span>{label}</span>
+        <CopyCodeButton text={code} label={kindLabel} />
+      </figcaption>
+      {prompt ? (
+        // Prompts are prose: wrapped plain text, no syntax colours.
+        <pre className={styles.prompt} tabIndex={0} aria-label={value.filename?.trim() || 'Prompt'}>{code}</pre>
+      ) : (
+        <pre tabIndex={0} aria-label={value.filename?.trim() || kindLabel + ' example'}>
+          {/* sugar-high escapes the source and returns highlighted spans (server-side only). */}
+          <code dangerouslySetInnerHTML={{__html: highlight(code, language ? {lang: language as LanguageName} : undefined)}} />
+        </pre>
+      )}
     </figure>
   )
 }
@@ -63,14 +77,7 @@ function YouTube({value}: {value: YouTubeValue}) {
   return (
     <figure className={styles.video}>
       <div className={styles.videoFrame}>
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}`}
-          title={title}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        <YouTubeEmbed id={id} title={title} />
       </div>
       {value.caption?.trim() && <figcaption>{value.caption.trim()}</figcaption>}
     </figure>

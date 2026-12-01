@@ -54,14 +54,31 @@ export const articleBody = defineType({
     defineArrayMember({type: 'contentImage'}),
     defineArrayMember({
       name: 'codeBlock',
-      title: 'Code block',
+      title: 'Code / prompt block',
       type: 'object',
       fields: [
+        defineField({
+          name: 'kind',
+          title: 'Kind',
+          type: 'string',
+          description: 'Every block gets a Copy button. Prompts are shown as wrapped plain text.',
+          options: {
+            list: [
+              {title: 'Code', value: 'code'},
+              {title: 'Command', value: 'command'},
+              {title: 'Prompt', value: 'prompt'},
+              {title: 'Configuration', value: 'config'},
+            ],
+            layout: 'radio',
+            direction: 'horizontal',
+          },
+          initialValue: 'code',
+        }),
         defineField({
           name: 'language',
           title: 'Language',
           type: 'string',
-          description: 'Optional, e.g. javascript, python, json, bash.',
+          description: 'Optional, e.g. javascript, python, json, bash. Not needed for prompts.',
         }),
         defineField({name: 'filename', title: 'Filename', type: 'string'}),
         defineField({
@@ -75,9 +92,11 @@ export const articleBody = defineType({
         }),
       ],
       preview: {
-        select: {filename: 'filename', language: 'language'},
-        prepare({filename, language}) {
-          return {title: filename || 'Code block', subtitle: language || 'Plain text'}
+        select: {filename: 'filename', language: 'language', kind: 'kind'},
+        prepare({filename, language, kind}) {
+          const titles: Record<string, string> = {command: 'Command', prompt: 'Prompt', config: 'Configuration'}
+          const kindTitle = titles[kind as string] || 'Code'
+          return {title: filename || kindTitle + ' block', subtitle: [kindTitle, language].filter(Boolean).join(' · ')}
         },
       },
     }),

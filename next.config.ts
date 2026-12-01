@@ -42,7 +42,8 @@ const nextConfig: NextConfig = {
     // Sanity's CDN performs resizing and format selection (see the loader).
     loader: 'custom',
     loaderFile: './sanity/lib/imageLoader.ts',
-    qualities: [80, 85, 90],
+    // 75 for covers and cards, 80 for screenshots and diagrams (keeps text sharp).
+    qualities: [75, 80],
     remotePatterns: [
       {
         protocol: 'https',

@@ -1236,6 +1236,19 @@ Each step is a separate commit with a Vercel Preview deployment.
     `SANITY_REVALIDATE_SECRET`); without it, published changes appear within
     about 60 seconds. Six initial categories were created in Sanity.
 
+13. Article reading layout and performance pass: three-column article page from
+    75rem (sticky contents with the current section highlighted, the article at
+    44rem, sticky "Connect with us" links using the shared brand icons in
+    `components/icons/BrandIcons.tsx`); contents plus article from 64rem; one
+    column with a collapsible contents box below that. Code blocks gain a Copy
+    button and an optional Kind (Code, Command, Prompt, Configuration); prompts
+    render as wrapped plain text. YouTube embeds load only after the reader
+    presses play. Image quality is 75 for covers and cards and 80 for screenshots,
+    the article cover is sized to its column, and the code font is no longer
+    preloaded on every page. Lighthouse mobile (local): home 95 to 98, Insights
+    93, article 89-94 (same range as before), CLS 0; accessibility 100 after a
+    small contrast fix in the home diagram.
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.

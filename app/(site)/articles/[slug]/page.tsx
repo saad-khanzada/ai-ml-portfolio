@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {getDetailMetadata, SITE_ORIGIN} from '@/lib/metadata'
-import {getArticleBySlug} from '@/sanity/lib/content'
+import {getArticleBySlug, getProfile} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {getImageUrl} from '@/sanity/lib/image'
 import {contentDate} from '@/lib/contentDate'
@@ -15,6 +15,8 @@ import {
 import {ContentImage} from '@/components/content/ContentImage'
 import {ArticleBody} from '@/components/articles/ArticleBody'
 import {ArticleCard} from '@/components/articles/ArticleCard'
+import {ArticleSocial} from '@/components/articles/ArticleSocial'
+import {TocTracker} from '@/components/articles/TocTracker'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import {EmptyState} from '@/components/ui/EmptyState'
 import styles from './Article.module.css'
@@ -41,14 +43,14 @@ function TableOfContents({headings, variant}: {headings: ArticleHeading[]; varia
   )
   if (variant === 'inline') {
     return (
-      <details className={styles.tocInline}>
+      <details className={styles.tocInline} data-article-toc="">
         <summary>On this page</summary>
         {list}
       </details>
     )
   }
   return (
-    <nav className={styles.tocAside} aria-label="On this page">
+    <nav className={styles.tocAside} aria-label="On this page" data-article-toc="">
       <p className={styles.tocTitle}>On this page</p>
       {list}
     </nav>
@@ -75,6 +77,9 @@ export default async function ArticlePage({params}: PageProps) {
   }
 
   if (!article || !article.title?.trim()) notFound()
+
+  // Social links come from Site Settings (shared cached request with the layout).
+  const profile = await getProfile().catch(() => null)
 
   const title = article.title.trim()
   const published = contentDate(article.publishedAt, true)
@@ -119,62 +124,74 @@ export default async function ArticlePage({params}: PageProps) {
         dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, '\\u003c')}}
       />
 
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <ol>
-          <li><Link href="/">Home</Link></li>
-          <li><Link href="/articles">Insights</Link></li>
-          {category?.slug && (
-            <li><Link href={'/articles?category=' + encodeURIComponent(category.slug)}>{category.title}</Link></li>
-          )}
-        </ol>
-      </nav>
+      <div className={styles.grid} data-toc={showToc ? 'true' : undefined}>
+        {showToc && <TableOfContents headings={headings} variant="aside" />}
 
-      <article className={styles.article}>
-        <header className={styles.header}>
-          {category && <p className="site-label">{category.title}</p>}
-          <h1 className={'site-heading ' + styles.title}>{title}</h1>
-          {article.excerpt?.trim() && <p className={styles.excerpt}>{article.excerpt.trim()}</p>}
-          <p className={styles.meta}>
-            <span className={styles.author}>{author}</span>
-            {published && <span>Published <time dateTime={published.dateTime}>{published.label}</time></span>}
-            {updated && <span>Updated <time dateTime={updated.dateTime}>{updated.label}</time></span>}
-            {minutes && <span>{minutes} min read</span>}
-          </p>
-        </header>
+        <div className={styles.main}>
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            <ol>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/articles">Insights</Link></li>
+              {category?.slug && (
+                <li><Link href={'/articles?category=' + encodeURIComponent(category.slug)}>{category.title}</Link></li>
+              )}
+            </ol>
+          </nav>
 
-        <div className={styles.cover}>
-          <ContentImage image={article.coverImage} variant="cover" preload />
-        </div>
-
-        <div className={styles.layout} data-toc={showToc ? 'true' : undefined}>
-          <div className={styles.content}>
-            {showToc && <TableOfContents headings={headings} variant="inline" />}
-            <ArticleBody value={article.body} headings={headings} />
-
-            {tags.length > 0 && (
-              <ul className={styles.tags} aria-label="Tags">
-                {tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-            )}
-
-            {relatedProject && (
-              <p className={styles.relatedProject}>
-                Related work:{' '}
-                <Link href={'/projects/' + relatedProject.slug}>{relatedProject.title}</Link>
+          <article>
+            <header className={styles.header}>
+              {category && <p className="site-label">{category.title}</p>}
+              <h1 className={'site-heading ' + styles.title}>{title}</h1>
+              {article.excerpt?.trim() && <p className={styles.excerpt}>{article.excerpt.trim()}</p>}
+              <p className={styles.meta}>
+                <span className={styles.author}>{author}</span>
+                {published && <span>Published <time dateTime={published.dateTime}>{published.label}</time></span>}
+                {updated && <span>Updated <time dateTime={updated.dateTime}>{updated.label}</time></span>}
+                {minutes && <span>{minutes} min read</span>}
               </p>
-            )}
+            </header>
 
-            <aside className={styles.cta} aria-labelledby="article-cta-heading">
-              <h2 id="article-cta-heading">Working through a similar process?</h2>
-              <p>Tell us how inquiries and follow-ups are handled today, and we will suggest what could be made more dependable.</p>
-              <Link className="site-text-link" href="/contact">
-                Talk to us <span aria-hidden="true">{'→'}</span>
-              </Link>
-            </aside>
-          </div>
-          {showToc && <TableOfContents headings={headings} variant="aside" />}
+            <div className={styles.cover}>
+              <ContentImage image={article.coverImage} variant="cover" preload
+                sizes="(min-width: 64rem) 44rem, calc(100vw - 2.5rem)" />
+            </div>
+
+            <div className={styles.content}>
+              {showToc && <TableOfContents headings={headings} variant="inline" />}
+              <ArticleBody value={article.body} headings={headings} />
+
+              {tags.length > 0 && (
+                <ul className={styles.tags} aria-label="Tags">
+                  {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              )}
+
+              {relatedProject && (
+                <p className={styles.relatedProject}>
+                  Related work:{' '}
+                  <Link href={'/projects/' + relatedProject.slug}>{relatedProject.title}</Link>
+                </p>
+              )}
+
+              <div className={styles.socialInline}>
+                <ArticleSocial profile={profile} variant="inline" />
+              </div>
+
+              <aside className={styles.cta} aria-labelledby="article-cta-heading">
+                <h2 id="article-cta-heading">Working through a similar process?</h2>
+                <p>Tell us how inquiries and follow-ups are handled today, and we will suggest what could be made more dependable.</p>
+                <Link className="site-text-link" href="/contact">
+                  Talk to us <span aria-hidden="true">{'\u2192'}</span>
+                </Link>
+              </aside>
+            </div>
+          </article>
         </div>
-      </article>
+
+        <div className={styles.socialAside}>
+          <ArticleSocial profile={profile} variant="aside" />
+        </div>
+      </div>
 
       {(previous || next) && (
         <nav className={styles.pager} aria-label="More articles">
@@ -203,6 +220,7 @@ export default async function ArticlePage({params}: PageProps) {
           </ul>
         </section>
       )}
+      {showToc && <TocTracker ids={headings.map((heading) => heading.id)} />}
     </main>
   )
 }

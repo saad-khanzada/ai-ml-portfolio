@@ -48,9 +48,12 @@ export function ContentImage({
   image,
   preload = false,
   variant = 'natural',
+  sizes,
 }: {
   image: ImageValue | null | undefined
   preload?: boolean
+  /** Overrides the default responsive sizes, e.g. for a narrower column. */
+  sizes?: string
   variant?: 'natural' | 'cover' | 'projectScreenshot'
 }) {
   const screenshot = variant === 'projectScreenshot'
@@ -111,11 +114,12 @@ export function ContentImage({
         alt={presentation.alt}
         width={presentation.width}
         height={presentation.height}
-        sizes={screenshot
+        sizes={sizes ?? (screenshot
           ? '(min-width: 1024px) ' + desktopWidth + 'px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2.5rem)'
-          : '(min-width: 960px) 896px, 100vw'}
+          : '(min-width: 960px) 896px, 100vw')}
         preload={preload}
-        quality={90}
+        // Screenshots and diagrams keep a little more detail for legible text.
+        quality={screenshot ? 80 : 75}
         className={styles.image}
       />
       {(caption || screenshot) && (

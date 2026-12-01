@@ -79,6 +79,11 @@
   background: var(--site-review-tint);
 }
 
+/* The subtle grey falls just short of 4.5:1 on the amber tint; use the muted tone. */
+.card[data-tone='review'] .detail {
+  color: var(--site-text-muted);
+}
+
 .icon {
   display: grid;
   flex: 0 0 auto;

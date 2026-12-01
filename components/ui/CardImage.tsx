@@ -37,7 +37,7 @@ export function CardImage({image, sizes, chip, preload = false}: CardImageProps)
         width={dimensions.width}
         height={dimensions.height}
         sizes={sizes}
-        quality={90}
+        quality={75}
         preload={preload}
       />
       {chip?.trim() && <span className={styles.chip}>{chip.trim()}</span>}
