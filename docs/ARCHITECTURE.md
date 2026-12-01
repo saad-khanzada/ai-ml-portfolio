@@ -22,7 +22,10 @@ content-serving infrastructure.
 | `app/(site)/page.tsx`, `components/home/` | Homepage orchestration and sections |
 | `app/(site)/services/` | Services page driven by Sanity `service` documents |
 | `app/(site)/about/`, `contact/` | About (brand introduction: intro, approach principles, two experience entries, contact prompt; bio, education, certifications and skills are not rendered) and Contact; `/experience` redirects to `/about#experience` |
-| `app/(site)/projects/`, `blog/` | Listings and dynamic `[slug]` detail routes; local CSS and not-found views |
+| `app/(site)/projects/`, `articles/` | Work and Insights listings with dynamic `[slug]` detail routes; local CSS and not-found views. `/blog` URLs redirect to `/articles` (next.config.ts) |
+| `components/articles/`, `lib/articles.ts` | Article cards, article body renderer (tables, code, YouTube, dividers) and helpers (reading time, headings/TOC, YouTube IDs) |
+| `app/api/draft-mode/`, `sanity/lib/preview.ts`, `sanity/presentation/`, `components/preview/` | Signed draft preview (Presentation tool), draft-aware article reads and the preview banner |
+| `app/api/revalidate/route.ts` | Signed Sanity webhook that expires the `articles` cache tag and article paths |
 | `app/studio/[[...tool]]/page.tsx` | Embedded Studio, outside the public shell |
 | `components/ProjectCard.tsx`, `components/ui/ContentCard.*`, `components/ui/CardImage.*` | Shared card system and 16:9 card images |
 | `app/api/contact/route.ts`, `lib/contactForm.ts`, `lib/email/` | Contact form API (validation, honeypot, timing check, per-instance rate limit, duplicate guard) and Gmail SMTP sending of the inquiry notification and visitor confirmation |
@@ -57,7 +60,16 @@ Metadata uses the same content helpers. React `cache` shares repeated calls
 within a server render. Fetching uses `perspective: published`, `useCdn: false`,
 no private token, a 10-second timeout and Next revalidation of 60 seconds.
 Revalidation is request-driven, not an exact publishing deadline.
-`sanity/lib/live.ts` exists but is not wired into the website; no live preview.
+`sanity/lib/live.ts` exists but is not wired into the website.
+
+Article data is fetched with the `articles` cache tag. A signed Sanity webhook
+(`/api/revalidate`, secret `SANITY_REVALIDATE_SECRET`) expires that tag and the
+Insights, article, homepage and sitemap paths immediately; the 60-second
+revalidation remains the fallback. Draft Mode is enabled only through the
+Presentation tool's signed secret (`/api/draft-mode/enable`, server-only
+`SANITY_API_READ_TOKEN`); while it is on, article reads use the drafts
+perspective without caching and a banner offers Exit preview. Other content
+always reads published data.
 
 Missing detail data returns null and routes use not-found behavior. Invalid slugs
 are rejected before fetching. Fetch failures throw `CmsFetchError`; they must
@@ -78,8 +90,9 @@ an unavailable state. Pagination is not implemented.
 | `project` | Case study, category/skill references, resources, metrics and imagery |
 | `experience` | Professional records; explicit homepage selection |
 | `certification` | Credentials and optional supporting links |
-| `blogPost` | Article; profile author and optional related-project references |
-| `contentImage`, `richText` | Shared image and Portable Text structures |
+| `articleCategory` | CMS-managed Insights categories (title, slug, description, display order) |
+| `blogPost` | Article (titled "Article" in Studio); required category, profile author, optional related project, `articleBody` content |
+| `contentImage`, `richText`, `articleBody` | Shared image and Portable Text structures; `articleBody` adds tables, code, YouTube and dividers |
 
 The authoritative profile ID is `site-profile`. Studio hides duplicate creation
 and delete controls; this is an editor convenience, not an API permission boundary.
@@ -93,7 +106,7 @@ A project may appear without a detail link if its slug is absent.
 | --- | --- |
 | Homepage section | Homepage route, corresponding home component and its query |
 | Card redesign | ProjectCard variants/CSS and each caller |
-| Case-study/blog body images | ContentImage, RichText, Content.module.css, contentImage schema |
+| Case-study/article body images | ContentImage, RichText, Content.module.css, contentImage schema |
 | New CMS field | Schema -> query projection -> generated types -> consuming component |
 | New public route | Route, navigation, metadata, sitemap and required empty/error states |
 | Domain/security/image host | Metadata origin, next.config.ts and Operations |

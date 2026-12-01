@@ -2,12 +2,14 @@
 
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
+import {presentationTool} from 'sanity/presentation'
 import {structureTool} from 'sanity/structure'
 
 import {apiVersion, dataset, projectId} from './sanity/env'
 import {PROFILE_SCHEMA_TYPE} from './sanity/constants'
 import {schema} from './sanity/schemaTypes'
 import {structure} from './sanity/structure'
+import {resolve} from './sanity/presentation/resolve'
 
 const profileActions = new Set(['publish', 'discardChanges', 'restore'])
 
@@ -32,6 +34,14 @@ export default defineConfig({
   },
   plugins: [
     structureTool({structure}),
+    // Draft previews of articles; the site validates each preview with a signed secret.
+    presentationTool({
+      resolve,
+      previewUrl: {
+        initial: '/articles',
+        previewMode: {enable: '/api/draft-mode/enable', shareAccess: false},
+      },
+    }),
     visionTool({defaultApiVersion: apiVersion}),
   ],
 })

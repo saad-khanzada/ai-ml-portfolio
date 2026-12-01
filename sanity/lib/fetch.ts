@@ -21,13 +21,16 @@ export async function fetchPublishedQuery<
 >(
   query: Q,
   params: Record<string, string> = {},
+  options: {tags?: string[]} = {},
 ): Promise<SanityQueries[Q]> {
   try {
     return await publishedClient.fetch<SanityQueries[Q]>(
       query,
       params,
       {
-        next: {revalidate: 60},
+        // Time-based refresh as a fallback; tagged data is also refreshed
+        // immediately by the Sanity webhook (app/api/revalidate).
+        next: {revalidate: 60, tags: options.tags},
       },
     )
   } catch {

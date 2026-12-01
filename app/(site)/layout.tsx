@@ -4,6 +4,8 @@ import {Footer} from '@/components/Footer'
 import {getProfile} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {whatsappHref} from '@/lib/contact'
+import {isPreviewEnabled} from '@/sanity/lib/preview'
+import {PreviewBanner} from '@/components/preview/PreviewBanner'
 
 function safeResumeUrl(value?: string | null): string | null {
   if (!value?.trim()) return null
@@ -29,11 +31,13 @@ export default async function SiteLayout({
     console.error('[CMS] Site profile unavailable; rendering the fallback shell.')
   }
 
+  const preview = await isPreviewEnabled()
   const name = profile?.name?.trim() || 'Saad Kabeer'
   const resumeUrl = safeResumeUrl(profile?.resume?.asset?.url)
 
   return (
     <div className="site-shell">
+      {preview && <PreviewBanner />}
       <a className="site-skip-link" href="#main-content">
         Skip to content
       </a>

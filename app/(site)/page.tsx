@@ -2,7 +2,8 @@ import Link from 'next/link'
 import {getPageMetadata} from '@/lib/metadata'
 import {Hero} from '@/components/home/Hero'
 import {BenefitsStrip} from '@/components/home/BenefitsStrip'
-import {getProfile, getProjects, getServices} from '@/sanity/lib/content'
+import {getArticles, getProfile, getProjects, getServices} from '@/sanity/lib/content'
+import {LatestInsights} from '@/components/home/LatestInsights'
 import {FeaturedProjects} from '@/components/home/FeaturedProjects'
 import {
   FinalCta,
@@ -24,6 +25,7 @@ export default async function Home() {
   let profile: Awaited<ReturnType<typeof getProfile>>
   let projects: Awaited<ReturnType<typeof getProjects>>
   let services: Awaited<ReturnType<typeof getServices>>
+  let articles: Awaited<ReturnType<typeof getArticles>> = []
 
   try {
     ;[profile, projects, services] = await Promise.all([
@@ -47,6 +49,13 @@ export default async function Home() {
     )
   }
 
+  try {
+    articles = await getArticles()
+  } catch (error) {
+    // The homepage stays complete without the optional insights row.
+    if (!(error instanceof CmsFetchError)) throw error
+  }
+
   const servicesPageAvailable = navigationItems.some(
     (item) => item.href === '/services' && item.available,
   )
@@ -66,6 +75,7 @@ export default async function Home() {
       <HowWeWork />
       <FeaturedProjects projects={projects} />
       <ReliabilitySection />
+      <LatestInsights articles={articles} />
       <FinalCta links={links} />
     </main>
   )

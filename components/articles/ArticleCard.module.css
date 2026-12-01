@@ -1,0 +1,92 @@
+.featured {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--site-border);
+  border-radius: 1.125rem;
+  background: var(--site-surface);
+  isolation: isolate;
+}
+
+.featuredBody {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 1rem;
+}
+
+.featuredBody > * {
+  margin: 0;
+}
+
+.featuredTitle {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+}
+
+.link {
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1.125rem;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--site-focus);
+  outline-offset: 3px;
+}
+
+.excerpt {
+  color: var(--site-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  color: var(--site-text-subtle);
+  font-size: 0.875rem;
+}
+
+.action {
+  margin-top: 0.25rem;
+  color: var(--site-text);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .featured:hover {
+    border-color: var(--site-border-strong);
+  }
+
+  .featured:hover .link,
+  .featured:hover .action {
+    color: #16834a;
+  }
+}
+
+@media (min-width: 64rem) {
+  .featured {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+  }
+
+  .featuredBody {
+    padding: 1rem 1.5rem 1rem 0;
+  }
+}

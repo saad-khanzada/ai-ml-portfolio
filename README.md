@@ -1219,6 +1219,23 @@ Each step is a separate commit with a Vercel Preview deployment.
     Settings fields: contact image, Facebook URL, Instagram URL. The street
     address is no longer shown (location: Ghori Town, Islamabad, Pakistan). No map; Facebook/Instagram (Simple Icons, CC0) and LinkedIn shown as small brand icons.
 
+12. Insights (replaces Blog): `/articles` (featured article, category pills
+    from Sanity, latest articles, 9 per page, empty and invalid-category
+    states) and `/articles/[slug]` (breadcrumb, category, dates, reading time,
+    cover, table of contents from 3+ headings, tags, related work, contact
+    prompt, previous/next, related articles, Schema.org Article JSON-LD).
+    `/blog` and `/blog/:slug` 308-redirect to the new URLs. The `blogPost`
+    type is kept (titled "Article" in Studio) so existing content and V1 keep
+    working; it gains a required category reference (`articleCategory`
+    documents, editable and expandable in Studio), updated date, social image
+    and an article body with tables, code (sugar-high, server-side), YouTube
+    (privacy-enhanced embed) and dividers. Homepage shows up to three latest
+    insights. Draft previews: Presentation tool in Studio -> signed
+    `/api/draft-mode/enable` (needs `SANITY_API_READ_TOKEN`, Viewer role).
+    Instant updates: signed Sanity webhook -> `/api/revalidate` (needs
+    `SANITY_REVALIDATE_SECRET`); without it, published changes appear within
+    about 60 seconds. Six initial categories were created in Sanity.
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.

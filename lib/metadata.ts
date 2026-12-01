@@ -2,7 +2,7 @@ import 'server-only'
 
 import type {Metadata} from 'next'
 import type {ContentImage} from '@/types/sanity.generated'
-import {getProfile, getProjectBySlug, getBlogPostBySlug} from '@/sanity/lib/content'
+import {getProfile, getProjectBySlug, getArticleBySlug} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {getImageUrl} from '@/sanity/lib/image'
 
@@ -20,6 +20,7 @@ type PageMetadataOptions = {
   article?: boolean
   author?: string | null
   publishedAt?: string | null
+  modifiedAt?: string | null
 }
 
 function socialImage(image: ContentImage | null | undefined) {
@@ -30,7 +31,7 @@ function socialImage(image: ContentImage | null | undefined) {
 }
 
 export async function getPageMetadata({
-  path, title, description, image, article = false, author, publishedAt,
+  path, title, description, image, article = false, author, publishedAt, modifiedAt,
 }: PageMetadataOptions): Promise<Metadata> {
   let profile: Awaited<ReturnType<typeof getProfile>> = null
 
@@ -61,10 +62,12 @@ export async function getPageMetadata({
   const images = sharingImage ? [sharingImage] : []
   const url = new URL(path, SITE_ORIGIN).href
 
-  const timestamp = publishedAt ? new Date(publishedAt) : null
-  const publishedTime = timestamp && Number.isFinite(timestamp.getTime())
-    ? timestamp.toISOString()
-    : undefined
+  const isoTime = (value?: string | null) => {
+    const date = value ? new Date(value) : null
+    return date && Number.isFinite(date.getTime()) ? date.toISOString() : undefined
+  }
+  const publishedTime = isoTime(publishedAt)
+  const modifiedTime = isoTime(modifiedAt)
 
   const commonOpenGraph = {
     title: resolvedTitle,
@@ -83,6 +86,7 @@ export async function getPageMetadata({
           ...commonOpenGraph,
           type: 'article',
           publishedTime,
+          modifiedTime,
           authors: author?.trim() ? [author.trim()] : undefined,
         }
       : {...commonOpenGraph, type: 'website'},
@@ -96,7 +100,7 @@ export async function getPageMetadata({
 }
 
 export async function getDetailMetadata(
-  kind: 'project' | 'blog',
+  kind: 'project' | 'article',
   slug: string,
 ): Promise<Metadata> {
   try {
@@ -116,7 +120,7 @@ export async function getDetailMetadata(
       })
     }
 
-    const post = await getBlogPostBySlug(slug)
+    const post = await getArticleBySlug(slug)
     if (!post?.title?.trim()) {
       return {
         title: 'Article not found',
@@ -124,13 +128,14 @@ export async function getDetailMetadata(
       }
     }
     return getPageMetadata({
-      path: '/blog/' + slug,
+      path: '/articles/' + slug,
       title: post.seoTitle?.trim() || post.title,
       description: post.seoDescription?.trim() || post.excerpt,
-      image: post.coverImage,
+      image: post.socialImage?.asset ? post.socialImage : post.coverImage,
       article: true,
       author: post.author?.name,
       publishedAt: post.publishedAt,
+      modifiedAt: post.updatedAt,
     })
   } catch (error) {
     if (!(error instanceof CmsFetchError)) throw error

@@ -1,5 +1,6 @@
 import type {MetadataRoute} from 'next'
-import {getProjects, getBlogPosts} from '@/sanity/lib/content'
+import {getProjects, getPublishedArticles} from '@/sanity/lib/content'
+import {articleHref} from '@/lib/articles'
 import {SITE_ORIGIN} from '@/lib/metadata'
 
 export const revalidate = 60
@@ -13,11 +14,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Preserve CMS failures as errors rather than publishing a misleading partial sitemap.
   const [projects, posts] = await Promise.all([
     getProjects(),
-    getBlogPosts(),
+    getPublishedArticles(),
   ])
 
   const paths = new Set([
-    '/', '/services', '/projects', '/about', '/contact', '/blog',
+    '/', '/services', '/projects', '/articles', '/about', '/contact',
   ])
 
   for (const project of projects) {
@@ -26,13 +27,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  const lastModified = new Map<string, Date>()
   for (const post of posts) {
-    if (post.title?.trim() && validSlug(post.slug)) {
-      paths.add('/blog/' + post.slug)
-    }
+    const href = post.title?.trim() ? articleHref(post.slug) : null
+    if (!href) continue
+    paths.add(href)
+    const date = new Date(post.updatedAt ?? post.publishedAt ?? '')
+    if (Number.isFinite(date.getTime())) lastModified.set(href, date)
   }
 
   return [...paths].map(path => ({
     url: new URL(path, SITE_ORIGIN).href,
+    ...(lastModified.has(path) ? {lastModified: lastModified.get(path)} : {}),
   }))
 }

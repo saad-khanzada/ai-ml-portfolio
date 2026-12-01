@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     return [
       // Experience now lives on the About page.
       {source: '/experience', destination: '/about#experience', permanent: true},
+      // Articles moved from /blog to /articles (Insights); keep old links working.
+      {source: '/blog', destination: '/articles', permanent: true},
+      {source: '/blog/:slug', destination: '/articles/:slug', permanent: true},
     ]
   },
   async headers() {

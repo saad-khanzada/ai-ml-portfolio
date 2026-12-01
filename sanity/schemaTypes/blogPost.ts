@@ -1,8 +1,10 @@
 ﻿import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const blogPost = defineType({
+  // Internal type name stays 'blogPost' so existing documents keep working;
+  // editors see it as "Article" (published under /articles).
   name: 'blogPost',
-  title: 'Blog Post',
+  title: 'Article',
   type: 'document',
   fields: [
     defineField({
@@ -15,12 +17,13 @@ export const blogPost = defineType({
     }),
     defineField({
       name: 'excerpt',
-      title: 'Excerpt',
+      title: 'Excerpt / summary',
       type: 'text',
       rows: 3,
+      description: 'One or two sentences shown on cards and under the title. Also the default meta description.',
       validation: (Rule) => Rule.required().custom((value) =>
         value !== undefined && !value.trim() ? 'Enter an excerpt.' : true
-      ),
+      ).max(300).warning('Aim for 300 characters or fewer.'),
     }),
     defineField({
       name: 'slug',
@@ -35,13 +38,21 @@ export const blogPost = defineType({
     }),
     defineField({
       name: 'coverImage',
-      title: 'Cover image',
+      title: 'Featured image',
       type: 'contentImage',
+      description: 'Shown at 16:9 on the article and cards. Use the crop and hotspot tools to keep the important area visible.',
+    }),
+    defineField({
+      name: 'category',
+      title: 'Category',
+      type: 'reference',
+      to: [{type: 'articleCategory'}],
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'body',
-      title: 'Article body',
-      type: 'richText',
+      title: 'Article content',
+      type: 'articleBody',
       validation: (Rule) => Rule.required().min(1).custom((value) => {
         if (!value) return true
 
@@ -78,7 +89,8 @@ export const blogPost = defineType({
       name: 'publishedAt',
       title: 'Publication date',
       type: 'datetime',
-      description: 'Displayed article date. This field does not schedule publishing.',
+      description: 'Shown as the publication date. Publishing happens when you press Publish; this field does not schedule it.',
+      initialValue: () => new Date().toISOString(),
       validation: (Rule) => Rule.required().custom((value) =>
         !value || !Number.isNaN(Date.parse(value))
           ? true
@@ -86,10 +98,23 @@ export const blogPost = defineType({
       ),
     }),
     defineField({
+      name: 'updatedAt',
+      title: 'Updated date',
+      type: 'datetime',
+      description: 'Optional. Set when you make a meaningful update; shown as "Updated" on the article.',
+      validation: (Rule) => Rule.custom((value, context) => {
+        const published = context.document?.publishedAt
+        if (!value || typeof published !== 'string') return true
+        return value >= published ? true : 'The updated date cannot be before the publication date.'
+      }),
+    }),
+    defineField({
       name: 'author',
       title: 'Author',
       type: 'reference',
       to: [{type: 'profile'}],
+      description: 'Our practice identity (Site Settings).',
+      initialValue: {_ref: 'site-profile'},
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -115,6 +140,7 @@ export const blogPost = defineType({
       name: 'featured',
       title: 'Featured article',
       type: 'boolean',
+      description: 'Show this article in the large featured slot on /articles. If several are featured, the newest is used.',
       initialValue: false,
     }),
     defineField({
@@ -125,10 +151,16 @@ export const blogPost = defineType({
     }),
     defineField({
       name: 'seoDescription',
-      title: 'SEO description',
+      title: 'Meta description',
       type: 'text',
       rows: 3,
       validation: (Rule) => Rule.max(160).warning('Aim for 160 characters or fewer.'),
+    }),
+    defineField({
+      name: 'socialImage',
+      title: 'Social sharing image',
+      type: 'contentImage',
+      description: 'Optional. Used when the article is shared; defaults to the featured image. Best at 1200 x 630.',
     }),
   ],
   orderings: [
@@ -141,7 +173,7 @@ export const blogPost = defineType({
   preview: {
     select: {
       title: 'title',
-      subtitle: 'author.name',
+      subtitle: 'category.title',
       media: 'coverImage',
     },
   },

@@ -7,10 +7,10 @@ export default function ArticleNotFound() {
       <SectionHeading
         as="h1"
         title="Article not found"
-        description="This article may have been removed or is not yet published."
+        description="This article may have been moved, unpublished or not published yet."
       />
-      <Link className="site-button site-button-secondary" href="/blog">
-        Back to blog
+      <Link className="site-button site-button-secondary" href="/articles">
+        Browse all insights
       </Link>
     </main>
   )

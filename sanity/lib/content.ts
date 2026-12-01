@@ -3,9 +3,11 @@
 import {cache} from 'react'
 import {PROFILE_DOCUMENT_ID} from '../constants'
 import {fetchPublishedQuery} from './fetch'
+import {ARTICLES_TAG, fetchArticleQuery} from './preview'
 import {
-  BLOG_POST_BY_SLUG_QUERY,
-  BLOG_POSTS_QUERY,
+  ARTICLE_BY_SLUG_QUERY,
+  ARTICLE_CATEGORIES_QUERY,
+  ARTICLES_QUERY,
   CERTIFICATIONS_QUERY,
   EXPERIENCE_QUERY,
   PROFILE_QUERY,
@@ -41,13 +43,22 @@ export const getProjectBySlug = cache(async (slug: string) => {
   return fetchPublishedQuery(PROJECT_BY_SLUG_QUERY, {slug})
 })
 
-export const getBlogPosts = cache(() =>
-  fetchPublishedQuery(BLOG_POSTS_QUERY),
+export const getArticles = cache(() =>
+  fetchArticleQuery(ARTICLES_QUERY),
 )
 
-export const getBlogPostBySlug = cache(async (slug: string) => {
+/** Published articles only, regardless of Draft Mode (sitemap, feeds). */
+export const getPublishedArticles = cache(() =>
+  fetchPublishedQuery(ARTICLES_QUERY, {}, {tags: [ARTICLES_TAG]}),
+)
+
+export const getArticleCategories = cache(() =>
+  fetchArticleQuery(ARTICLE_CATEGORIES_QUERY),
+)
+
+export const getArticleBySlug = cache(async (slug: string) => {
   if (!isValidSlug(slug)) return null
-  return fetchPublishedQuery(BLOG_POST_BY_SLUG_QUERY, {slug})
+  return fetchArticleQuery(ARTICLE_BY_SLUG_QUERY, {slug})
 })
 
 export const getExperience = cache(() =>

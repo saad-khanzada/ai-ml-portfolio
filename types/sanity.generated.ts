@@ -51,6 +51,13 @@ export type Slug = {
   source?: string;
 };
 
+export type ArticleCategoryReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "articleCategory";
+};
+
 export type ProfileReference = {
   _ref: string;
   _type: "reference";
@@ -68,17 +75,38 @@ export type BlogPost = {
   excerpt?: string;
   slug?: Slug;
   coverImage?: ContentImage;
-  body?: RichText;
+  category?: ArticleCategoryReference;
+  body?: ArticleBody;
   publishedAt?: string;
+  updatedAt?: string;
   author?: ProfileReference;
   tags?: Array<string>;
   relatedProject?: ProjectReference;
   featured?: boolean;
   seoTitle?: string;
   seoDescription?: string;
+  socialImage?: ContentImage;
 };
 
-export type RichText = Array<
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ContentImage = {
+  _type: "contentImage";
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  displaySize?: "auto" | "compact" | "standard" | "wide";
+  alt?: string;
+  caption?: string;
+};
+
+export type ArticleBody = Array<
   | {
       children?: Array<{
         marks?: Array<string>;
@@ -86,7 +114,7 @@ export type RichText = Array<
         _type: "span";
         _key: string;
       }>;
-      style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+      style?: "normal" | "h2" | "h3" | "blockquote";
       listItem?: "bullet" | "number";
       markDefs?: Array<{
         href?: string;
@@ -107,24 +135,41 @@ export type RichText = Array<
       _type: "codeBlock";
       _key: string;
     }
+  | {
+      caption?: string;
+      hasHeaderRow?: boolean;
+      rows?: Array<{
+        cells?: Array<string>;
+        _type: "tableRow";
+        _key: string;
+      }>;
+      _type: "table";
+      _key: string;
+    }
+  | {
+      url?: string;
+      title?: string;
+      caption?: string;
+      _type: "youtube";
+      _key: string;
+    }
+  | {
+      style?: string;
+      _type: "divider";
+      _key: string;
+    }
 >;
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
-
-export type ContentImage = {
-  _type: "contentImage";
-  asset?: SanityImageAssetReference;
-  media?: unknown;
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  displaySize?: "auto" | "compact" | "standard" | "wide";
-  alt?: string;
-  caption?: string;
+export type ArticleCategory = {
+  _id: string;
+  _type: "articleCategory";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  description?: string;
+  displayOrder?: number;
 };
 
 export type SanityFileAssetReference = {
@@ -192,6 +237,37 @@ export type Profile = {
   seoDescription?: string;
   socialImage?: ContentImage;
 };
+
+export type RichText = Array<
+  | {
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href?: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }
+  | ({
+      _key: string;
+    } & ContentImage)
+  | {
+      language?: string;
+      filename?: string;
+      code?: string;
+      _type: "codeBlock";
+      _key: string;
+    }
+>;
 
 export type SkillReference = {
   _ref: string;
@@ -463,13 +539,16 @@ export type AllSanitySchemaTypes =
   | ProjectReference
   | Service
   | Slug
+  | ArticleCategoryReference
   | ProfileReference
   | BlogPost
-  | RichText
   | SanityImageAssetReference
   | ContentImage
+  | ArticleBody
+  | ArticleCategory
   | SanityFileAssetReference
   | Profile
+  | RichText
   | SkillReference
   | Certification
   | Experience
@@ -662,51 +741,94 @@ export type PROJECT_BY_SLUG_QUERY_RESULT = {
 } | null;
 
 // Source: sanity/lib/queries.ts
-// Variable: BLOG_POSTS_QUERY
-// Query: *[_type == "blogPost" && defined(slug.current)]  | order(publishedAt desc, _id asc) {    _id,    title,    excerpt,    "slug": slug.current,    coverImage,    publishedAt,    tags,    "featured": coalesce(featured, false),    author-> {      _id,      name    }  }
-export type BLOG_POSTS_QUERY_RESULT = Array<{
+// Variable: ARTICLES_QUERY
+// Query: *[_type == "blogPost" && defined(slug.current) && defined(title)]  | order(publishedAt desc, _id asc) {    _id,    title,    excerpt,    "slug": slug.current,    coverImage,    publishedAt,    updatedAt,    "featured": coalesce(featured, false),    tags,    category-> {      _id,      title,      "slug": slug.current    },    "textLength": length(pt::text(body))  }
+export type ARTICLES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   excerpt: string | null;
   slug: string | null;
   coverImage: ContentImage | null;
   publishedAt: string | null;
-  tags: Array<string> | null;
+  updatedAt: string | null;
   featured: boolean | false;
-  author: {
+  tags: Array<string> | null;
+  category: {
     _id: string;
-    name: string | null;
+    title: string | null;
+    slug: string | null;
   } | null;
+  textLength: number;
 }>;
 
 // Source: sanity/lib/queries.ts
-// Variable: BLOG_POST_BY_SLUG_QUERY
-// Query: *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]  | order(_id asc) [0] {    _id,    title,    excerpt,    "slug": slug.current,    coverImage,    body,    publishedAt,    tags,    "featured": coalesce(featured, false),    author-> {      _id,      name,      headline,      profileImage    },    relatedProject-> {      _id,      title,      summary,      "slug": slug.current,      coverImage    },    seoTitle,    seoDescription  }
-export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
+// Variable: ARTICLE_CATEGORIES_QUERY
+// Query: *[_type == "articleCategory" && defined(slug.current)]  | order(coalesce(displayOrder, 2147483647) asc, title asc, _id asc) {    _id,    title,    "slug": slug.current,    description  }
+export type ARTICLE_CATEGORIES_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  description: string | null;
+}>;
+
+// Source: sanity/lib/queries.ts
+// Variable: ARTICLE_BY_SLUG_QUERY
+// Query: *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]  | order(_id asc) [0] {    _id,    title,    excerpt,    "slug": slug.current,    coverImage,    publishedAt,    updatedAt,    "featured": coalesce(featured, false),    tags,    category-> {      _id,      title,      "slug": slug.current    },    "textLength": length(pt::text(body)),    body,    socialImage,    author-> {      _id,      name    },    relatedProject-> {      _id,      title,      summary,      "slug": slug.current    },    seoTitle,    seoDescription,    "related": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && defined(^.category._ref) && category._ref == ^.category._ref]      | order(publishedAt desc) [0...3] {        _id,        title,        excerpt,        "slug": slug.current,        coverImage,        publishedAt,        updatedAt,        "featured": coalesce(featured, false),        tags,        category-> {          _id,          title,          "slug": slug.current        },        "textLength": length(pt::text(body))      },    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && publishedAt < ^.publishedAt]      | order(publishedAt desc) [0] {title, "slug": slug.current},    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && publishedAt > ^.publishedAt]      | order(publishedAt asc) [0] {title, "slug": slug.current}  }
+export type ARTICLE_BY_SLUG_QUERY_RESULT = {
   _id: string;
   title: string | null;
   excerpt: string | null;
   slug: string | null;
   coverImage: ContentImage | null;
-  body: RichText | null;
   publishedAt: string | null;
-  tags: Array<string> | null;
+  updatedAt: string | null;
   featured: boolean | false;
+  tags: Array<string> | null;
+  category: {
+    _id: string;
+    title: string | null;
+    slug: string | null;
+  } | null;
+  textLength: number;
+  body: ArticleBody | null;
+  socialImage: ContentImage | null;
   author: {
     _id: string;
     name: string | null;
-    headline: string | null;
-    profileImage: ContentImage | null;
   } | null;
   relatedProject: {
     _id: string;
     title: string | null;
     summary: string | null;
     slug: string | null;
-    coverImage: ContentImage | null;
   } | null;
   seoTitle: string | null;
   seoDescription: string | null;
+  related: Array<{
+    _id: string;
+    title: string | null;
+    excerpt: string | null;
+    slug: string | null;
+    coverImage: ContentImage | null;
+    publishedAt: string | null;
+    updatedAt: string | null;
+    featured: boolean | false;
+    tags: Array<string> | null;
+    category: {
+      _id: string;
+      title: string | null;
+      slug: string | null;
+    } | null;
+    textLength: number;
+  }>;
+  previous: {
+    title: string | null;
+    slug: string | null;
+  } | null;
+  next: {
+    title: string | null;
+    slug: string | null;
+  } | null;
 } | null;
 
 // Source: sanity/lib/queries.ts
@@ -807,8 +929,9 @@ declare global {
     '\n  *[_type == "profile" && _id == $profileId][0] {\n    _id,\n    name,\n    headline,\n    introduction,\n    bio,\n    profileImage,\n    email,\n    location,\n    resume {\n      asset-> {\n        _id,\n        url,\n        originalFilename,\n        mimeType,\n        size\n      }\n    },\n    githubUrl,\n    linkedinUrl,\n    huggingFaceUrl,\n    additionalSocialLinks,\n    education,\n    projectsCtaText,\n    resumeCtaText,\n    contactCtaHeading,\n    contactCtaText,\n    footerTagline,\n    footerText,\n    siteTitle,\n    seoTitle,\n    seoDescription,\n    socialImage,\n    heroLabel,\n    heroHeadline,\n    heroSubheadline,\n    whatsappNumber,\n    whatsappMessage,\n    bookingUrl,\n    contactAddress,\n    contactImage,\n    facebookUrl,\n    instagramUrl\n  }\n': PROFILE_QUERY_RESULT;
     '\n  *[_type == "project"]\n  | order(projectDate desc, _id asc) {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    projectType,\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    }\n  }\n': PROJECTS_QUERY_RESULT;
     '\n  *[_type == "project" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    },\n    projectType,\n    problem,\n    objective,\n    approach,\n    content,\n    decisionPoints,\n    exceptionHandling,\n    results,\n    metrics,\n    screenshots,\n    challenges,\n    limitations,\n    whatILearned,\n    githubUrl,\n    liveDemoUrl,\n    huggingFaceUrl,\n    notebookUrl,\n    datasetUrl,\n    videoUrl,\n    seoTitle,\n    seoDescription\n  }\n': PROJECT_BY_SLUG_QUERY_RESULT;
-    '\n  *[_type == "blogPost" && defined(slug.current)]\n  | order(publishedAt desc, _id asc) {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    tags,\n    "featured": coalesce(featured, false),\n    author-> {\n      _id,\n      name\n    }\n  }\n': BLOG_POSTS_QUERY_RESULT;
-    '\n  *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    body,\n    publishedAt,\n    tags,\n    "featured": coalesce(featured, false),\n    author-> {\n      _id,\n      name,\n      headline,\n      profileImage\n    },\n    relatedProject-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage\n    },\n    seoTitle,\n    seoDescription\n  }\n': BLOG_POST_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "blogPost" && defined(slug.current) && defined(title)]\n  | order(publishedAt desc, _id asc) {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    updatedAt,\n    "featured": coalesce(featured, false),\n    tags,\n    category-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    "textLength": length(pt::text(body))\n  }\n': ARTICLES_QUERY_RESULT;
+    '\n  *[_type == "articleCategory" && defined(slug.current)]\n  | order(coalesce(displayOrder, 2147483647) asc, title asc, _id asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    description\n  }\n': ARTICLE_CATEGORIES_QUERY_RESULT;
+    '\n  *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    updatedAt,\n    "featured": coalesce(featured, false),\n    tags,\n    category-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    "textLength": length(pt::text(body)),\n    body,\n    socialImage,\n    author-> {\n      _id,\n      name\n    },\n    relatedProject-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current\n    },\n    seoTitle,\n    seoDescription,\n    "related": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && defined(^.category._ref) && category._ref == ^.category._ref]\n      | order(publishedAt desc) [0...3] {\n        _id,\n        title,\n        excerpt,\n        "slug": slug.current,\n        coverImage,\n        publishedAt,\n        updatedAt,\n        "featured": coalesce(featured, false),\n        tags,\n        category-> {\n          _id,\n          title,\n          "slug": slug.current\n        },\n        "textLength": length(pt::text(body))\n      },\n    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt < ^.publishedAt]\n      | order(publishedAt desc) [0] {title, "slug": slug.current},\n    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt > ^.publishedAt]\n      | order(publishedAt asc) [0] {title, "slug": slug.current}\n  }\n': ARTICLE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "experience"]\n  | order(coalesce(isCurrent, false) desc, startDate desc, _id asc) {\n    _id,\n    "featuredOnHome": coalesce(featuredOnHome, false),\n    role,\n    organization,\n    employmentType,\n    startDate,\n    endDate,\n    "isCurrent": coalesce(isCurrent, false),\n    location,\n    workplaceType,\n    description,\n    responsibilities,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    organizationLogo,\n    externalUrl\n  }\n': EXPERIENCE_QUERY_RESULT;
     '\n  *[_type == "certification"]\n  | order(coalesce(featured, false) desc, issueDate desc, _id asc) {\n    _id,\n    title,\n    provider,\n    issueDate,\n    credentialId,\n    credentialUrl,\n    certificateImage,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    "featured": coalesce(featured, false)\n  }\n': CERTIFICATIONS_QUERY_RESULT;
     '\n  *[_type == "service" && defined(slug.current)]\n  | order(\n    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,\n    coalesce(displayOrder, 2147483647) asc,\n    title asc,\n    _id asc\n  ) {\n    _id,\n    title,\n    "slug": slug.current,\n    tier,\n    availability,\n    shortDescription,\n    problem,\n    whatWeBuild,\n    outcomes,\n    notIncluded,\n    relatedProjects[]-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage,\n      projectDate,\n      "featured": coalesce(featured, false),\n      projectType,\n      tags,\n      primaryCategory-> {\n        _id,\n        title,\n        "slug": slug.current\n      },\n      technologies[]-> {\n        _id,\n        name,\n        category\n      }\n    }\n  }\n': SERVICES_QUERY_RESULT;

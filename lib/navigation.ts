@@ -4,6 +4,7 @@ export const navigationItems = [
   {label: 'Home', href: '/', available: true},
   {label: 'Services', href: '/services', available: true},
   {label: 'Work', href: '/projects', available: true},
+  {label: 'Insights', href: '/articles', available: true},
   {label: 'About', href: '/about', available: true},
 ] as const
 
@@ -13,5 +14,4 @@ export const contactNavigationItem = {label: 'Contact', href: '/contact'} as con
 export const footerNavigationItems = [
   ...navigationItems.filter((item) => item.href !== '/' && item.available),
   contactNavigationItem,
-  {label: 'Articles', href: '/blog'},
 ] as const

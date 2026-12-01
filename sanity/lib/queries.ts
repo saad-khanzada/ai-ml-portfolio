@@ -147,8 +147,9 @@ export const PROJECT_BY_SLUG_QUERY = defineQuery(`
   }
 `)
 
-export const BLOG_POSTS_QUERY = defineQuery(`
-  *[_type == "blogPost" && defined(slug.current)]
+// Articles (internal type "blogPost", shown as Article / Insights).
+export const ARTICLES_QUERY = defineQuery(`
+  *[_type == "blogPost" && defined(slug.current) && defined(title)]
   | order(publishedAt desc, _id asc) {
     _id,
     title,
@@ -156,16 +157,29 @@ export const BLOG_POSTS_QUERY = defineQuery(`
     "slug": slug.current,
     coverImage,
     publishedAt,
-    tags,
+    updatedAt,
     "featured": coalesce(featured, false),
-    author-> {
+    tags,
+    category-> {
       _id,
-      name
-    }
+      title,
+      "slug": slug.current
+    },
+    "textLength": length(pt::text(body))
   }
 `)
 
-export const BLOG_POST_BY_SLUG_QUERY = defineQuery(`
+export const ARTICLE_CATEGORIES_QUERY = defineQuery(`
+  *[_type == "articleCategory" && defined(slug.current)]
+  | order(coalesce(displayOrder, 2147483647) asc, title asc, _id asc) {
+    _id,
+    title,
+    "slug": slug.current,
+    description
+  }
+`)
+
+export const ARTICLE_BY_SLUG_QUERY = defineQuery(`
   *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]
   | order(_id asc) [0] {
     _id,
@@ -173,25 +187,55 @@ export const BLOG_POST_BY_SLUG_QUERY = defineQuery(`
     excerpt,
     "slug": slug.current,
     coverImage,
-    body,
     publishedAt,
-    tags,
+    updatedAt,
     "featured": coalesce(featured, false),
+    tags,
+    category-> {
+      _id,
+      title,
+      "slug": slug.current
+    },
+    "textLength": length(pt::text(body)),
+    body,
+    socialImage,
     author-> {
       _id,
-      name,
-      headline,
-      profileImage
+      name
     },
     relatedProject-> {
       _id,
       title,
       summary,
-      "slug": slug.current,
-      coverImage
+      "slug": slug.current
     },
     seoTitle,
-    seoDescription
+    seoDescription,
+    "related": *[_type == "blogPost" && defined(slug.current) && defined(title) &&
+      _id != ^._id && defined(^.category._ref) && category._ref == ^.category._ref]
+      | order(publishedAt desc) [0...3] {
+        _id,
+        title,
+        excerpt,
+        "slug": slug.current,
+        coverImage,
+        publishedAt,
+        updatedAt,
+        "featured": coalesce(featured, false),
+        tags,
+        category-> {
+          _id,
+          title,
+          "slug": slug.current
+        },
+        "textLength": length(pt::text(body))
+      },
+    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&
+      _id != ^._id && publishedAt < ^.publishedAt]
+      | order(publishedAt desc) [0] {title, "slug": slug.current},
+    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&
+      _id != ^._id && publishedAt > ^.publishedAt]
+      | order(publishedAt asc) [0] {title, "slug": slug.current}
   }
 `)
 

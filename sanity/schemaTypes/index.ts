@@ -9,11 +9,14 @@ import {certification} from './certification'
 import {profile} from './profile'
 import {blogPost} from './blogPost'
 import {service} from './service'
+import {articleCategory} from './articleCategory'
+import {articleBody} from './articleBody'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
     contentImage,
     richText,
+    articleBody,
     projectCategory,
     skill,
     project,
@@ -22,5 +25,6 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     profile,
     blogPost,
     service,
+    articleCategory,
   ],
 }
