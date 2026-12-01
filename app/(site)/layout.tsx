@@ -3,6 +3,7 @@ import {Navbar} from '@/components/Navbar'
 import {Footer} from '@/components/Footer'
 import {getProfile} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
+import {whatsappHref} from '@/lib/contact'
 
 function safeResumeUrl(value?: string | null): string | null {
   if (!value?.trim()) return null
@@ -46,6 +47,7 @@ export default async function SiteLayout({
         githubUrl={profile?.githubUrl}
         linkedinUrl={profile?.linkedinUrl}
         email={profile?.email}
+        whatsappHref={whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage)}
       />
     </div>
   )

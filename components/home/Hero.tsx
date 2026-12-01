@@ -1,76 +1,34 @@
 import type {PROFILE_QUERY_RESULT} from '@/types/sanity.generated'
-import {ProfileImage} from '@/components/ProfileImage'
 import {ButtonLink} from '@/components/ui/Button'
-import {getImageUrl} from '@/sanity/lib/image'
+import {LeadFlowDiagram} from '@/components/home/LeadFlowDiagram'
 import styles from './Hero.module.css'
 
-type HeroProps = {
-  profile: PROFILE_QUERY_RESULT
-  showProjectsLink?: boolean
-}
+const DEFAULT_LABEL = 'Lead Management Automation for Marketing Agencies'
+const DEFAULT_HEADLINE = 'Your agency brings in the leads. We make sure none of them go quiet.'
+const DEFAULT_SUBHEADLINE =
+  'We automate what happens after a lead arrives: capture, qualification, routing, follow-ups and CRM updates. Unusual cases go to a person with a clear reason.'
 
-function getResumeUrl(value?: string | null): string | null {
-  if (!value?.trim()) return null
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' ? url.href : null
-  } catch {
-    return null
-  }
-}
-
-export function Hero({profile, showProjectsLink = false}: HeroProps) {
-  const name = profile?.name?.trim() || 'Saad Kabeer'
-  const headline = profile?.headline?.trim()
-  const introduction = profile?.introduction?.trim()
-  const location = profile?.location?.trim()
-  const resumeUrl = getResumeUrl(profile?.resume?.asset?.url)
-  const hasPortrait = Boolean(
-    getImageUrl(profile?.profileImage, {width: 960, height: 1200}),
-  )
+export function Hero({profile}: {profile: PROFILE_QUERY_RESULT}) {
+  const label = profile?.heroLabel?.trim() || DEFAULT_LABEL
+  const headline = profile?.heroHeadline?.trim() || DEFAULT_HEADLINE
+  const subheadline = profile?.heroSubheadline?.trim() || DEFAULT_SUBHEADLINE
 
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className={'site-container site-section ' + styles.hero +
-        (hasPortrait ? ' ' + styles.withPortrait : '')}
-    >
+    <section aria-labelledby="hero-heading" className={'site-container ' + styles.hero}>
       <div className={styles.content}>
-        <h1 id="hero-heading" className="site-heading site-heading-lg">
-          {name}
+        <p className="site-label">{label}</p>
+        <h1 id="hero-heading" className={'site-heading site-heading-lg ' + styles.headline}>
+          {headline}
         </h1>
-        {headline && <p className={styles.headline}>{headline}</p>}
-        {introduction && (
-          <p className={'site-copy ' + styles.introduction}>{introduction}</p>
-        )}
-        {location && <p className={styles.location}>{location}</p>}
-
-        {(showProjectsLink || resumeUrl) && (
-          <div className={styles.actions}>
-            {showProjectsLink && (
-              <ButtonLink href="#featured-projects">
-                {profile?.projectsCtaText?.trim() || 'View projects'}
-              </ButtonLink>
-            )}
-            {resumeUrl && (
-              <ButtonLink href={resumeUrl} variant="secondary">
-                {profile?.resumeCtaText?.trim() || 'View resume'}
-              </ButtonLink>
-            )}
-          </div>
-        )}
-      </div>
-
-      {hasPortrait && (
-        <div className={styles.portrait}>
-          <ProfileImage
-            image={profile?.profileImage}
-            name={name}
-            sizes="(min-width: 1024px) 320px, (min-width: 768px) 256px, (max-width: 264px) calc(100vw - 40px), 224px"
-            preload
-          />
+        <p className={styles.subheadline}>{subheadline}</p>
+        <div className={styles.actions}>
+          <ButtonLink href="/contact">Talk to us about your leads</ButtonLink>
+          <ButtonLink href="/projects" variant="secondary">See our work</ButtonLink>
         </div>
-      )}
+      </div>
+      <div className={styles.visual}>
+        <LeadFlowDiagram />
+      </div>
     </section>
   )
 }

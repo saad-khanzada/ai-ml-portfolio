@@ -1,61 +1,51 @@
 .hero {
   display: grid;
+  gap: 3rem;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
 }
 
 .content {
-  min-width: 0;
-  max-width: 46rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.content > p {
+  margin: 0;
 }
 
 .headline {
-  margin: 1.25rem 0 0;
-  color: var(--site-accent);
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.4;
-  text-wrap: balance;
+  max-width: 15ch;
 }
 
-.introduction {
-  margin: 1.25rem 0 0;
-  font-size: 1.0625rem;
-  white-space: pre-line;
-}
-
-.location {
-  margin: 1rem 0 0;
+.subheadline {
+  max-width: 36rem;
   color: var(--site-text-muted);
-  font-size: 0.875rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 0.75rem;
 }
 
-.portrait {
+.visual {
   width: 100%;
-  max-width: 14rem;
-  min-width: 0;
-}
-
-@media (min-width: 48rem) {
-  .portrait {
-    max-width: 16rem;
-  }
+  max-width: 30rem;
+  justify-self: center;
 }
 
 @media (min-width: 64rem) {
-  .withPortrait {
-    grid-template-columns: minmax(0, 1fr) 20rem;
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4rem;
   }
 
-  .portrait {
-    max-width: 20rem;
+  .visual {
     justify-self: end;
   }
 }

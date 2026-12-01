@@ -1,12 +1,18 @@
+import Link from 'next/link'
 import {getPageMetadata} from '@/lib/metadata'
 import {Hero} from '@/components/home/Hero'
-import {getProfile, getProjects, getSkills, getExperience, getBlogPosts} from '@/sanity/lib/content'
-import {ExperienceSnapshot} from '@/components/home/ExperienceSnapshot'
-import {RecentPosts} from '@/components/home/RecentPosts'
-import {ContactCta} from '@/components/home/ContactCta'
-import {SkillsSection} from '@/components/home/SkillsSection'
-import {FeaturedProjects, selectFeaturedProjects} from '@/components/home/FeaturedProjects'
+import {getProfile, getProjects, getServices} from '@/sanity/lib/content'
+import {FeaturedProjects} from '@/components/home/FeaturedProjects'
+import {
+  FinalCta,
+  HowWeWork,
+  ProblemsSection,
+  ReliabilitySection,
+  ServicesOverview,
+} from '@/components/home/HomeSections'
 import {CmsFetchError} from '@/sanity/lib/fetch'
+import {emailHref, safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {navigationItems} from '@/lib/navigation'
 
 export async function generateMetadata() {
   return getPageMetadata({path: '/'})
@@ -15,17 +21,13 @@ export async function generateMetadata() {
 export default async function Home() {
   let profile: Awaited<ReturnType<typeof getProfile>>
   let projects: Awaited<ReturnType<typeof getProjects>>
-  let skills: Awaited<ReturnType<typeof getSkills>>
-  let experience: Awaited<ReturnType<typeof getExperience>>
-  let posts: Awaited<ReturnType<typeof getBlogPosts>>
+  let services: Awaited<ReturnType<typeof getServices>>
 
   try {
-    ;[profile, projects, skills, experience, posts] = await Promise.all([
+    ;[profile, projects, services] = await Promise.all([
       getProfile(),
       getProjects(),
-      getSkills(),
-      getExperience(),
-      getBlogPosts(),
+      getServices(),
     ])
   } catch (error) {
     if (!(error instanceof CmsFetchError)) throw error
@@ -35,24 +37,32 @@ export default async function Home() {
         <section className="site-container site-section">
           <h1 className="site-heading site-heading-lg">Saad Kabeer</h1>
           <p className="site-copy">
-            Content is temporarily unavailable. Please try again shortly.
+            Content is temporarily unavailable. Please try again shortly, or{' '}
+            <Link href="/contact">contact us</Link>.
           </p>
         </section>
       </main>
     )
   }
 
+  const servicesPageAvailable = navigationItems.some(
+    (item) => item.href === '/services' && item.available,
+  )
+  const links = {
+    whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
+    booking: safeHttpsUrl(profile?.bookingUrl),
+    email: emailHref(profile?.email),
+  }
+
   return (
     <main id="main-content" tabIndex={-1}>
-      <Hero
-        profile={profile}
-        showProjectsLink={selectFeaturedProjects(projects).length > 0}
-      />
+      <Hero profile={profile} />
+      <ProblemsSection />
+      <ServicesOverview services={services} servicesPageAvailable={servicesPageAvailable} />
+      <HowWeWork />
       <FeaturedProjects projects={projects} />
-      <SkillsSection skills={skills} />
-      <ExperienceSnapshot experience={experience} />
-      <RecentPosts posts={posts} />
-      <ContactCta profile={profile} />
+      <ReliabilitySection />
+      <FinalCta links={links} />
     </main>
   )
 }

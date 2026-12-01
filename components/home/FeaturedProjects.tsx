@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type {PROJECTS_QUERY_RESULT} from '@/types/sanity.generated'
 import {ProjectCard} from '@/components/ProjectCard'
 import {SectionHeading} from '@/components/ui/SectionHeading'
@@ -23,11 +24,17 @@ export function FeaturedProjects({
       aria-labelledby="featured-projects-heading"
       className="site-container site-section"
     >
-      <SectionHeading
-        id="featured-projects-heading"
-        title="Featured projects"
-      />
-      <ul className={'site-card-grid ' + styles.grid}>
+      <div className={styles.header}>
+        <SectionHeading
+          id="featured-projects-heading"
+          eyebrow="Selected work"
+          title="Real builds, with the decisions explained"
+        />
+        <Link className="site-text-link" href="/projects">
+          View all work <span aria-hidden="true">{'→'}</span>
+        </Link>
+      </div>
+      <ul className={'site-card-grid ' + styles.grid} data-count={featured.length}>
         {featured.map((project) => (
           <li key={project._id}>
             <ProjectCard project={project} />
