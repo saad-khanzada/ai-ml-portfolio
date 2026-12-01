@@ -24,10 +24,10 @@
 
 .title {
   color: var(--site-text);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.012em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
@@ -39,9 +39,9 @@
 .description {
   display: -webkit-box;
   overflow: hidden;
-  color: var(--site-text-muted);
+  color: var(--site-text-subtle);
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -59,7 +59,7 @@
   border: 1px solid var(--site-border);
   border-radius: 999px;
   color: var(--site-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
 }
 

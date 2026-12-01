@@ -81,8 +81,7 @@
   border-radius: 999px;
   background: var(--site-surface-muted);
   color: var(--site-text-muted);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
 }
 
 .primary .availability {
@@ -92,9 +91,9 @@
 .serviceTitle {
   font-family: var(--site-font-display);
   font-size: clamp(1.625rem, 2.8vw, 2.25rem);
-  font-weight: 450;
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 
 .lead {
@@ -116,10 +115,8 @@
 
 .problem h3 {
   color: var(--site-review);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .problem p {
@@ -135,10 +132,8 @@
 
 .list h4 {
   margin: 0 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--site-text-subtle);
 }
 
@@ -161,7 +156,7 @@
   position: absolute;
   left: 0.125rem;
   color: var(--site-accent);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .list[data-tone='muted'] li {
@@ -181,10 +176,8 @@
 
 .related > h3 {
   margin: 0 0 1.25rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--site-text-subtle);
 }
 
@@ -218,7 +211,7 @@
 
 .process h3 {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .process p {

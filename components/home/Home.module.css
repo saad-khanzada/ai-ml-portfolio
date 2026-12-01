@@ -26,7 +26,7 @@
 
 .problems h3 {
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -38,8 +38,7 @@
 .index {
   color: var(--site-accent);
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
 }
 
 @media (min-width: 48rem) {
@@ -73,9 +72,9 @@
 .primaryText h3 {
   font-family: var(--site-font-display);
   font-size: clamp(1.625rem, 2.6vw, 2.125rem);
-  font-weight: 450;
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 
 .primaryText p:not(:global(.site-label)) {
@@ -107,7 +106,7 @@
   position: absolute;
   left: 0.125rem;
   color: var(--site-accent);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .coreServices {
@@ -134,7 +133,7 @@
 
 .coreServices h3 {
   font-size: 1.1875rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
 }
 
@@ -158,7 +157,7 @@
   border-radius: 999px;
   background: var(--site-surface-muted);
   color: var(--site-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.7;
 }
@@ -214,7 +213,7 @@
 
 .steps h3 {
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -279,7 +278,7 @@
 
 .safeguards h3 {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .safeguards p {
@@ -302,7 +301,7 @@
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--site-border);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .queueBadge {
@@ -310,8 +309,8 @@
   border-radius: 999px;
   background: var(--site-review-tint);
   color: var(--site-review);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .queue ul {

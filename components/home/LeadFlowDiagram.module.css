@@ -21,7 +21,7 @@
 
 .nodeTitle {
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -45,7 +45,7 @@
   content: "\2713";
   margin-right: 0.375rem;
   color: var(--site-accent);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .connector {
@@ -80,7 +80,7 @@
 
 .outcomes strong {
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
 }
 

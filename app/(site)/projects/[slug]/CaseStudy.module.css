@@ -27,7 +27,7 @@
   border: 1px solid var(--site-border);
   border-radius: 999px;
   color: var(--site-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -45,9 +45,9 @@
   margin: 0;
   font-family: var(--site-font-display);
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 450;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 .cta p { margin: 0; max-width: 36rem; color: var(--site-text-muted); }
 .header {
@@ -71,7 +71,7 @@
 .section { margin-top: clamp(2.5rem, 5vw, 4rem); min-width: 0; }
 .heading {
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   margin-bottom: 1.25rem;
 }
@@ -90,7 +90,7 @@
 }
 .metrics dt { color: var(--site-text-muted); }
 .metrics dd { margin: 0.5rem 0 0; }
-.metricValue { font-size: 1.5rem; font-weight: 600; }
+.metricValue { font-size: 1.5rem; font-weight: 500; }
 .metrics dd p { margin-top: 0.5rem; color: var(--site-text-muted); }
 .gallery { display: grid; gap: 2rem; min-width: 0; }
 @media (min-width: 48rem) {
@@ -132,18 +132,18 @@
 .title {
   margin: 0;
   font-family: var(--site-font-display);
-  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
-  font-weight: 450;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .heading {
   max-width: 44rem;
   margin-inline: auto;
   font-family: var(--site-font-display);
-  font-weight: 450;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.022em;
 }
 @media (min-width: 64rem) {
   .section { margin-top: 5rem; }

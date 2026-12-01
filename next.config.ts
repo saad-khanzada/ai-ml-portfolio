@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // Experience now lives on the About page.
+      {source: '/experience', destination: '/about#experience', permanent: true},
+    ]
+  },
   async headers() {
     return [
       {
