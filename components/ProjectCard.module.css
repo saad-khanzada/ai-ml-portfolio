@@ -102,7 +102,7 @@
   gap: 0.875rem;
   padding: 1rem;
 }
-.card.listing > .image {
+.card.listing > div:first-child {
   flex: 0 0 auto;
   width: clamp(5rem, 18vw, 6rem);
   max-width: 100%;
@@ -149,7 +149,7 @@
   .card.listing[data-variant='listing'] {
     gap: 1rem;
   }
-  .card.listing > .image {
+  .card.listing > div:first-child {
     width: 8rem;
   }
   .card.listing .title {
@@ -169,7 +169,7 @@
   }
 }
 @media (min-width: 80rem) {
-  .card.listing > .image {
+  .card.listing > div:first-child {
     width: 10rem;
   }
 }

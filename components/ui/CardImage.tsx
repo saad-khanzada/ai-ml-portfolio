@@ -1,0 +1,46 @@
+import Image from 'next/image'
+import type {ContentImage} from '@/types/sanity.generated'
+import {getCroppedDimensions, getImageUrl} from '@/sanity/lib/image'
+import styles from './CardImage.module.css'
+
+const FRAME_RATIO = 16 / 9
+// Images within 10% of the frame ratio fill it; others are shown whole on a mat
+// so workflow diagrams and screenshots are never cropped.
+const COVER_TOLERANCE = 0.1
+
+type CardImageProps = {
+  image: ContentImage | null | undefined
+  sizes: string
+  chip?: string | null
+  preload?: boolean
+}
+
+export function CardImage({image, sizes, chip, preload = false}: CardImageProps) {
+  const alt = image?.alt?.trim()
+  const dimensions = getCroppedDimensions(image)
+  if (!alt || !dimensions) return null
+
+  const src = getImageUrl(image, {width: Math.min(dimensions.width, 2000)})
+  if (!src) return null
+
+  const ratio = dimensions.width / dimensions.height
+  const fit = Math.abs(ratio - FRAME_RATIO) / FRAME_RATIO <= COVER_TOLERANCE
+    ? 'cover'
+    : 'contain'
+
+  return (
+    <div className={styles.frame} data-fit={fit}>
+      <Image
+        className={styles.image}
+        src={src}
+        alt={alt}
+        width={dimensions.width}
+        height={dimensions.height}
+        sizes={sizes}
+        quality={90}
+        preload={preload}
+      />
+      {chip?.trim() && <span className={styles.chip}>{chip.trim()}</span>}
+    </div>
+  )
+}

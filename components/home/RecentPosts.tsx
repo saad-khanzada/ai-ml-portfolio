@@ -1,9 +1,8 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type {BLOG_POSTS_QUERY_RESULT} from '@/types/sanity.generated'
 import {Card} from '@/components/ui/Card'
 import {SectionHeading} from '@/components/ui/SectionHeading'
-import {getImageUrl} from '@/sanity/lib/image'
+import {CardImage} from '@/components/ui/CardImage'
 import {contentDate} from '@/lib/contentDate'
 import styles from './HomeSections.module.css'
 
@@ -38,10 +37,6 @@ export function RecentPosts({
           const date = contentDate(post.publishedAt, true)
           const author = post.author?.name?.trim()
           const excerpt = post.excerpt?.trim()
-          const alt = post.coverImage?.alt?.trim()
-          const imageUrl = alt
-            ? getImageUrl(post.coverImage, {width: 1200, height: 750})
-            : null
 
           return (
             <Card
@@ -51,16 +46,10 @@ export function RecentPosts({
                 enableDetailLinks ? styles.clickableCard : '',
               ].filter(Boolean).join(' ')}
             >
-              {imageUrl && alt && (
-                <Image
-                  className={styles.blogImage}
-                  src={imageUrl}
-                  alt={alt}
-                  width={1200}
-                  height={750}
-                  sizes="(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw"
-                />
-              )}
+              <CardImage
+                image={post.coverImage}
+                sizes="(min-width: 72rem) 22rem, (min-width: 48rem) 45vw, calc(100vw - 2.5rem)"
+              />
               <h3 className={styles.title}>
                 {enableDetailLinks ? (
                   <Link className={styles.cardLink} href={'/blog/' + post.slug}>

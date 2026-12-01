@@ -58,3 +58,26 @@ export function getImageUrl(
     return null
   }
 }
+
+/**
+ * Pixel dimensions of an image after its saved Sanity crop, read from the
+ * asset reference (image-<id>-<width>x<height>-<format>). Returns null when the
+ * reference or crop values are unusable.
+ */
+export function getCroppedDimensions(
+  image: PortfolioImage | null | undefined,
+): {width: number; height: number} | null {
+  const match = image?.asset?._ref?.match(/^image-.+-(\d+)x(\d+)-[a-z0-9]+$/i)
+  if (!match) return null
+  const crop = image?.crop
+  const fractions = [
+    crop?.left ?? 0, crop?.right ?? 0,
+    crop?.top ?? 0, crop?.bottom ?? 0,
+  ]
+  if (fractions.some((value) => !Number.isFinite(value) || value < 0 || value > 1)) {
+    return null
+  }
+  const width = Math.round(Number(match[1]) * (1 - fractions[0] - fractions[1]))
+  const height = Math.round(Number(match[2]) * (1 - fractions[2] - fractions[3]))
+  return width > 0 && height > 0 ? {width, height} : null
+}

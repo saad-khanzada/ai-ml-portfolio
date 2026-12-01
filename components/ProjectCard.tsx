@@ -1,9 +1,8 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type {PROJECTS_QUERY_RESULT} from '@/types/sanity.generated'
 import {Card} from '@/components/ui/Card'
 import {SkillBadge} from '@/components/ui/SkillBadge'
-import {getImageUrl} from '@/sanity/lib/image'
+import {CardImage} from '@/components/ui/CardImage'
 import styles from './ProjectCard.module.css'
 
 type ProjectCardProps = {
@@ -24,10 +23,6 @@ export function ProjectCard({
 
   const summary = project.summary?.trim()
   const category = project.primaryCategory?.title?.trim()
-  const alt = project.coverImage?.alt?.trim()
-  const imageUrl = alt
-    ? getImageUrl(project.coverImage, {width: 1200, height: 750})
-    : null
   const technologies = (project.technologies ?? []).filter(
     (skill) => skill?.name?.trim(),
   )
@@ -75,16 +70,7 @@ export function ProjectCard({
       listing ? styles.listing : '',
       href ? styles.clickableCard : '',
     ].filter(Boolean).join(' ')}>
-      {imageUrl && alt && (
-        <Image
-          className={styles.image}
-          src={imageUrl}
-          alt={alt}
-          width={1200}
-          height={750}
-          sizes={sizes}
-        />
-      )}
+      <CardImage image={project.coverImage} sizes={sizes} />
       {listing ? <div className={styles.listingBody}>{content}</div> : content}
     </Card>
   )

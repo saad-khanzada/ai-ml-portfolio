@@ -24,7 +24,9 @@ export function imagePresentation(image: ImageValue | null | undefined, includeF
 
   // Preserve the saved composition; display sizing adds no further crop.
   const source = image
-  const url = getImageUrl(source, {width: 1440})
+  // Request up to 2400px so screenshots stay sharp on high-density displays;
+  // the loader never requests more than the saved composition's width.
+  const url = getImageUrl(source, {width: Math.min(2400, Math.max(1, Math.round(width)))})
   let originalUrl: string | undefined
   if (includeFullSizeUrl && url) {
     try {
@@ -56,12 +58,12 @@ export function ContentImage({
   if (!natural) return null
 
   const coverUrl = variant === 'cover'
-    ? getImageUrl(image, {width: 1440, height: 810})
+    ? getImageUrl(image, {width: 1920, height: 1080})
     : null
   if (variant === 'cover' && !coverUrl) return null
 
   const presentation = coverUrl
-    ? {...natural, url: coverUrl, width: 1440, height: 810}
+    ? {...natural, url: coverUrl, width: 1920, height: 1080}
     : natural
 
   const ratio = presentation.width / presentation.height
@@ -113,6 +115,7 @@ export function ContentImage({
           ? '(min-width: 1024px) ' + desktopWidth + 'px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2.5rem)'
           : '(min-width: 960px) 896px, 100vw'}
         preload={preload}
+        quality={90}
         className={styles.image}
       />
       {(caption || screenshot) && (
