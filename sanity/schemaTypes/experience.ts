@@ -51,6 +51,7 @@ export const experience = defineType({
           {title: 'Freelance', value: 'freelance'},
           {title: 'Self-employed', value: 'self-employed'},
           {title: 'Volunteer', value: 'volunteer'},
+          {title: 'Training', value: 'training'},
         ],
       },
     }),

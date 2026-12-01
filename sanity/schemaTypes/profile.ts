@@ -4,6 +4,10 @@ export const profile = defineType({
   name: 'profile',
   title: 'Profile / Site Settings',
   type: 'document',
+  groups: [
+    {name: 'homepage', title: 'Homepage'},
+    {name: 'contact', title: 'Contact & booking'},
+  ],
   fields: [
     defineField({
       name: 'name',
@@ -165,6 +169,62 @@ export const profile = defineType({
         ],
         preview: {select: {title: 'qualification', subtitle: 'institution'}},
       })],
+    }),
+    defineField({
+      name: 'heroLabel',
+      title: 'Homepage label',
+      type: 'string',
+      group: 'homepage',
+      description: 'Short line above the main headline, e.g. the primary specialization.',
+    }),
+    defineField({
+      name: 'heroHeadline',
+      title: 'Homepage headline',
+      type: 'text',
+      rows: 2,
+      group: 'homepage',
+      description: 'The main homepage headline (H1). Keep it to one or two short sentences.',
+    }),
+    defineField({
+      name: 'heroSubheadline',
+      title: 'Homepage supporting text',
+      type: 'text',
+      rows: 3,
+      group: 'homepage',
+    }),
+    defineField({
+      name: 'whatsappNumber',
+      title: 'WhatsApp number',
+      type: 'string',
+      group: 'contact',
+      description: 'International format with country code, e.g. +923001234567. Used for the Chat on WhatsApp button.',
+      validation: (Rule) => Rule.custom((value) =>
+        !value || /^\+[1-9]\d{7,14}$/.test(value.replace(/[\s-]/g, ''))
+          ? true
+          : 'Use international format, e.g. +923001234567.'
+      ),
+    }),
+    defineField({
+      name: 'whatsappMessage',
+      title: 'WhatsApp pre-filled message',
+      type: 'text',
+      rows: 2,
+      group: 'contact',
+      description: 'Optional. The message a visitor sees ready to send when WhatsApp opens.',
+    }),
+    defineField({
+      name: 'bookingUrl',
+      title: 'Booking page URL (Cal.com)',
+      type: 'url',
+      group: 'contact',
+      description: 'Paste your Cal.com event link after setting it up and making a test booking. The Book a Free Discovery Call button appears only when this is filled in.',
+      validation: (Rule) => Rule.uri({scheme: ['https'], allowRelative: false}),
+    }),
+    defineField({
+      name: 'contactAddress',
+      title: 'Location shown on Contact',
+      type: 'string',
+      group: 'contact',
     }),
     defineField({
       name: 'projectsCtaText',

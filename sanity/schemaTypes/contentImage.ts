@@ -30,7 +30,7 @@ export const contentImage = defineType({
       name: 'alt',
       title: 'Alternative text',
       type: 'string',
-      description: 'Describe the image for someone who cannot see it.',
+      description: 'Describe the image for someone who cannot see it. Tip: export screenshots at 2x (2000px+ wide) as PNG so they stay sharp.',
     }),
     defineField({
       name: 'caption',

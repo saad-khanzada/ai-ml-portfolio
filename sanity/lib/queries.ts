@@ -63,7 +63,14 @@ export const PROFILE_QUERY = defineQuery(`
     siteTitle,
     seoTitle,
     seoDescription,
-    socialImage
+    socialImage,
+    heroLabel,
+    heroHeadline,
+    heroSubheadline,
+    whatsappNumber,
+    whatsappMessage,
+    bookingUrl,
+    contactAddress
   }
 `)
 
@@ -77,6 +84,7 @@ export const PROJECTS_QUERY = defineQuery(`
     coverImage,
     projectDate,
     "featured": coalesce(featured, false),
+    projectType,
     tags,
     primaryCategory-> {
       _id,
@@ -112,14 +120,18 @@ export const PROJECT_BY_SLUG_QUERY = defineQuery(`
       name,
       category
     },
+    projectType,
     problem,
     objective,
     approach,
     content,
+    decisionPoints,
+    exceptionHandling,
     results,
     metrics,
     screenshots,
     challenges,
+    limitations,
     whatILearned,
     githubUrl,
     liveDemoUrl,
@@ -221,5 +233,47 @@ export const CERTIFICATIONS_QUERY = defineQuery(`
       category
     },
     "featured": coalesce(featured, false)
+  }
+`)
+
+export const SERVICES_QUERY = defineQuery(`
+  *[_type == "service" && defined(slug.current)]
+  | order(
+    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,
+    coalesce(displayOrder, 2147483647) asc,
+    title asc,
+    _id asc
+  ) {
+    _id,
+    title,
+    "slug": slug.current,
+    tier,
+    availability,
+    shortDescription,
+    problem,
+    whatWeBuild,
+    outcomes,
+    notIncluded,
+    relatedProjects[]-> {
+      _id,
+      title,
+      summary,
+      "slug": slug.current,
+      coverImage,
+      projectDate,
+      "featured": coalesce(featured, false),
+      projectType,
+      tags,
+      primaryCategory-> {
+        _id,
+        title,
+        "slug": slug.current
+      },
+      technologies[]-> {
+        _id,
+        name,
+        category
+      }
+    }
   }
 `)

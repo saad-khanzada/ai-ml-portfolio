@@ -8,6 +8,13 @@ type ProjectCardProps = {
   headingLevel?: 'h2' | 'h3'
 }
 
+export const PROJECT_TYPE_LABELS: Record<string, string> = {
+  demo: 'Portfolio demo',
+  prototype: 'Prototype',
+  client: 'Client project',
+  internal: 'Internal tool',
+}
+
 function projectHref(slug: string | null | undefined): string | null {
   return slug && slug.length <= 96 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
     ? '/projects/' + slug
@@ -33,6 +40,7 @@ export function ProjectCard({
       href={enableDetailLink ? projectHref(project.slug) : null}
       image={project.coverImage}
       imageSizes={sizes}
+      chip={project.projectType ? PROJECT_TYPE_LABELS[project.projectType] : null}
       label={project.primaryCategory?.title}
       description={project.summary}
       tags={technologies}

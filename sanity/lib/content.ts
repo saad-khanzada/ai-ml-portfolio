@@ -12,6 +12,7 @@ import {
   PROJECT_BY_SLUG_QUERY,
   PROJECT_CATEGORIES_QUERY,
   PROJECTS_QUERY,
+  SERVICES_QUERY,
   SKILLS_QUERY,
 } from './queries'
 
@@ -55,4 +56,8 @@ export const getExperience = cache(() =>
 
 export const getCertifications = cache(() =>
   fetchPublishedQuery(CERTIFICATIONS_QUERY),
+)
+
+export const getServices = cache(() =>
+  fetchPublishedQuery(SERVICES_QUERY),
 )

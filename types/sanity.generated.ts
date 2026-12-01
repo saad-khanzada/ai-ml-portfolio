@@ -15,18 +15,47 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: sanity/schema.json
-export type ProfileReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "profile";
-};
-
 export type ProjectReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "project";
+};
+
+export type Service = {
+  _id: string;
+  _type: "service";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  tier?: "primary" | "core" | "additional";
+  availability?: "available" | "on-request";
+  shortDescription?: string;
+  problem?: string;
+  whatWeBuild?: Array<string>;
+  outcomes?: Array<string>;
+  notIncluded?: Array<string>;
+  relatedProjects?: Array<
+    {
+      _key: string;
+    } & ProjectReference
+  >;
+  displayOrder?: number;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
+export type ProfileReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "profile";
 };
 
 export type BlogPost = {
@@ -98,12 +127,6 @@ export type ContentImage = {
   caption?: string;
 };
 
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -148,6 +171,13 @@ export type Profile = {
     _type: "educationEntry";
     _key: string;
   }>;
+  heroLabel?: string;
+  heroHeadline?: string;
+  heroSubheadline?: string;
+  whatsappNumber?: string;
+  whatsappMessage?: string;
+  bookingUrl?: string;
+  contactAddress?: string;
   projectsCtaText?: string;
   resumeCtaText?: string;
   contactCtaHeading?: string;
@@ -203,7 +233,8 @@ export type Experience = {
     | "contract"
     | "freelance"
     | "self-employed"
-    | "volunteer";
+    | "volunteer"
+    | "training";
   startDate?: string;
   isCurrent?: boolean;
   endDate?: string;
@@ -244,6 +275,7 @@ export type Project = {
   slug?: Slug;
   coverImage?: ContentImage;
   projectDate?: string;
+  projectType?: "demo" | "prototype" | "client" | "internal";
   featured?: boolean;
   tags?: Array<string>;
   problem?: RichText;
@@ -263,6 +295,9 @@ export type Project = {
       _key: string;
     } & ContentImage
   >;
+  decisionPoints?: RichText;
+  exceptionHandling?: RichText;
+  limitations?: RichText;
   challenges?: RichText;
   whatILearned?: RichText;
   githubUrl?: string;
@@ -422,13 +457,14 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | ProfileReference
   | ProjectReference
+  | Service
+  | Slug
+  | ProfileReference
   | BlogPost
   | RichText
   | SanityImageAssetReference
   | ContentImage
-  | Slug
   | SanityFileAssetReference
   | Profile
   | SkillReference
@@ -482,7 +518,7 @@ export type SKILLS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: PROFILE_QUERY
-// Query: *[_type == "profile" && _id == $profileId][0] {    _id,    name,    headline,    introduction,    bio,    profileImage,    email,    location,    resume {      asset-> {        _id,        url,        originalFilename,        mimeType,        size      }    },    githubUrl,    linkedinUrl,    huggingFaceUrl,    additionalSocialLinks,    education,    projectsCtaText,    resumeCtaText,    contactCtaHeading,    contactCtaText,    footerTagline,    footerText,    siteTitle,    seoTitle,    seoDescription,    socialImage  }
+// Query: *[_type == "profile" && _id == $profileId][0] {    _id,    name,    headline,    introduction,    bio,    profileImage,    email,    location,    resume {      asset-> {        _id,        url,        originalFilename,        mimeType,        size      }    },    githubUrl,    linkedinUrl,    huggingFaceUrl,    additionalSocialLinks,    education,    projectsCtaText,    resumeCtaText,    contactCtaHeading,    contactCtaText,    footerTagline,    footerText,    siteTitle,    seoTitle,    seoDescription,    socialImage,    heroLabel,    heroHeadline,    heroSubheadline,    whatsappNumber,    whatsappMessage,    bookingUrl,    contactAddress  }
 export type PROFILE_QUERY_RESULT = {
   _id: string;
   name: string | null;
@@ -530,11 +566,18 @@ export type PROFILE_QUERY_RESULT = {
   seoTitle: string | null;
   seoDescription: string | null;
   socialImage: ContentImage | null;
+  heroLabel: string | null;
+  heroHeadline: string | null;
+  heroSubheadline: string | null;
+  whatsappNumber: string | null;
+  whatsappMessage: string | null;
+  bookingUrl: string | null;
+  contactAddress: string | null;
 } | null;
 
 // Source: sanity/lib/queries.ts
 // Variable: PROJECTS_QUERY
-// Query: *[_type == "project"]  | order(projectDate desc, _id asc) {    _id,    title,    summary,    "slug": slug.current,    coverImage,    projectDate,    "featured": coalesce(featured, false),    tags,    primaryCategory-> {      _id,      title,      "slug": slug.current    },    technologies[]-> {      _id,      name,      category    }  }
+// Query: *[_type == "project"]  | order(projectDate desc, _id asc) {    _id,    title,    summary,    "slug": slug.current,    coverImage,    projectDate,    "featured": coalesce(featured, false),    projectType,    tags,    primaryCategory-> {      _id,      title,      "slug": slug.current    },    technologies[]-> {      _id,      name,      category    }  }
 export type PROJECTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -543,6 +586,7 @@ export type PROJECTS_QUERY_RESULT = Array<{
   coverImage: ContentImage | null;
   projectDate: string | null;
   featured: boolean | false;
+  projectType: "client" | "demo" | "internal" | "prototype" | null;
   tags: Array<string> | null;
   primaryCategory: {
     _id: string;
@@ -558,7 +602,7 @@ export type PROJECTS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: PROJECT_BY_SLUG_QUERY
-// Query: *[_type == "project" && defined(slug.current) && slug.current == $slug]  | order(_id asc) [0] {    _id,    title,    summary,    "slug": slug.current,    coverImage,    projectDate,    "featured": coalesce(featured, false),    tags,    primaryCategory-> {      _id,      title,      "slug": slug.current    },    technologies[]-> {      _id,      name,      category    },    problem,    objective,    approach,    content,    results,    metrics,    screenshots,    challenges,    whatILearned,    githubUrl,    liveDemoUrl,    huggingFaceUrl,    notebookUrl,    datasetUrl,    videoUrl,    seoTitle,    seoDescription  }
+// Query: *[_type == "project" && defined(slug.current) && slug.current == $slug]  | order(_id asc) [0] {    _id,    title,    summary,    "slug": slug.current,    coverImage,    projectDate,    "featured": coalesce(featured, false),    tags,    primaryCategory-> {      _id,      title,      "slug": slug.current    },    technologies[]-> {      _id,      name,      category    },    projectType,    problem,    objective,    approach,    content,    decisionPoints,    exceptionHandling,    results,    metrics,    screenshots,    challenges,    limitations,    whatILearned,    githubUrl,    liveDemoUrl,    huggingFaceUrl,    notebookUrl,    datasetUrl,    videoUrl,    seoTitle,    seoDescription  }
 export type PROJECT_BY_SLUG_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -578,10 +622,13 @@ export type PROJECT_BY_SLUG_QUERY_RESULT = {
     name: string | null;
     category: string | null;
   }> | null;
+  projectType: "client" | "demo" | "internal" | "prototype" | null;
   problem: RichText | null;
   objective: RichText | null;
   approach: RichText | null;
   content: RichText | null;
+  decisionPoints: RichText | null;
+  exceptionHandling: RichText | null;
   results: RichText | null;
   metrics: Array<{
     label?: string;
@@ -596,6 +643,7 @@ export type PROJECT_BY_SLUG_QUERY_RESULT = {
     } & ContentImage
   > | null;
   challenges: RichText | null;
+  limitations: RichText | null;
   whatILearned: RichText | null;
   githubUrl: string | null;
   liveDemoUrl: string | null;
@@ -670,6 +718,7 @@ export type EXPERIENCE_QUERY_RESULT = Array<{
     | "internship"
     | "part-time"
     | "self-employed"
+    | "training"
     | "volunteer"
     | null;
   startDate: string | null;
@@ -707,18 +756,56 @@ export type CERTIFICATIONS_QUERY_RESULT = Array<{
   featured: boolean | false;
 }>;
 
+// Source: sanity/lib/queries.ts
+// Variable: SERVICES_QUERY
+// Query: *[_type == "service" && defined(slug.current)]  | order(    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,    coalesce(displayOrder, 2147483647) asc,    title asc,    _id asc  ) {    _id,    title,    "slug": slug.current,    tier,    availability,    shortDescription,    problem,    whatWeBuild,    outcomes,    notIncluded,    relatedProjects[]-> {      _id,      title,      summary,      "slug": slug.current,      coverImage,      projectDate,      "featured": coalesce(featured, false),      projectType,      tags,      primaryCategory-> {        _id,        title,        "slug": slug.current      },      technologies[]-> {        _id,        name,        category      }    }  }
+export type SERVICES_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  tier: "additional" | "core" | "primary" | null;
+  availability: "available" | "on-request" | null;
+  shortDescription: string | null;
+  problem: string | null;
+  whatWeBuild: Array<string> | null;
+  outcomes: Array<string> | null;
+  notIncluded: Array<string> | null;
+  relatedProjects: Array<{
+    _id: string;
+    title: string | null;
+    summary: string | null;
+    slug: string | null;
+    coverImage: ContentImage | null;
+    projectDate: string | null;
+    featured: boolean | false;
+    projectType: "client" | "demo" | "internal" | "prototype" | null;
+    tags: Array<string> | null;
+    primaryCategory: {
+      _id: string;
+      title: string | null;
+      slug: string | null;
+    } | null;
+    technologies: Array<{
+      _id: string;
+      name: string | null;
+      category: string | null;
+    }> | null;
+  }> | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "projectCategory"]\n  | order(coalesce(displayOrder, 2147483647) asc, title asc, _id asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    description,\n    displayOrder\n  }\n': PROJECT_CATEGORIES_QUERY_RESULT;
     '\n  *[_type == "skill"]\n  | order(coalesce(displayOrder, 2147483647) asc, name asc, _id asc) {\n    _id,\n    name,\n    category,\n    displayOrder,\n    "featured": coalesce(featured, false),\n    level,\n    icon {\n      _type,\n      asset,\n      alt,\n      crop,\n      hotspot\n    }\n  }\n': SKILLS_QUERY_RESULT;
-    '\n  *[_type == "profile" && _id == $profileId][0] {\n    _id,\n    name,\n    headline,\n    introduction,\n    bio,\n    profileImage,\n    email,\n    location,\n    resume {\n      asset-> {\n        _id,\n        url,\n        originalFilename,\n        mimeType,\n        size\n      }\n    },\n    githubUrl,\n    linkedinUrl,\n    huggingFaceUrl,\n    additionalSocialLinks,\n    education,\n    projectsCtaText,\n    resumeCtaText,\n    contactCtaHeading,\n    contactCtaText,\n    footerTagline,\n    footerText,\n    siteTitle,\n    seoTitle,\n    seoDescription,\n    socialImage\n  }\n': PROFILE_QUERY_RESULT;
-    '\n  *[_type == "project"]\n  | order(projectDate desc, _id asc) {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    }\n  }\n': PROJECTS_QUERY_RESULT;
-    '\n  *[_type == "project" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    },\n    problem,\n    objective,\n    approach,\n    content,\n    results,\n    metrics,\n    screenshots,\n    challenges,\n    whatILearned,\n    githubUrl,\n    liveDemoUrl,\n    huggingFaceUrl,\n    notebookUrl,\n    datasetUrl,\n    videoUrl,\n    seoTitle,\n    seoDescription\n  }\n': PROJECT_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "profile" && _id == $profileId][0] {\n    _id,\n    name,\n    headline,\n    introduction,\n    bio,\n    profileImage,\n    email,\n    location,\n    resume {\n      asset-> {\n        _id,\n        url,\n        originalFilename,\n        mimeType,\n        size\n      }\n    },\n    githubUrl,\n    linkedinUrl,\n    huggingFaceUrl,\n    additionalSocialLinks,\n    education,\n    projectsCtaText,\n    resumeCtaText,\n    contactCtaHeading,\n    contactCtaText,\n    footerTagline,\n    footerText,\n    siteTitle,\n    seoTitle,\n    seoDescription,\n    socialImage,\n    heroLabel,\n    heroHeadline,\n    heroSubheadline,\n    whatsappNumber,\n    whatsappMessage,\n    bookingUrl,\n    contactAddress\n  }\n': PROFILE_QUERY_RESULT;
+    '\n  *[_type == "project"]\n  | order(projectDate desc, _id asc) {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    projectType,\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    }\n  }\n': PROJECTS_QUERY_RESULT;
+    '\n  *[_type == "project" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    },\n    projectType,\n    problem,\n    objective,\n    approach,\n    content,\n    decisionPoints,\n    exceptionHandling,\n    results,\n    metrics,\n    screenshots,\n    challenges,\n    limitations,\n    whatILearned,\n    githubUrl,\n    liveDemoUrl,\n    huggingFaceUrl,\n    notebookUrl,\n    datasetUrl,\n    videoUrl,\n    seoTitle,\n    seoDescription\n  }\n': PROJECT_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "blogPost" && defined(slug.current)]\n  | order(publishedAt desc, _id asc) {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    tags,\n    "featured": coalesce(featured, false),\n    author-> {\n      _id,\n      name\n    }\n  }\n': BLOG_POSTS_QUERY_RESULT;
     '\n  *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    body,\n    publishedAt,\n    tags,\n    "featured": coalesce(featured, false),\n    author-> {\n      _id,\n      name,\n      headline,\n      profileImage\n    },\n    relatedProject-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage\n    },\n    seoTitle,\n    seoDescription\n  }\n': BLOG_POST_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "experience"]\n  | order(coalesce(isCurrent, false) desc, startDate desc, _id asc) {\n    _id,\n    "featuredOnHome": coalesce(featuredOnHome, false),\n    role,\n    organization,\n    employmentType,\n    startDate,\n    endDate,\n    "isCurrent": coalesce(isCurrent, false),\n    location,\n    workplaceType,\n    description,\n    responsibilities,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    organizationLogo,\n    externalUrl\n  }\n': EXPERIENCE_QUERY_RESULT;
     '\n  *[_type == "certification"]\n  | order(coalesce(featured, false) desc, issueDate desc, _id asc) {\n    _id,\n    title,\n    provider,\n    issueDate,\n    credentialId,\n    credentialUrl,\n    certificateImage,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    "featured": coalesce(featured, false)\n  }\n': CERTIFICATIONS_QUERY_RESULT;
+    '\n  *[_type == "service" && defined(slug.current)]\n  | order(\n    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,\n    coalesce(displayOrder, 2147483647) asc,\n    title asc,\n    _id asc\n  ) {\n    _id,\n    title,\n    "slug": slug.current,\n    tier,\n    availability,\n    shortDescription,\n    problem,\n    whatWeBuild,\n    outcomes,\n    notIncluded,\n    relatedProjects[]-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage,\n      projectDate,\n      "featured": coalesce(featured, false),\n      projectType,\n      tags,\n      primaryCategory-> {\n        _id,\n        title,\n        "slug": slug.current\n      },\n      technologies[]-> {\n        _id,\n        name,\n        category\n      }\n    }\n  }\n': SERVICES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

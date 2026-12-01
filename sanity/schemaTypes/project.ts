@@ -70,6 +70,21 @@ export const project = defineType({
       }),
     }),
     defineField({
+      name: 'projectType',
+      title: 'Project type',
+      type: 'string',
+      description: 'Shown on the project card so visitors know what kind of work this is.',
+      options: {
+        list: [
+          {title: 'Portfolio demonstration', value: 'demo'},
+          {title: 'Prototype', value: 'prototype'},
+          {title: 'Client project', value: 'client'},
+          {title: 'Internal tool', value: 'internal'},
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
       name: 'featured',
       title: 'Featured project',
       type: 'boolean',
@@ -156,6 +171,24 @@ export const project = defineType({
             : 'Add alternative text for this screenshot.'
         }),
       })],
+    }),
+    defineField({
+      name: 'decisionPoints',
+      title: 'Decision points',
+      type: 'richText',
+      description: 'Where the workflow decides what happens next (e.g. qualified, duplicate, needs review).',
+    }),
+    defineField({
+      name: 'exceptionHandling',
+      title: 'Exception handling',
+      type: 'richText',
+      description: 'What happens when input is incomplete or a step fails.',
+    }),
+    defineField({
+      name: 'limitations',
+      title: 'Limitations',
+      type: 'richText',
+      description: 'Honest boundaries: what this build does not do or has not been tested for.',
     }),
     defineField({name: 'challenges', title: 'Challenges', type: 'richText'}),
     defineField({name: 'whatILearned', title: 'What I learned', type: 'richText'}),

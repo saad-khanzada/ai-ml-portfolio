@@ -8,6 +8,7 @@ import {experience} from './experience'
 import {certification} from './certification'
 import {profile} from './profile'
 import {blogPost} from './blogPost'
+import {service} from './service'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
@@ -20,5 +21,6 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     certification,
     profile,
     blogPost,
+    service,
   ],
 }
