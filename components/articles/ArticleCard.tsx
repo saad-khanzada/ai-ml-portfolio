@@ -44,7 +44,7 @@ export function ArticleCard({
   )
 }
 
-/** Larger card for the selected featured article on /articles. */
+/** Larger card for the newest article at the top of /articles. */
 export function FeaturedArticle({article}: {article: ArticleSummary}) {
   const title = article.title?.trim()
   const href = articleHref(article.slug)
@@ -54,7 +54,7 @@ export function FeaturedArticle({article}: {article: ArticleSummary}) {
       <CardImage
         image={article.coverImage}
         sizes="(min-width: 64rem) 36rem, calc(100vw - 2.5rem)"
-        chip="Featured"
+        chip="Latest"
         preload
       />
       <div className={styles.featuredBody}>

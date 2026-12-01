@@ -1249,6 +1249,17 @@ Each step is a separate commit with a Vercel Preview deployment.
     93, article 89-94 (same range as before), CLS 0; accessibility 100 after a
     small contrast fix in the home diagram.
 
+14. Related content and latest article: articles gain "Related projects" and
+    "Related articles" pickers in Studio (search published items, add or remove,
+    reorder, up to 4 each; weak references so linked items can still be
+    unpublished). Articles show them as compact rows (thumbnail, title, short
+    description, "View project" / "Read article") with singular or plural
+    headings, hidden when empty. The previous single "Related project" field is
+    kept for the live V1 site and used only when the new list is empty. The
+    automatic same-category "Related insights" grid is replaced by the
+    hand-picked list. Insights now leads with the newest published article
+    ("Latest"); the manual featured toggle is hidden in Studio.
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.

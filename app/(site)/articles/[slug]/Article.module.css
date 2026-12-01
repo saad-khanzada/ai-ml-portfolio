@@ -251,16 +251,7 @@
   line-height: 1.6;
 }
 
-.relatedProject {
-  margin: 1.5rem 0 0;
-  color: var(--site-text-muted);
-  font-size: 0.9375rem;
-}
 
-.relatedProject a {
-  color: var(--site-text);
-  text-underline-offset: 0.25em;
-}
 
 .cta {
   display: grid;
@@ -332,18 +323,4 @@
   .pagerLink[data-align='end'] {
     text-align: right;
   }
-}
-
-/* Related insights */
-.related {
-  width: 100%;
-  max-width: none;
-  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
-}
-
-.relatedHeading {
-  margin: 0 0 1.5rem;
-  font-size: 1.375rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
 }

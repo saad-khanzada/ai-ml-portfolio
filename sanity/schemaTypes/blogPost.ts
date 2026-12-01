@@ -131,16 +131,57 @@ export const blogPost = defineType({
       validation: (Rule) => Rule.unique(),
     }),
     defineField({
-      name: 'relatedProject',
-      title: 'Related project',
-      type: 'reference',
-      to: [{type: 'project'}],
+      name: 'relatedProjects',
+      title: 'Related projects',
+      type: 'array',
+      description: 'Search and add one or more published projects. Drag to reorder; remove an item from its menu. Leave empty to hide the section.',
+      of: [defineArrayMember({
+        type: 'reference',
+        to: [{type: 'project'}],
+        // Weak, so a linked project can still be unpublished or deleted; the site skips it.
+        weak: true,
+        options: {
+          disableNew: true,
+          filter: 'defined(slug.current) && !(_id in path("drafts.**"))',
+        },
+      })],
+      validation: (Rule) => Rule.unique().max(4),
     }),
     defineField({
+      name: 'relatedArticles',
+      title: 'Related articles',
+      type: 'array',
+      description: 'Search and add one or more published articles. Drag to reorder; remove an item from its menu. Leave empty to hide the section.',
+      of: [defineArrayMember({
+        type: 'reference',
+        to: [{type: 'blogPost'}],
+        weak: true,
+        options: {
+          disableNew: true,
+          filter: ({document}) => ({
+            filter: 'defined(slug.current) && !(_id in path("drafts.**")) && _id != $self',
+            params: {self: String(document._id ?? '').replace(/^drafts\./, '')},
+          }),
+        },
+      })],
+      validation: (Rule) => Rule.unique().max(4),
+    }),
+    defineField({
+      // Previous single-project field. Still read by the live site, so it is kept;
+      // shown only while it has a value and used only when Related projects is empty.
+      name: 'relatedProject',
+      title: 'Related project (previous field)',
+      type: 'reference',
+      to: [{type: 'project'}],
+      description: 'Kept for compatibility. Used only when Related projects above is empty. Add the project there instead.',
+      hidden: ({document}) => !document?.relatedProject,
+    }),
+    defineField({
+      // Replaced by automatic ordering: the newest article leads the Insights page.
       name: 'featured',
       title: 'Featured article',
       type: 'boolean',
-      description: 'Show this article in the large featured slot on /articles. If several are featured, the newest is used.',
+      hidden: true,
       initialValue: false,
     }),
     defineField({

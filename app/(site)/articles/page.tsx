@@ -66,9 +66,8 @@ export default async function ArticlesPage({searchParams}: PageProps) {
     : undefined
   const invalidCategory = Boolean(requestedCategory && !selectedCategory)
 
-  const featured = !requestedCategory
-    ? visible.find((article) => article.featured)
-    : undefined
+  // The newest published article leads the page (the list is ordered newest first).
+  const featured = !requestedCategory ? visible[0] : undefined
   const pool = (selectedCategory
     ? visible.filter((article) => article.category?._id === selectedCategory._id)
     : visible
@@ -104,7 +103,7 @@ export default async function ArticlesPage({searchParams}: PageProps) {
       ) : (
         <>
           {showFeatured && (
-            <section aria-label="Featured article" className={styles.featured}>
+            <section aria-label="Latest article" className={styles.featured}>
               <FeaturedArticle article={featured} />
             </section>
           )}
@@ -134,10 +133,10 @@ export default async function ArticlesPage({searchParams}: PageProps) {
               <EmptyState title="Category not found" description="Choose another category or view all articles." />
               <Link className="site-button site-button-secondary" href="/articles">View all articles</Link>
             </div>
-          ) : (
+          ) : (selectedCategory || pageItems.length > 0) && (
             <section aria-labelledby="articles-heading" className={styles.results}>
               <h2 id="articles-heading" className={styles.resultsHeading}>
-                {selectedCategory?.title ?? 'Latest articles'}
+                {selectedCategory?.title ?? (showFeatured ? 'More articles' : 'Latest articles')}
               </h2>
               {pageItems.length > 0 ? (
                 <ul className="site-card-grid">
@@ -148,8 +147,8 @@ export default async function ArticlesPage({searchParams}: PageProps) {
               ) : (
                 <EmptyState
                   headingLevel="h3"
-                  title={selectedCategory ? 'No articles in this category yet' : 'No other articles yet'}
-                  description={selectedCategory ? 'Choose another category or view all articles.' : undefined}
+                  title="No articles in this category yet"
+                  description="Choose another category or view all articles."
                 />
               )}
 

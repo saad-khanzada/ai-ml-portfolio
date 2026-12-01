@@ -92,7 +92,7 @@ an unavailable state. Pagination is not implemented.
 | `experience` | Professional records; explicit homepage selection |
 | `certification` | Credentials and optional supporting links |
 | `articleCategory` | CMS-managed Insights categories (title, slug, description, display order) |
-| `blogPost` | Article (titled "Article" in Studio); required category, profile author, optional related project, `articleBody` content |
+| `blogPost` | Article (titled "Article" in Studio); required category, profile author, hand-picked `relatedProjects` and `relatedArticles` (weak references, published items only), legacy `relatedProject` kept for V1, `articleBody` content |
 | `contentImage`, `richText`, `articleBody` | Shared image and Portable Text structures; `articleBody` adds tables, code, YouTube and dividers |
 
 The authoritative profile ID is `site-profile`. Studio hides duplicate creation

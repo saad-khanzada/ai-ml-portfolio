@@ -14,7 +14,7 @@ import {
 } from '@/lib/articles'
 import {ContentImage} from '@/components/content/ContentImage'
 import {ArticleBody} from '@/components/articles/ArticleBody'
-import {ArticleCard} from '@/components/articles/ArticleCard'
+import {RelatedContent, type RelatedItem} from '@/components/articles/RelatedContent'
 import {ArticleSocial} from '@/components/articles/ArticleSocial'
 import {TocTracker} from '@/components/articles/TocTracker'
 import {SectionHeading} from '@/components/ui/SectionHeading'
@@ -92,12 +92,18 @@ export default async function ArticlePage({params}: PageProps) {
   const headings = extractHeadings(article.body)
   const showToc = headings.length >= TOC_MIN_HEADINGS
   const tags = [...new Set((article.tags ?? []).map((tag) => tag.trim()).filter(Boolean))]
-  const related = (article.related ?? []).filter((item) => item.title?.trim() && item.slug)
   const previous = article.previous?.slug ? article.previous : null
   const next = article.next?.slug ? article.next : null
-  const relatedProject = article.relatedProject?.title?.trim() && article.relatedProject.slug
-    ? article.relatedProject
-    : null
+  const relatedArticles: RelatedItem[] = (article.relatedArticles ?? []).flatMap((item) =>
+    item?._id && item._id !== article._id
+      ? [{_id: item._id, title: item.title, slug: item.slug, coverImage: item.coverImage, description: item.excerpt}]
+      : [])
+  // Hand-picked projects; the previous single-project field is used only when none are picked.
+  const pickedProjects = (article.relatedProjects ?? []).filter((item) => item?._id)
+  const relatedProjects: RelatedItem[] = (pickedProjects.length > 0 ? pickedProjects : [article.relatedProject])
+    .flatMap((item) => item?._id
+      ? [{_id: item._id, title: item.title, slug: item.slug, coverImage: item.coverImage, description: item.summary}]
+      : [])
 
   const url = SITE_ORIGIN + '/articles/' + article.slug
   const imageUrl = getImageUrl(article.socialImage?.asset ? article.socialImage : article.coverImage,
@@ -166,12 +172,8 @@ export default async function ArticlePage({params}: PageProps) {
                 </ul>
               )}
 
-              {relatedProject && (
-                <p className={styles.relatedProject}>
-                  Related work:{' '}
-                  <Link href={'/projects/' + relatedProject.slug}>{relatedProject.title}</Link>
-                </p>
-              )}
+              <RelatedContent kind="project" items={relatedProjects} />
+              <RelatedContent kind="article" items={relatedArticles} />
 
               <div className={styles.socialInline}>
                 <ArticleSocial profile={profile} variant="inline" />
@@ -210,16 +212,6 @@ export default async function ArticlePage({params}: PageProps) {
         </nav>
       )}
 
-      {related.length > 0 && (
-        <section className={styles.related} aria-labelledby="related-articles-heading">
-          <h2 id="related-articles-heading" className={styles.relatedHeading}>Related insights</h2>
-          <ul className="site-card-grid">
-            {related.map((item) => (
-              <li key={item._id}><ArticleCard article={item} /></li>
-            ))}
-          </ul>
-        </section>
-      )}
       {showToc && <TocTracker ids={headings.map((heading) => heading.id)} />}
     </main>
   )

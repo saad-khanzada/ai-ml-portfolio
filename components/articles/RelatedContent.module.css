@@ -1,0 +1,132 @@
+/* Compact editorial recommendations: thumbnail, title, short description, action. */
+.related {
+  margin-top: 2.5rem;
+}
+
+.related + .related {
+  margin-top: 2rem;
+}
+
+.heading {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.thumb {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid var(--site-border);
+  border-radius: 0.75rem;
+  background: var(--site-background-warm);
+  transition: border-color 150ms ease;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* One link per row; it covers the whole row for an easy click target. */
+.link {
+  color: var(--site-text);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--site-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.action {
+  margin: 0.125rem 0 0;
+  color: var(--site-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.action span {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+
+@media (hover: hover) {
+  .item:hover .link {
+    color: #16834a;
+  }
+
+  .item:hover .thumb {
+    border-color: var(--site-border-strong);
+  }
+
+  .item:hover .action span {
+    transform: translateX(2px);
+  }
+}
+
+@media (min-width: 40rem) {
+  .item {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1.125rem;
+  }
+}

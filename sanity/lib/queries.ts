@@ -203,33 +203,31 @@ export const ARTICLE_BY_SLUG_QUERY = defineQuery(`
       _id,
       name
     },
+    // Hand-picked recommendations; unpublished or removed items do not resolve and are skipped.
+    "relatedProjects": relatedProjects[defined(@->slug.current) && defined(@->title)]-> {
+      _id,
+      title,
+      summary,
+      "slug": slug.current,
+      coverImage
+    },
+    "relatedArticles": relatedArticles[defined(@->slug.current) && defined(@->title)]-> {
+      _id,
+      title,
+      excerpt,
+      "slug": slug.current,
+      coverImage
+    },
+    // Previous single-project field, used only when relatedProjects is empty.
     relatedProject-> {
       _id,
       title,
       summary,
-      "slug": slug.current
+      "slug": slug.current,
+      coverImage
     },
     seoTitle,
     seoDescription,
-    "related": *[_type == "blogPost" && defined(slug.current) && defined(title) &&
-      _id != ^._id && defined(^.category._ref) && category._ref == ^.category._ref]
-      | order(publishedAt desc) [0...3] {
-        _id,
-        title,
-        excerpt,
-        "slug": slug.current,
-        coverImage,
-        publishedAt,
-        updatedAt,
-        "featured": coalesce(featured, false),
-        tags,
-        category-> {
-          _id,
-          title,
-          "slug": slug.current
-        },
-        "textLength": length(pt::text(body))
-      },
     "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&
       _id != ^._id && publishedAt < ^.publishedAt]
       | order(publishedAt desc) [0] {title, "slug": slug.current},

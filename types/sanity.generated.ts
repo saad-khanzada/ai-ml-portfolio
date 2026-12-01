@@ -65,6 +65,13 @@ export type ProfileReference = {
   [internalGroqTypeReferenceTo]?: "profile";
 };
 
+export type BlogPostReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "blogPost";
+};
+
 export type BlogPost = {
   _id: string;
   _type: "blogPost";
@@ -81,6 +88,16 @@ export type BlogPost = {
   updatedAt?: string;
   author?: ProfileReference;
   tags?: Array<string>;
+  relatedProjects?: Array<
+    {
+      _key: string;
+    } & ProjectReference
+  >;
+  relatedArticles?: Array<
+    {
+      _key: string;
+    } & BlogPostReference
+  >;
   relatedProject?: ProjectReference;
   featured?: boolean;
   seoTitle?: string;
@@ -542,6 +559,7 @@ export type AllSanitySchemaTypes =
   | Slug
   | ArticleCategoryReference
   | ProfileReference
+  | BlogPostReference
   | BlogPost
   | SanityImageAssetReference
   | ContentImage
@@ -774,7 +792,7 @@ export type ARTICLE_CATEGORIES_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: ARTICLE_BY_SLUG_QUERY
-// Query: *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]  | order(_id asc) [0] {    _id,    title,    excerpt,    "slug": slug.current,    coverImage,    publishedAt,    updatedAt,    "featured": coalesce(featured, false),    tags,    category-> {      _id,      title,      "slug": slug.current    },    "textLength": length(pt::text(body)),    body,    socialImage,    author-> {      _id,      name    },    relatedProject-> {      _id,      title,      summary,      "slug": slug.current    },    seoTitle,    seoDescription,    "related": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && defined(^.category._ref) && category._ref == ^.category._ref]      | order(publishedAt desc) [0...3] {        _id,        title,        excerpt,        "slug": slug.current,        coverImage,        publishedAt,        updatedAt,        "featured": coalesce(featured, false),        tags,        category-> {          _id,          title,          "slug": slug.current        },        "textLength": length(pt::text(body))      },    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && publishedAt < ^.publishedAt]      | order(publishedAt desc) [0] {title, "slug": slug.current},    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && publishedAt > ^.publishedAt]      | order(publishedAt asc) [0] {title, "slug": slug.current}  }
+// Query: *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]  | order(_id asc) [0] {    _id,    title,    excerpt,    "slug": slug.current,    coverImage,    publishedAt,    updatedAt,    "featured": coalesce(featured, false),    tags,    category-> {      _id,      title,      "slug": slug.current    },    "textLength": length(pt::text(body)),    body,    socialImage,    author-> {      _id,      name    },    // Hand-picked recommendations; unpublished or removed items do not resolve and are skipped.    "relatedProjects": relatedProjects[defined(@->slug.current) && defined(@->title)]-> {      _id,      title,      summary,      "slug": slug.current,      coverImage    },    "relatedArticles": relatedArticles[defined(@->slug.current) && defined(@->title)]-> {      _id,      title,      excerpt,      "slug": slug.current,      coverImage    },    // Previous single-project field, used only when relatedProjects is empty.    relatedProject-> {      _id,      title,      summary,      "slug": slug.current,      coverImage    },    seoTitle,    seoDescription,    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && publishedAt < ^.publishedAt]      | order(publishedAt desc) [0] {title, "slug": slug.current},    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&      _id != ^._id && publishedAt > ^.publishedAt]      | order(publishedAt asc) [0] {title, "slug": slug.current}  }
 export type ARTICLE_BY_SLUG_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -797,31 +815,29 @@ export type ARTICLE_BY_SLUG_QUERY_RESULT = {
     _id: string;
     name: string | null;
   } | null;
-  relatedProject: {
+  relatedProjects: Array<{
     _id: string;
     title: string | null;
     summary: string | null;
     slug: string | null;
-  } | null;
-  seoTitle: string | null;
-  seoDescription: string | null;
-  related: Array<{
+    coverImage: ContentImage | null;
+  }> | null;
+  relatedArticles: Array<{
     _id: string;
     title: string | null;
     excerpt: string | null;
     slug: string | null;
     coverImage: ContentImage | null;
-    publishedAt: string | null;
-    updatedAt: string | null;
-    featured: boolean | false;
-    tags: Array<string> | null;
-    category: {
-      _id: string;
-      title: string | null;
-      slug: string | null;
-    } | null;
-    textLength: number;
-  }>;
+  }> | null;
+  relatedProject: {
+    _id: string;
+    title: string | null;
+    summary: string | null;
+    slug: string | null;
+    coverImage: ContentImage | null;
+  } | null;
+  seoTitle: string | null;
+  seoDescription: string | null;
   previous: {
     title: string | null;
     slug: string | null;
@@ -932,7 +948,7 @@ declare global {
     '\n  *[_type == "project" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    },\n    projectType,\n    problem,\n    objective,\n    approach,\n    content,\n    decisionPoints,\n    exceptionHandling,\n    results,\n    metrics,\n    screenshots,\n    challenges,\n    limitations,\n    whatILearned,\n    githubUrl,\n    liveDemoUrl,\n    huggingFaceUrl,\n    notebookUrl,\n    datasetUrl,\n    videoUrl,\n    seoTitle,\n    seoDescription\n  }\n': PROJECT_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "blogPost" && defined(slug.current) && defined(title)]\n  | order(publishedAt desc, _id asc) {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    updatedAt,\n    "featured": coalesce(featured, false),\n    tags,\n    category-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    "textLength": length(pt::text(body))\n  }\n': ARTICLES_QUERY_RESULT;
     '\n  *[_type == "articleCategory" && defined(slug.current)]\n  | order(coalesce(displayOrder, 2147483647) asc, title asc, _id asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    description\n  }\n': ARTICLE_CATEGORIES_QUERY_RESULT;
-    '\n  *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    updatedAt,\n    "featured": coalesce(featured, false),\n    tags,\n    category-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    "textLength": length(pt::text(body)),\n    body,\n    socialImage,\n    author-> {\n      _id,\n      name\n    },\n    relatedProject-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current\n    },\n    seoTitle,\n    seoDescription,\n    "related": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && defined(^.category._ref) && category._ref == ^.category._ref]\n      | order(publishedAt desc) [0...3] {\n        _id,\n        title,\n        excerpt,\n        "slug": slug.current,\n        coverImage,\n        publishedAt,\n        updatedAt,\n        "featured": coalesce(featured, false),\n        tags,\n        category-> {\n          _id,\n          title,\n          "slug": slug.current\n        },\n        "textLength": length(pt::text(body))\n      },\n    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt < ^.publishedAt]\n      | order(publishedAt desc) [0] {title, "slug": slug.current},\n    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt > ^.publishedAt]\n      | order(publishedAt asc) [0] {title, "slug": slug.current}\n  }\n': ARTICLE_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    updatedAt,\n    "featured": coalesce(featured, false),\n    tags,\n    category-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    "textLength": length(pt::text(body)),\n    body,\n    socialImage,\n    author-> {\n      _id,\n      name\n    },\n    // Hand-picked recommendations; unpublished or removed items do not resolve and are skipped.\n    "relatedProjects": relatedProjects[defined(@->slug.current) && defined(@->title)]-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage\n    },\n    "relatedArticles": relatedArticles[defined(@->slug.current) && defined(@->title)]-> {\n      _id,\n      title,\n      excerpt,\n      "slug": slug.current,\n      coverImage\n    },\n    // Previous single-project field, used only when relatedProjects is empty.\n    relatedProject-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage\n    },\n    seoTitle,\n    seoDescription,\n    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt < ^.publishedAt]\n      | order(publishedAt desc) [0] {title, "slug": slug.current},\n    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt > ^.publishedAt]\n      | order(publishedAt asc) [0] {title, "slug": slug.current}\n  }\n': ARTICLE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "experience"]\n  | order(coalesce(isCurrent, false) desc, startDate desc, _id asc) {\n    _id,\n    "featuredOnHome": coalesce(featuredOnHome, false),\n    role,\n    organization,\n    employmentType,\n    startDate,\n    endDate,\n    "isCurrent": coalesce(isCurrent, false),\n    location,\n    workplaceType,\n    description,\n    responsibilities,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    organizationLogo,\n    externalUrl\n  }\n': EXPERIENCE_QUERY_RESULT;
     '\n  *[_type == "certification"]\n  | order(coalesce(featured, false) desc, issueDate desc, _id asc) {\n    _id,\n    title,\n    provider,\n    issueDate,\n    credentialId,\n    credentialUrl,\n    certificateImage,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    "featured": coalesce(featured, false)\n  }\n': CERTIFICATIONS_QUERY_RESULT;
     '\n  *[_type == "service" && defined(slug.current)]\n  | order(\n    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,\n    coalesce(displayOrder, 2147483647) asc,\n    title asc,\n    _id asc\n  ) {\n    _id,\n    title,\n    "slug": slug.current,\n    tier,\n    availability,\n    shortDescription,\n    problem,\n    whatWeBuild,\n    outcomes,\n    notIncluded,\n    relatedProjects[]-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage,\n      projectDate,\n      "featured": coalesce(featured, false),\n      projectType,\n      tags,\n      primaryCategory-> {\n        _id,\n        title,\n        "slug": slug.current\n      },\n      technologies[]-> {\n        _id,\n        name,\n        category\n      }\n    }\n  }\n': SERVICES_QUERY_RESULT;
