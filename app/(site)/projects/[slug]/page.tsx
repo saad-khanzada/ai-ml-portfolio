@@ -8,6 +8,7 @@ import {EmptyState} from '@/components/ui/EmptyState'
 import {SkillBadge} from '@/components/ui/SkillBadge'
 import {ContentImage, imagePresentation} from '@/components/content/ContentImage'
 import {RichText, hasRichText, safeContentUrl} from '@/components/content/RichText'
+import {PROJECT_TYPE_LABELS} from '@/components/ProjectCard'
 import styles from './CaseStudy.module.css'
 
 type PageProps = {params: Promise<{slug: string}>}
@@ -47,11 +48,14 @@ export default async function ProjectPage({params}: PageProps) {
   const sections = [
     {id: 'problem', title: 'Problem', value: project.problem},
     {id: 'objective', title: 'Objective', value: project.objective},
-    {id: 'approach', title: 'Approach', value: project.approach},
-    {id: 'implementation', title: 'Implementation', value: project.content},
+    {id: 'approach', title: 'Solution', value: project.approach},
+    {id: 'implementation', title: 'How it works', value: project.content},
+    {id: 'decisions', title: 'Decision points', value: project.decisionPoints},
+    {id: 'exceptions', title: 'Exception handling', value: project.exceptionHandling},
     {id: 'results', title: 'Results', value: project.results},
     {id: 'challenges', title: 'Challenges', value: project.challenges},
-    {id: 'lessons', title: 'What I learned', value: project.whatILearned},
+    {id: 'limitations', title: 'Limitations', value: project.limitations},
+    {id: 'lessons', title: 'Lessons learned', value: project.whatILearned},
   ].filter((section) => hasRichText(section.value, true))
 
   const metrics = (project.metrics ?? []).filter((metric) =>
@@ -78,17 +82,28 @@ export default async function ProjectPage({params}: PageProps) {
     href: safeContentUrl(link.value),
   })).filter((link) => link.href)
 
+  const projectType = project.projectType
+    ? PROJECT_TYPE_LABELS[project.projectType]
+    : null
+
   const date = project.projectDate ? new Date(project.projectDate) : null
   const validDate = date && Number.isFinite(date.getTime()) ? date : null
 
   return (
     <main id="main-content" tabIndex={-1} className="site-container site-section">
       <article className={styles.article}>
-        <Link className={styles.back} href="/projects">Back to projects</Link>
+        <Link className={styles.back} href="/projects">
+          <span aria-hidden="true">{'\u2190'}</span> Back to work
+        </Link>
 
         <header className={styles.header}>
-          {project.primaryCategory?.title?.trim() && (
-            <p className="site-label">{project.primaryCategory.title.trim()}</p>
+          {(project.primaryCategory?.title?.trim() || projectType) && (
+            <p className={styles.eyebrow}>
+              {project.primaryCategory?.title?.trim() && (
+                <span className="site-label">{project.primaryCategory.title.trim()}</span>
+              )}
+              {projectType && <span className={styles.type}>{projectType}</span>}
+            </p>
           )}
           <h1 className={styles.title}>{project.title.trim()}</h1>
           {project.summary?.trim() && (
@@ -179,6 +194,11 @@ export default async function ProjectPage({params}: PageProps) {
             </div>
           </section>
         )}
+        <aside className={styles.cta} aria-labelledby="project-cta">
+          <h2 id="project-cta">Need something similar for your business?</h2>
+          <p>Tell us how your leads or inquiries are handled today, and we will suggest what to automate first.</p>
+          <Link className="site-button site-button-primary" href="/contact">Get in touch</Link>
+        </aside>
       </article>
     </main>
   )

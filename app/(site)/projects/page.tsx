@@ -11,8 +11,8 @@ import styles from './Projects.module.css'
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/projects',
-    title: 'Projects',
-    description: 'Explore projects, technologies and technical work.',
+    title: 'Work',
+    description: 'Selected automation builds and demonstrations, with the decision points and failure handling explained.',
   })
 }
 
@@ -38,7 +38,7 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
 
     return (
       <main id="main-content" tabIndex={-1} className="site-container site-section">
-        <SectionHeading as="h1" title="Projects" />
+        <SectionHeading as="h1" title="Selected work" />
         <EmptyState
           title="Projects are temporarily unavailable"
           description="Please try again shortly."
@@ -75,7 +75,12 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
 
   return (
     <main id="main-content" tabIndex={-1} className="site-container site-section">
-      <SectionHeading as="h1" title="Projects" />
+      <SectionHeading
+        as="h1"
+        eyebrow="Work"
+        title="Selected work"
+        description="Real builds and demonstrations, with the decisions and failure cases explained. Each project is labelled so you know whether it is a demo, a prototype or client work."
+      />
 
       {(availableCategories.length > 0 || hasFilter) && (
         <nav className={styles.filters} aria-label="Filter projects by category">
