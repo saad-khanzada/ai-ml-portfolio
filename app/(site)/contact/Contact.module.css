@@ -119,7 +119,36 @@
   overflow-wrap: anywhere;
 }
 
-.infoGrid .secondaryLink {
+.infoGrid .whatsappAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #c9ecd5;
+  border-radius: 999px;
+  background: #f0faf4;
+  color: #0f5c32;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.whatsappAction svg {
+  flex: 0 0 auto;
+}
+
+.emailActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.infoGrid .altEmailLink {
   font-size: 0.8125rem;
 }
 
@@ -170,13 +199,19 @@
     text-decoration-color: currentColor;
   }
 
+  .infoGrid .whatsappAction:hover {
+    border-color: #25d366;
+    background: #e3f7ea;
+    color: #0b4a28;
+  }
+
   .socials a:hover {
     border-color: var(--site-border-strong);
     background: var(--site-background-warm);
   }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .infoGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
