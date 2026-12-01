@@ -15,7 +15,7 @@ type ContentCardProps = {
   meta?: ReactNode
   tags?: string[]
   linkText?: string
-  headingLevel?: 'h2' | 'h3'
+  headingLevel?: 'h2' | 'h3' | 'h4'
 }
 
 /**

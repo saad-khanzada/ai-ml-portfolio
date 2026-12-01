@@ -5,7 +5,7 @@ type ProjectCardProps = {
   project: PROJECTS_QUERY_RESULT[number]
   sizes?: string
   enableDetailLink?: boolean
-  headingLevel?: 'h2' | 'h3'
+  headingLevel?: 'h2' | 'h3' | 'h4'
 }
 
 export const PROJECT_TYPE_LABELS: Record<string, string> = {
