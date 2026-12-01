@@ -20,7 +20,7 @@ function getResumeUrl(value?: string | null): string | null {
 }
 
 export function Hero({profile, showProjectsLink = false}: HeroProps) {
-  const name = profile?.name?.trim() || 'AI/ML Portfolio'
+  const name = profile?.name?.trim() || 'Saad Kabeer'
   const headline = profile?.headline?.trim()
   const introduction = profile?.introduction?.trim()
   const location = profile?.location?.trim()

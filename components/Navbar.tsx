@@ -1,26 +1,39 @@
 'use client'
 
 import Link from 'next/link'
+import {usePathname} from 'next/navigation'
 import {useRef} from 'react'
-import {navigationItems} from '@/lib/navigation'
+import {contactNavigationItem, navigationItems} from '@/lib/navigation'
 
 type NavbarProps = {
   name: string
   resumeUrl?: string | null
 }
 
+function isCurrent(pathname: string, href: string) {
+  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
+}
+
 export function Navbar({name}: NavbarProps) {
   const menuRef = useRef<HTMLDetailsElement>(null)
+  const pathname = usePathname() ?? '/'
 
   function closeMenu() {
     if (menuRef.current) menuRef.current.open = false
   }
 
-  function renderLinks() {
-    return navigationItems.map((item) => (
+  function renderLinks(includeContact: boolean) {
+    const items = includeContact
+      ? [...navigationItems, {...contactNavigationItem, available: true}]
+      : navigationItems
+    return items.map((item) => (
       <li key={item.href}>
         {item.available ? (
-          <Link href={item.href} onClick={closeMenu}>
+          <Link
+            href={item.href}
+            onClick={closeMenu}
+            aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
+          >
             {item.label}
           </Link>
         ) : (
@@ -40,10 +53,18 @@ export function Navbar({name}: NavbarProps) {
         </Link>
 
         <nav className="site-desktop-nav" aria-label="Main navigation">
-          <ul>{renderLinks()}</ul>
+          <ul>{renderLinks(false)}</ul>
         </nav>
 
         <div className="site-header-actions">
+          <Link
+            href={contactNavigationItem.href}
+            className="site-button site-button-primary site-header-cta"
+            onClick={closeMenu}
+            aria-current={isCurrent(pathname, contactNavigationItem.href) ? 'page' : undefined}
+          >
+            {contactNavigationItem.label}
+          </Link>
           <details
             ref={menuRef}
             className="site-mobile-menu"
@@ -57,7 +78,7 @@ export function Navbar({name}: NavbarProps) {
           >
             <summary>Menu</summary>
             <nav aria-label="Mobile navigation">
-              <ul>{renderLinks()}</ul>
+              <ul>{renderLinks(true)}</ul>
             </nav>
           </details>
         </div>

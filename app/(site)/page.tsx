@@ -33,7 +33,7 @@ export default async function Home() {
     return (
       <main id="main-content" tabIndex={-1}>
         <section className="site-container site-section">
-          <h1 className="site-heading site-heading-lg">AI/ML Portfolio</h1>
+          <h1 className="site-heading site-heading-lg">Saad Kabeer</h1>
           <p className="site-copy">
             Content is temporarily unavailable. Please try again shortly.
           </p>

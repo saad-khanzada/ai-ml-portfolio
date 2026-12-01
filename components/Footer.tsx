@@ -1,3 +1,6 @@
+import Link from 'next/link'
+import {footerNavigationItems} from '@/lib/navigation'
+
 type FooterProps = {
   name: string
   year: number
@@ -6,7 +9,11 @@ type FooterProps = {
   githubUrl?: string | null
   linkedinUrl?: string | null
   email?: string | null
+  whatsappHref?: string | null
 }
+
+const DEFAULT_TAGLINE =
+  'Lead management automation for marketing agencies, and practical automation for growing businesses.'
 
 function safeWebUrl(value?: string | null): string | null {
   if (!value?.trim()) return null
@@ -28,36 +35,51 @@ export function Footer({
   githubUrl,
   linkedinUrl,
   email,
+  whatsappHref,
 }: FooterProps) {
   const github = safeWebUrl(githubUrl)
   const linkedin = safeWebUrl(linkedinUrl)
+  const whatsapp = safeWebUrl(whatsappHref)
   const address = email?.trim()
   const emailHref = address && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)
-    ? 'mailto:' + encodeURIComponent(address)
+    ? 'mailto:' + address
     : null
-  const hasLinks = Boolean(github || linkedin || emailHref)
+  const hasContactLinks = Boolean(whatsapp || emailHref || linkedin || github)
 
   return (
     <footer className="site-footer">
       <div className="site-container site-footer-inner">
         <div className="site-footer-identity">
           <p className="site-footer-name">{name}</p>
-          {tagline?.trim() && <p className="site-copy">{tagline}</p>}
+          <p className="site-copy">{tagline?.trim() || DEFAULT_TAGLINE}</p>
           {text?.trim() && <p className="site-copy">{text}</p>}
         </div>
 
-        {hasLinks && (
-          <nav aria-label="Footer links">
+        <div className="site-footer-columns">
+          <nav aria-labelledby="footer-pages-heading">
+            <p id="footer-pages-heading" className="site-footer-heading">Pages</p>
             <ul>
-              {github && <li><a href={github}>GitHub</a></li>}
-              {linkedin && <li><a href={linkedin}>LinkedIn</a></li>}
-              {emailHref && <li><a href={emailHref}>Email</a></li>}
+              {footerNavigationItems.map((item) => (
+                <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+              ))}
             </ul>
           </nav>
-        )}
+
+          {hasContactLinks && (
+            <nav aria-labelledby="footer-contact-heading">
+              <p id="footer-contact-heading" className="site-footer-heading">Contact</p>
+              <ul>
+                {whatsapp && <li><a href={whatsapp}>WhatsApp</a></li>}
+                {emailHref && <li><a href={emailHref}>Email</a></li>}
+                {linkedin && <li><a href={linkedin}>LinkedIn</a></li>}
+                {github && <li><a href={github}>GitHub</a></li>}
+              </ul>
+            </nav>
+          )}
+        </div>
 
         <p className="site-copyright">
-          {'\u00A9'} {year} {name}
+          {'©'} {year} {name}. All rights reserved.
         </p>
       </div>
     </footer>

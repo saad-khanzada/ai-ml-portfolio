@@ -1,8 +1,17 @@
+// Primary navigation. Contact is rendered separately as the header button.
+// Set `available: false` to show an item as unavailable without a broken link.
 export const navigationItems = [
   {label: 'Home', href: '/', available: true},
+  {label: 'Services', href: '/services', available: false},
+  {label: 'Work', href: '/projects', available: true},
   {label: 'About', href: '/about', available: true},
-  {label: 'Projects', href: '/projects', available: true},
-  {label: 'Experience', href: '/experience', available: true},
-  {label: 'Blog', href: '/blog', available: true},
-  {label: 'Contact', href: '/contact', available: true},
+] as const
+
+export const contactNavigationItem = {label: 'Contact', href: '/contact'} as const
+
+// Secondary pages listed in the footer only.
+export const footerNavigationItems = [
+  ...navigationItems.filter((item) => item.href !== '/' && item.available),
+  contactNavigationItem,
+  {label: 'Articles', href: '/blog'},
 ] as const

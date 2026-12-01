@@ -28,7 +28,7 @@ export default async function SiteLayout({
     console.error('[CMS] Site profile unavailable; rendering the fallback shell.')
   }
 
-  const name = profile?.name?.trim() || 'AI/ML Portfolio'
+  const name = profile?.name?.trim() || 'Saad Kabeer'
   const resumeUrl = safeResumeUrl(profile?.resume?.asset?.url)
 
   return (

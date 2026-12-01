@@ -8,9 +8,9 @@ import {getImageUrl} from '@/sanity/lib/image'
 
 export const SITE_ORIGIN = 'https://saadkabeer.online'
 
-const FALLBACK_TITLE = 'AI/ML Portfolio'
+const FALLBACK_TITLE = 'Saad Kabeer | AI Automation Engineer'
 const FALLBACK_DESCRIPTION =
-  'Projects, technical writing and professional experience in AI, machine learning and Python.'
+  'Lead management automation for marketing agencies, plus AI chatbots, WhatsApp automation and custom business automation.'
 
 type PageMetadataOptions = {
   path: string
@@ -42,7 +42,7 @@ export async function getPageMetadata({
   }
 
   const siteName = profile?.siteTitle?.trim() ||
-    (profile?.name?.trim() ? profile.name.trim() + ' | AI/ML Portfolio' : FALLBACK_TITLE)
+    (profile?.name?.trim() ? profile.name.trim() + ' | AI Automation Engineer' : FALLBACK_TITLE)
 
   const pageTitle = title?.trim()
   const resolvedTitle = pageTitle
