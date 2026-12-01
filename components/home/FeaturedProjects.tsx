@@ -27,16 +27,13 @@ export function FeaturedProjects({
         id="featured-projects-heading"
         title="Featured projects"
       />
-      <div className={styles.grid}>
+      <ul className={'site-card-grid ' + styles.grid}>
         {featured.map((project) => (
-          <ProjectCard
-            key={project._id}
-            project={project}
-            variant="featured"
-            sizes="(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw"
-          />
+          <li key={project._id}>
+            <ProjectCard project={project} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

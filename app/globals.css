@@ -535,3 +535,26 @@ body {
     transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
   }
 }
+
+/* Shared card grid: 1 column, 2 from 48rem, 3 from 64rem */
+.site-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .site-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+}

@@ -124,16 +124,13 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
           </p>
 
           {visibleProjects.length > 0 ? (
-            <div className={styles.grid}>
+            <ul className="site-card-grid">
               {visibleProjects.map((project) => (
-                <ProjectCard
-                  key={project._id}
-                  project={project}
-                  variant="listing"
-                  sizes="(min-width: 80rem) 10rem, (min-width: 40rem) 8rem, 6rem"
-                />
+                <li key={project._id}>
+                  <ProjectCard project={project} />
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
             <EmptyState
               headingLevel="h3"

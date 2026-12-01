@@ -1,77 +1,43 @@
-import Link from 'next/link'
 import type {PROJECTS_QUERY_RESULT} from '@/types/sanity.generated'
-import {Card} from '@/components/ui/Card'
-import {SkillBadge} from '@/components/ui/SkillBadge'
-import {CardImage} from '@/components/ui/CardImage'
-import styles from './ProjectCard.module.css'
+import {ContentCard} from '@/components/ui/ContentCard'
 
 type ProjectCardProps = {
   project: PROJECTS_QUERY_RESULT[number]
-  sizes: string
+  sizes?: string
   enableDetailLink?: boolean
-  variant?: 'featured' | 'listing'
+  headingLevel?: 'h2' | 'h3'
+}
+
+function projectHref(slug: string | null | undefined): string | null {
+  return slug && slug.length <= 96 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+    ? '/projects/' + slug
+    : null
 }
 
 export function ProjectCard({
   project,
   sizes,
   enableDetailLink = true,
-  variant = 'featured',
+  headingLevel,
 }: ProjectCardProps) {
   const title = project.title?.trim()
   if (!title) return null
 
-  const summary = project.summary?.trim()
-  const category = project.primaryCategory?.title?.trim()
-  const technologies = (project.technologies ?? []).filter(
-    (skill) => skill?.name?.trim(),
-  )
-  const listing = variant === 'listing'
-  const visibleTechnologies = listing ? technologies.slice(0, 3) : technologies
-  const remainingTechnologies = technologies.length - visibleTechnologies.length
-  const slug = project.slug
-  const href = enableDetailLink && slug && slug.length <= 96 &&
-    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
-    ? '/projects/' + slug
-    : null
-
-  const content = (
-    <>
-      {category && <p className="site-label">{category}</p>}
-      <h3 className={styles.title}>
-        {href ? <Link className={styles.cardLink} href={href}>{title}</Link> : title}
-      </h3>
-      {summary && <p className={'site-copy ' + styles.summary}>{summary}</p>}
-      {visibleTechnologies.length > 0 && (
-        <ul className={styles.skills} aria-label="Technologies">
-          {visibleTechnologies.map((skill) => (
-            <li key={skill._id}>
-              <SkillBadge name={skill.name!} />
-            </li>
-          ))}
-          {remainingTechnologies > 0 && (
-            <li>
-              <span
-                className={styles.moreTechnologies}
-                aria-label={remainingTechnologies + ' more technologies'}
-              >
-                +{remainingTechnologies}
-              </span>
-            </li>
-          )}
-        </ul>
-      )}
-    </>
-  )
+  const technologies = (project.technologies ?? [])
+    .map((skill) => skill?.name?.trim())
+    .filter((name): name is string => Boolean(name))
 
   return (
-    <Card data-variant={variant} className={[
-      styles.card,
-      listing ? styles.listing : '',
-      href ? styles.clickableCard : '',
-    ].filter(Boolean).join(' ')}>
-      <CardImage image={project.coverImage} sizes={sizes} />
-      {listing ? <div className={styles.listingBody}>{content}</div> : content}
-    </Card>
+    <ContentCard
+      title={title}
+      href={enableDetailLink ? projectHref(project.slug) : null}
+      image={project.coverImage}
+      imageSizes={sizes}
+      label={project.primaryCategory?.title}
+      description={project.summary}
+      tags={technologies}
+      linkText="View project"
+      headingLevel={headingLevel}
+    />
   )
 }

@@ -1,8 +1,6 @@
-import Link from 'next/link'
 import type {BLOG_POSTS_QUERY_RESULT} from '@/types/sanity.generated'
-import {Card} from '@/components/ui/Card'
 import {SectionHeading} from '@/components/ui/SectionHeading'
-import {CardImage} from '@/components/ui/CardImage'
+import {ContentCard} from '@/components/ui/ContentCard'
 import {contentDate} from '@/lib/contentDate'
 import styles from './HomeSections.module.css'
 
@@ -11,11 +9,13 @@ export function RecentPosts({
   enableDetailLinks = true,
   limit = 3,
   contained = false,
+  title = 'Recent writing',
 }: {
   posts: BLOG_POSTS_QUERY_RESULT
   enableDetailLinks?: boolean
   limit?: number
   contained?: boolean
+  title?: string
 }) {
   const recent = posts.filter((post) =>
     post.title?.trim() &&
@@ -31,45 +31,31 @@ export function RecentPosts({
       aria-labelledby="recent-posts-heading"
       className={contained ? undefined : 'site-container site-section'}
     >
-      <SectionHeading id="recent-posts-heading" title="Recent writing" />
-      <div className={styles.blogGrid}>
+      <SectionHeading id="recent-posts-heading" title={title} />
+      <ul className={'site-card-grid ' + styles.blogGrid}>
         {recent.map((post) => {
           const date = contentDate(post.publishedAt, true)
           const author = post.author?.name?.trim()
-          const excerpt = post.excerpt?.trim()
-
           return (
-            <Card
-              key={post._id}
-              className={[
-                styles.blogCard,
-                enableDetailLinks ? styles.clickableCard : '',
-              ].filter(Boolean).join(' ')}
-            >
-              <CardImage
+            <li key={post._id}>
+              <ContentCard
+                title={post.title!.trim()}
+                href={enableDetailLinks ? '/blog/' + post.slug : null}
                 image={post.coverImage}
-                sizes="(min-width: 72rem) 22rem, (min-width: 48rem) 45vw, calc(100vw - 2.5rem)"
+                label={post.tags?.find((tag) => tag?.trim()) ?? 'Article'}
+                description={post.excerpt}
+                meta={(date || author) ? (
+                  <>
+                    {date && <time dateTime={date.dateTime}>{date.label}</time>}
+                    {author && <span>{author}</span>}
+                  </>
+                ) : null}
+                linkText="Read article"
               />
-              <h3 className={styles.title}>
-                {enableDetailLinks ? (
-                  <Link className={styles.cardLink} href={'/blog/' + post.slug}>
-                    {post.title?.trim()}
-                  </Link>
-                ) : post.title?.trim()}
-              </h3>
-              {(date || author) && (
-                <div className={styles.meta}>
-                  {date && <time dateTime={date.dateTime}>{date.label}</time>}
-                  {author && <span>{author}</span>}
-                </div>
-              )}
-              {excerpt && (
-                <p className={'site-copy ' + styles.description}>{excerpt}</p>
-              )}
-            </Card>
+            </li>
           )
         })}
-      </div>
+      </ul>
     </section>
   )
 }
