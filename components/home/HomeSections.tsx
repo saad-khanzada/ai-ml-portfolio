@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type {SERVICES_QUERY_RESULT} from '@/types/sanity.generated'
 import {SectionHeading} from '@/components/ui/SectionHeading'
@@ -111,11 +112,14 @@ export function ServicesOverview({
               </Link>
             )}
           </div>
-          {(primary.whatWeBuild?.length ?? 0) > 0 && (
-            <ul className={styles.primaryList}>
-              {primary.whatWeBuild!.slice(0, 5).map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          )}
+          <Image
+            className={styles.primaryDiagram}
+            src="/images/lead-management-workflow.webp"
+            alt="Lead management workflow: lead capture from web forms, ads and email; validation; qualification and routing; replies and follow-ups; CRM updates and human review."
+            width={1672}
+            height={941}
+            sizes="(min-width: 64rem) 32rem, calc(100vw - 6rem)"
+          />
         </article>
       )}
 
