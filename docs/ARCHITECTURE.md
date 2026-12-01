@@ -21,7 +21,7 @@ content-serving infrastructure.
 | `app/(site)/layout.tsx` | Public shell; header, footer and content area |
 | `app/(site)/page.tsx`, `components/home/` | Homepage orchestration and sections |
 | `app/(site)/services/` | Services page driven by Sanity `service` documents |
-| `app/(site)/about/`, `contact/` | About (includes grouped experience) and Contact; `/experience` redirects to `/about#experience` |
+| `app/(site)/about/`, `contact/` | About (brand introduction: focus, approach, condensed experience, grouped tools; education and certifications are not rendered) and Contact; `/experience` redirects to `/about#experience` |
 | `app/(site)/projects/`, `blog/` | Listings and dynamic `[slug]` detail routes; local CSS and not-found views |
 | `app/studio/[[...tool]]/page.tsx` | Embedded Studio, outside the public shell |
 | `components/ProjectCard.tsx`, `components/ui/ContentCard.*`, `components/ui/CardImage.*` | Shared card system and 16:9 card images |

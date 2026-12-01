@@ -1201,7 +1201,10 @@ Each step is a separate commit with a Vercel Preview deployment.
 6. Services page from Sanity, with Available on request labels, process and FAQ.
 7. Work listing and case-study template (project-type labels, new sections).
 8. About with grouped experience; `/experience` 308 redirect; Inter-only
-   typography with sentence-case labels.
+   typography with sentence-case labels. Later refined into a brand
+   introduction: focus, approach (three small visuals), condensed practical
+   experience and grouped business tools. Education, certifications, dated job
+   history and research-only tools are no longer rendered (Sanity data kept).
 9. Contact: WhatsApp, booking (hidden until a Cal.com URL is saved) and email.
 10. Metadata: no duplicated brand in titles, homepage JSON-LD, Articles naming,
     sitemap adds `/services` and drops `/experience`.
