@@ -2,7 +2,7 @@
   display: grid;
   gap: 3rem;
   align-items: center;
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
 }
 
 .content {
@@ -15,15 +15,43 @@
   margin: 0;
 }
 
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.75rem;
+  border: 1px solid #d3eadc;
+  border-radius: 999px;
+  background: #f1f8f4;
+  color: var(--site-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.labelDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #16834a;
+}
+
 .headline {
-  max-width: 15ch;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.accent {
+  display: block;
+  color: #16834a;
 }
 
 .subheadline {
-  max-width: 36rem;
+  max-width: 26rem;
   color: var(--site-text-muted);
-  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
 }
 
 .actions {
@@ -35,17 +63,12 @@
 
 .visual {
   width: 100%;
-  max-width: 30rem;
-  justify-self: center;
+  min-width: 0;
 }
 
 @media (min-width: 64rem) {
   .hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 4rem;
-  }
-
-  .visual {
-    justify-self: end;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 3rem;
   }
 }

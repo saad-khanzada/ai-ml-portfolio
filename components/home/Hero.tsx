@@ -1,33 +1,47 @@
 import type {PROFILE_QUERY_RESULT} from '@/types/sanity.generated'
 import {ButtonLink} from '@/components/ui/Button'
-import {LeadFlowDiagram} from '@/components/home/LeadFlowDiagram'
+import {AutomationEcosystem} from '@/components/home/AutomationEcosystem'
 import styles from './Hero.module.css'
 
-const DEFAULT_LABEL = 'Lead Management Automation for Marketing Agencies'
-const DEFAULT_HEADLINE = 'Your agency brings in the leads. We make sure none of them go quiet.'
+const DEFAULT_LABEL = 'Business Automation'
+const DEFAULT_HEADLINE = 'Inquiries, automated.'
 const DEFAULT_SUBHEADLINE =
-  'We automate what happens after a lead arrives: capture, qualification, routing, follow-ups and CRM updates. Unusual cases go to a person with a clear reason.'
+  'Automation for the work that happens after a lead arrives, and beyond.'
+
+/** Text after the headline's final comma is shown in the accent colour. */
+function splitHeadline(headline: string): [string, string | null] {
+  const index = headline.lastIndexOf(',')
+  if (index < 1 || index >= headline.length - 1) return [headline, null]
+  return [headline.slice(0, index + 1), headline.slice(index + 1)]
+}
 
 export function Hero({profile}: {profile: PROFILE_QUERY_RESULT}) {
   const label = profile?.heroLabel?.trim() || DEFAULT_LABEL
   const headline = profile?.heroHeadline?.trim() || DEFAULT_HEADLINE
   const subheadline = profile?.heroSubheadline?.trim() || DEFAULT_SUBHEADLINE
+  const [lead, accent] = splitHeadline(headline)
 
   return (
     <section aria-labelledby="hero-heading" className={'site-container ' + styles.hero}>
       <div className={styles.content}>
-        <p className="site-label">{label}</p>
-        <h1 id="hero-heading" className={'site-heading site-heading-lg ' + styles.headline}>
-          {headline}
+        <p className={styles.label}>
+          <span className={styles.labelDot} aria-hidden="true" />
+          {label}
+        </p>
+        <h1 id="hero-heading" className={'site-heading ' + styles.headline}>
+          {lead}
+          {accent && <span className={styles.accent}>{accent}</span>}
         </h1>
         <p className={styles.subheadline}>{subheadline}</p>
         <div className={styles.actions}>
-          <ButtonLink href="/contact">Talk to us about your leads</ButtonLink>
+          <ButtonLink href="/contact">
+            Talk to us about your leads <span aria-hidden="true">{'→'}</span>
+          </ButtonLink>
           <ButtonLink href="/projects" variant="secondary">See our work</ButtonLink>
         </div>
       </div>
       <div className={styles.visual}>
-        <LeadFlowDiagram />
+        <AutomationEcosystem />
       </div>
     </section>
   )

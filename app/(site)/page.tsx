@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {getPageMetadata} from '@/lib/metadata'
 import {Hero} from '@/components/home/Hero'
+import {BenefitsStrip} from '@/components/home/BenefitsStrip'
 import {getProfile, getProjects, getServices} from '@/sanity/lib/content'
 import {FeaturedProjects} from '@/components/home/FeaturedProjects'
 import {
@@ -59,6 +60,7 @@ export default async function Home() {
     <main id="main-content" tabIndex={-1}>
       <StructuredData profile={profile} />
       <Hero profile={profile} />
+      <BenefitsStrip />
       <ProblemsSection />
       <ServicesOverview services={services} servicesPageAvailable={servicesPageAvailable} />
       <HowWeWork />
