@@ -70,7 +70,10 @@ export const PROFILE_QUERY = defineQuery(`
     whatsappNumber,
     whatsappMessage,
     bookingUrl,
-    contactAddress
+    contactAddress,
+    contactImage,
+    facebookUrl,
+    instagramUrl
   }
 `)
 

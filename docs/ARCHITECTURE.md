@@ -9,7 +9,7 @@ Next.js 16.3.6 App Router, React 19.2.8, TypeScript, Tailwind CSS 4 and CSS
 Modules; Sanity 6.13.0 with next-sanity. npm is the package manager.
 Public pages use Server Components and server-only content helpers. Navbar is
 an interactive client component; Studio configuration is client-side.
-The website has no custom contact-form or booking backend and no runtime LLM integration. Booking links to a hosted Cal.com page; WhatsApp uses wa.me links.
+The contact form posts to `/api/contact`, which sends email through Gmail SMTP (App Password in server-only env vars); there is no database, booking backend or runtime LLM integration. Booking links to a hosted Cal.com page; WhatsApp uses wa.me links.
 n8n, Gemini and Supabase belong to the showcased RAG project, not this website's
 content-serving infrastructure.
 
@@ -25,6 +25,8 @@ content-serving infrastructure.
 | `app/(site)/projects/`, `blog/` | Listings and dynamic `[slug]` detail routes; local CSS and not-found views |
 | `app/studio/[[...tool]]/page.tsx` | Embedded Studio, outside the public shell |
 | `components/ProjectCard.tsx`, `components/ui/ContentCard.*`, `components/ui/CardImage.*` | Shared card system and 16:9 card images |
+| `app/api/contact/route.ts`, `lib/contactForm.ts`, `lib/email/` | Contact form API (validation, honeypot, timing check, per-instance rate limit, duplicate guard) and Gmail SMTP sending of the inquiry notification and visitor confirmation |
+| `components/contact/ContactForm.*` | Client contact form with loading, success and error states |
 | `components/ContactActions.*`, `lib/contact.ts` | WhatsApp / booking / email buttons and safe link builders |
 | `components/StructuredData.tsx` | Homepage JSON-LD (Person, ProfessionalService) |
 | `components/ProfileImage.*` | Portrait presentation |

@@ -177,6 +177,9 @@ export type Profile = {
   whatsappNumber?: string;
   whatsappMessage?: string;
   bookingUrl?: string;
+  contactImage?: ContentImage;
+  facebookUrl?: string;
+  instagramUrl?: string;
   contactAddress?: string;
   projectsCtaText?: string;
   resumeCtaText?: string;
@@ -518,7 +521,7 @@ export type SKILLS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: PROFILE_QUERY
-// Query: *[_type == "profile" && _id == $profileId][0] {    _id,    name,    headline,    introduction,    bio,    profileImage,    email,    location,    resume {      asset-> {        _id,        url,        originalFilename,        mimeType,        size      }    },    githubUrl,    linkedinUrl,    huggingFaceUrl,    additionalSocialLinks,    education,    projectsCtaText,    resumeCtaText,    contactCtaHeading,    contactCtaText,    footerTagline,    footerText,    siteTitle,    seoTitle,    seoDescription,    socialImage,    heroLabel,    heroHeadline,    heroSubheadline,    whatsappNumber,    whatsappMessage,    bookingUrl,    contactAddress  }
+// Query: *[_type == "profile" && _id == $profileId][0] {    _id,    name,    headline,    introduction,    bio,    profileImage,    email,    location,    resume {      asset-> {        _id,        url,        originalFilename,        mimeType,        size      }    },    githubUrl,    linkedinUrl,    huggingFaceUrl,    additionalSocialLinks,    education,    projectsCtaText,    resumeCtaText,    contactCtaHeading,    contactCtaText,    footerTagline,    footerText,    siteTitle,    seoTitle,    seoDescription,    socialImage,    heroLabel,    heroHeadline,    heroSubheadline,    whatsappNumber,    whatsappMessage,    bookingUrl,    contactAddress,    contactImage,    facebookUrl,    instagramUrl  }
 export type PROFILE_QUERY_RESULT = {
   _id: string;
   name: string | null;
@@ -573,6 +576,9 @@ export type PROFILE_QUERY_RESULT = {
   whatsappMessage: string | null;
   bookingUrl: string | null;
   contactAddress: string | null;
+  contactImage: ContentImage | null;
+  facebookUrl: string | null;
+  instagramUrl: string | null;
 } | null;
 
 // Source: sanity/lib/queries.ts
@@ -798,7 +804,7 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "projectCategory"]\n  | order(coalesce(displayOrder, 2147483647) asc, title asc, _id asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    description,\n    displayOrder\n  }\n': PROJECT_CATEGORIES_QUERY_RESULT;
     '\n  *[_type == "skill"]\n  | order(coalesce(displayOrder, 2147483647) asc, name asc, _id asc) {\n    _id,\n    name,\n    category,\n    displayOrder,\n    "featured": coalesce(featured, false),\n    level,\n    icon {\n      _type,\n      asset,\n      alt,\n      crop,\n      hotspot\n    }\n  }\n': SKILLS_QUERY_RESULT;
-    '\n  *[_type == "profile" && _id == $profileId][0] {\n    _id,\n    name,\n    headline,\n    introduction,\n    bio,\n    profileImage,\n    email,\n    location,\n    resume {\n      asset-> {\n        _id,\n        url,\n        originalFilename,\n        mimeType,\n        size\n      }\n    },\n    githubUrl,\n    linkedinUrl,\n    huggingFaceUrl,\n    additionalSocialLinks,\n    education,\n    projectsCtaText,\n    resumeCtaText,\n    contactCtaHeading,\n    contactCtaText,\n    footerTagline,\n    footerText,\n    siteTitle,\n    seoTitle,\n    seoDescription,\n    socialImage,\n    heroLabel,\n    heroHeadline,\n    heroSubheadline,\n    whatsappNumber,\n    whatsappMessage,\n    bookingUrl,\n    contactAddress\n  }\n': PROFILE_QUERY_RESULT;
+    '\n  *[_type == "profile" && _id == $profileId][0] {\n    _id,\n    name,\n    headline,\n    introduction,\n    bio,\n    profileImage,\n    email,\n    location,\n    resume {\n      asset-> {\n        _id,\n        url,\n        originalFilename,\n        mimeType,\n        size\n      }\n    },\n    githubUrl,\n    linkedinUrl,\n    huggingFaceUrl,\n    additionalSocialLinks,\n    education,\n    projectsCtaText,\n    resumeCtaText,\n    contactCtaHeading,\n    contactCtaText,\n    footerTagline,\n    footerText,\n    siteTitle,\n    seoTitle,\n    seoDescription,\n    socialImage,\n    heroLabel,\n    heroHeadline,\n    heroSubheadline,\n    whatsappNumber,\n    whatsappMessage,\n    bookingUrl,\n    contactAddress,\n    contactImage,\n    facebookUrl,\n    instagramUrl\n  }\n': PROFILE_QUERY_RESULT;
     '\n  *[_type == "project"]\n  | order(projectDate desc, _id asc) {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    projectType,\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    }\n  }\n': PROJECTS_QUERY_RESULT;
     '\n  *[_type == "project" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    summary,\n    "slug": slug.current,\n    coverImage,\n    projectDate,\n    "featured": coalesce(featured, false),\n    tags,\n    primaryCategory-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    technologies[]-> {\n      _id,\n      name,\n      category\n    },\n    projectType,\n    problem,\n    objective,\n    approach,\n    content,\n    decisionPoints,\n    exceptionHandling,\n    results,\n    metrics,\n    screenshots,\n    challenges,\n    limitations,\n    whatILearned,\n    githubUrl,\n    liveDemoUrl,\n    huggingFaceUrl,\n    notebookUrl,\n    datasetUrl,\n    videoUrl,\n    seoTitle,\n    seoDescription\n  }\n': PROJECT_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "blogPost" && defined(slug.current)]\n  | order(publishedAt desc, _id asc) {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    tags,\n    "featured": coalesce(featured, false),\n    author-> {\n      _id,\n      name\n    }\n  }\n': BLOG_POSTS_QUERY_RESULT;

@@ -1210,6 +1210,15 @@ Each step is a separate commit with a Vercel Preview deployment.
 10. Metadata: no duplicated brand in titles, homepage JSON-LD, Articles naming,
     sitemap adds `/services` and drops `/experience`.
 
+11. Contact page with a working inquiry form: `/api/contact` validates input,
+    filters spam (honeypot, timing, per-instance rate limit, duplicate guard)
+    and sends a notification to the business Gmail (Reply-To = visitor) and,
+    only after that succeeds, a confirmation to the visitor via Gmail SMTP.
+    Requires `SMTP_USER` and `SMTP_PASS` (Google App Password) in Vercel; until
+    then the form reports "not accepting messages yet". New optional Site
+    Settings fields: contact image, Facebook URL, Instagram URL. The street
+    address is no longer shown (location: Islamabad, Pakistan).
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.
