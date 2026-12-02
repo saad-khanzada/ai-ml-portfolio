@@ -1,13 +1,9 @@
 # Website handover — start here
 
-> **V2 rebrand in progress on branch `rebuild/v2`.** The site is being rebuilt as
-> the business website for **Saad Kabeer, AI Automation Engineer** (primary:
-> lead management automation for marketing agencies; also AI chatbots, WhatsApp
-> automation and custom automation). `main` remains the live V1 until the owner
-> approves the merge. V2 decisions: Home, Services, Work (`/projects`), About
-> (with Experience), Contact; Resources deferred until real resources exist;
-> booking via a hosted Cal.com link stored in Site Settings; no invented clients,
-> results or testimonials. See README "V2 rebrand" for the change log.
+> **Two websites live in this repository.** `main` (worked on via `personal/v3`)
+> is the live personal portfolio at saadkabeer.online. `rebuild/v2` is the
+> parked AI Automation services website. Read
+> [docs/TWO-WEBSITES.md](docs/TWO-WEBSITES.md) first.
 
 Reviewed against V1 source commit `a305766c399fc25ea4999af5d8fe79a82f2be3f5`
 on 2026-09-23. The owner confirmed its Vercel Production deployment was Ready.
@@ -33,7 +29,7 @@ use Roman Urdu for guidance and English for website copy and documentation.
 
 ## Reading order
 
-1. Read this file and [AGENTS.md](AGENTS.md).
+1. Read [Two websites](docs/TWO-WEBSITES.md), this file and [AGENTS.md](AGENTS.md).
 2. Read [Architecture](docs/ARCHITECTURE.md) and inspect the source relevant to the task.
 3. For visual work, read [Design system](docs/DESIGN_SYSTEM.md).
 4. For setup, validation, deployment, recovery or dependencies, read
@@ -49,6 +45,9 @@ Use `git rev-parse HEAD` and `git status --short --branch` to identify a checkou
 A ZIP filename should include the exact source commit; a ZIP has no Git history.
 
 ## Accepted V1 scope
+
+Historical launch record; the current sites are described in
+[Two websites](docs/TWO-WEBSITES.md).
 
 Home, About, Projects, Experience, Blog and Contact are enabled. One published
 RAG Document Q&A case study is sufficient. The launch content includes two

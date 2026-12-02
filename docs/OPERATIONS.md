@@ -64,7 +64,7 @@ configuration when set as above; Studio publishing can change the live site.
 | --- | --- |
 | GitHub | saad-khanzada/ai-ml-portfolio, production branch main |
 | Vercel | ai-ml-portfolio; Next.js preset; repository root; npm ci; npm run build; default output; Node 22.x |
-| Environment scopes | Three public Sanity variables configured for Production and Preview |
+| Environment scopes | Three public Sanity variables plus server-only contact, preview and webhook variables; current table in [Two websites](TWO-WEBSITES.md#environment-variables-names-only-never-put-values-in-git-or-chat) |
 | Primary origin | https://saadkabeer.online; SITE_ORIGIN in lib/metadata.ts |
 | Vercel alias | https://ai-ml-portfolio-swart.vercel.app |
 | Sanity | AI ML Portfolio, public production dataset; embedded /studio |

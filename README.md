@@ -6,9 +6,11 @@ behavior remain controlled in code.
 
 ## Current handover
 
-Version 1 is live at https://saadkabeer.online. The original 16-phase roadmap
-is complete. Start with [START_HERE.md](START_HERE.md) for current project
-guidance and the architecture, design and operations reading order.
+Two websites share this repository: the live personal portfolio (`main`, via
+`personal/v3`) at https://saadkabeer.online and the parked services website
+(`rebuild/v2`). Read [docs/TWO-WEBSITES.md](docs/TWO-WEBSITES.md) first, then
+[START_HERE.md](START_HERE.md) for current project guidance and the
+architecture, design and operations reading order.
 
 This README retains the implementation history and acceptance evidence.
 Earlier phase statuses and implementation details can be superseded by later
