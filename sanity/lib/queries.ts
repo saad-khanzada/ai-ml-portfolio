@@ -73,7 +73,8 @@ export const PROFILE_QUERY = defineQuery(`
     contactAddress,
     contactImage,
     facebookUrl,
-    instagramUrl
+    instagramUrl,
+    tiktokUrl
   }
 `)
 

@@ -1441,6 +1441,13 @@
         },
         "optional": true
       },
+      "tiktokUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "contactAddress": {
         "type": "objectAttribute",
         "value": {
