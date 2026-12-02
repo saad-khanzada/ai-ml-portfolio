@@ -14,7 +14,8 @@ export const structure: StructureResolver = (S) =>
             .documentId(PROFILE_DOCUMENT_ID)
         ),
       S.divider(),
+      // Service documents from the earlier business version are kept but hidden.
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() !== PROFILE_SCHEMA_TYPE
+        (item) => item.getId() !== PROFILE_SCHEMA_TYPE && item.getId() !== 'service'
       ),
     ])

@@ -137,7 +137,7 @@ export default async function ArticlePage({params}: PageProps) {
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <ol>
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/articles">Insights</Link></li>
+              <li><Link href="/articles">Articles</Link></li>
               {category?.slug && (
                 <li><Link href={'/articles?category=' + encodeURIComponent(category.slug)}>{category.title}</Link></li>
               )}
@@ -180,10 +180,10 @@ export default async function ArticlePage({params}: PageProps) {
               </div>
 
               <aside className={styles.cta} aria-labelledby="article-cta-heading">
-                <h2 id="article-cta-heading">Working through a similar process?</h2>
-                <p>Tell us how inquiries and follow-ups are handled today, and we will suggest what could be made more dependable.</p>
+                <h2 id="article-cta-heading">Questions or feedback on this article?</h2>
+                <p>If something is unclear, could be improved or worked differently for you, I would like to hear about it.</p>
                 <Link className="site-text-link" href="/contact">
-                  Talk to us <span aria-hidden="true">{'\u2192'}</span>
+                  Get in touch <span aria-hidden="true">{'\u2192'}</span>
                 </Link>
               </aside>
             </div>

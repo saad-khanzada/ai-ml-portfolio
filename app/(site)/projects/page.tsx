@@ -11,8 +11,8 @@ import styles from './Projects.module.css'
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/projects',
-    title: 'Work',
-    description: 'Selected automation builds and demonstrations, with the decision points and failure handling explained.',
+    title: 'Projects',
+    description: 'Personal AI automation projects and experiments, with the decision points and failure handling explained.',
   })
 }
 
@@ -77,9 +77,9 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
     <main id="main-content" tabIndex={-1} className="site-container site-section">
       <SectionHeading
         as="h1"
-        eyebrow="Work"
-        title="Selected work"
-        description="Real builds and demonstrations, with the decisions and failure cases explained. Each project is labelled so you know whether it is a demo, a prototype or client work."
+        eyebrow="Projects"
+        title="Personal projects"
+        description="Automations, experiments and prototypes I have built, with the decisions and failure cases explained. Each project is labelled as a demo or a prototype."
       />
 
       {(availableCategories.length > 0 || hasFilter) && (

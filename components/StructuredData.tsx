@@ -2,7 +2,7 @@ import type {PROFILE_QUERY_RESULT} from '@/types/sanity.generated'
 import {SITE_ORIGIN} from '@/lib/metadata'
 import {safeHttpsUrl} from '@/lib/contact'
 
-/** Factual JSON-LD for the homepage: the person and the professional service. */
+/** Factual JSON-LD for the homepage: the person and this personal website. */
 export function StructuredData({profile}: {profile: PROFILE_QUERY_RESULT}) {
   const name = profile?.name?.trim() || 'Saad Kabeer'
   const sameAs = [profile?.linkedinUrl, profile?.githubUrl]
@@ -22,14 +22,13 @@ export function StructuredData({profile}: {profile: PROFILE_QUERY_RESULT}) {
         address: {'@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK'},
       },
       {
-        '@type': 'ProfessionalService',
-        '@id': SITE_ORIGIN + '/#service',
+        '@type': 'WebSite',
+        '@id': SITE_ORIGIN + '/#website',
         name,
         url: SITE_ORIGIN,
-        description:
-          'Lead management automation for marketing agencies, plus AI chatbots, WhatsApp automation and custom business automation.',
-        founder: {'@id': SITE_ORIGIN + '/#person'},
-        address: {'@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK'},
+        description: 'Personal portfolio of Saad Kabeer, AI Automation Engineer: projects, experiments and educational articles on AI automation.',
+        author: {'@id': SITE_ORIGIN + '/#person'},
+        inLanguage: 'en',
       },
     ],
   }

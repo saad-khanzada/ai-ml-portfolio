@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: "Saad Kabeer | AI Automation Engineer",
-  description: "Lead management automation for marketing agencies, plus AI chatbots, WhatsApp automation and custom business automation.",
+  description: "Personal portfolio of Saad Kabeer, AI Automation Engineer: projects, experiments and educational articles on AI automation.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

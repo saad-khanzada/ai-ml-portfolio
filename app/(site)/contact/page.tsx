@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/contact',
     title: 'Contact',
-    description: 'Send us a message, chat on WhatsApp or email us to discuss automating how your business handles leads, follow-ups and inquiries.',
+    description: 'Get in touch with Saad Kabeer with questions, feedback or ideas about AI automation, my projects or my articles.',
   })
 }
 
@@ -37,7 +37,6 @@ export default async function ContactPage() {
 
   const whatsapp = whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage)
   const phone = formatPhone(profile?.whatsappNumber)
-  const booking = safeHttpsUrl(profile?.bookingUrl)
   const email = profile?.email?.trim() || null
   const mail = emailHref(email)
 
@@ -74,16 +73,16 @@ export default async function ContactPage() {
             )}
           </div>
           <p className={styles.mediaIntro}>
-            We help businesses and marketing agencies handle inquiries, follow-ups and everyday
-            processes with dependable automation, from lead workflows to chatbots and WhatsApp.
+            I write about AI automation and share personal projects and experiments, from
+            workflow automation with n8n to language models and document Q&amp;A.
           </p>
         </div>
 
         <div className={styles.main}>
           <header className={styles.header}>
-            <h1 className={'site-heading ' + styles.title}>Let&apos;s talk about your business</h1>
+            <h1 className={'site-heading ' + styles.title}>Get in touch</h1>
             <p className={styles.intro}>
-              Tell us a little about your inquiry and we will get back to you soon.
+              Questions, feedback or ideas about my projects and articles? Send me a message.
             </p>
           </header>
           <ContactForm fallbackEmail={email} whatsappHref={whatsapp} />
@@ -102,7 +101,7 @@ export default async function ContactPage() {
               {whatsapp && (
                 <a className={styles.whatsappAction} href={whatsapp} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon />
-                  <span>Chat with us on WhatsApp</span>
+                  <span>Message me on WhatsApp</span>
                   <span className="visually-hidden"> (opens WhatsApp in a new tab)</span>
                 </a>
               )}
@@ -121,7 +120,7 @@ export default async function ContactPage() {
           )}
         </ul>
 
-        {(socials.length > 0 || booking) && (
+        {socials.length > 0 && (
           <div className={styles.extras}>
             {socials.length > 0 && (
               <ul className={styles.socials} aria-label="Social profiles">
@@ -134,11 +133,6 @@ export default async function ContactPage() {
                   </li>
                 ))}
               </ul>
-            )}
-            {booking && (
-              <a className="site-text-link" href={booking} target="_blank" rel="noopener noreferrer">
-                Prefer to talk? Book a free discovery call <span aria-hidden="true">{'↗'}</span>
-              </a>
             )}
           </div>
         )}

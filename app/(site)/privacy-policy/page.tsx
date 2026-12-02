@@ -21,7 +21,7 @@ export default async function PrivacyPolicyPage() {
 
   const contact = email
     ? <a href={'mailto:' + email}>{email}</a>
-    : <Link href="/contact">our Contact page</Link>
+    : <Link href="/contact">the Contact page</Link>
 
   return (
     <main id="main-content" tabIndex={-1} className="site-container site-section">
@@ -32,26 +32,26 @@ export default async function PrivacyPolicyPage() {
         <div className={styles.body}>
           <p>
             This policy explains what information saadkabeer.online collects, why it is collected and how it is
-            handled. The website is run by Saad Kabeer, an AI automation practice based in Islamabad, Pakistan.
-            If you have a question about this policy, contact us at {contact}.
+            handled. It is the personal website of Saad Kabeer, an AI Automation Engineer based in Islamabad, Pakistan.
+            If you have a question about this policy, contact me at {contact}.
           </p>
 
-          <h2>Information you send us</h2>
+          <h2>Information you send me</h2>
           <p>
-            When you use the contact form, we receive your <strong>name</strong>, <strong>email address</strong>,
-            <strong> phone number</strong> (optional) and <strong>message</strong>. We use this information only to
-            read and reply to your inquiry and to continue any conversation you start with us.
+            When you use the contact form, I receive your <strong>name</strong>, <strong>email address</strong>,
+            <strong> phone number</strong> (optional) and <strong>message</strong>. I use this information only to
+            read and reply to your message and to continue any conversation you start with me.
           </p>
           <p>
-            The form does not save submissions in a database. Your message is sent by email to our business inbox,
+            The form does not save submissions in a database. Your message is sent by email to my inbox,
             and you receive an automatic confirmation email that does not repeat your message. Emails are sent
-            through Google&apos;s Gmail service, so Google processes them as our email provider. Messages you send
+            through Google&apos;s Gmail service, so Google processes them as my email provider. Messages you send
             by email or WhatsApp are handled by those services in the same way.
           </p>
 
           <h2>Spam protection</h2>
           <p>
-            To limit spam, the form includes a hidden field and a minimum time before it can be sent. Our server also
+            To limit spam, the form includes a hidden field and a minimum time before it can be sent. The server also
             keeps, in temporary memory only, a one-way hash derived from your IP address for up to 15 minutes to limit
             repeated submissions, and a hash of your email address and message for up to 10 minutes to ignore
             accidental duplicates. These are not written to permanent storage and are lost when the server restarts.
@@ -64,7 +64,7 @@ export default async function PrivacyPolicyPage() {
               information such as your IP address and browser details when you load a page.
             </li>
             <li>
-              <strong>Sanity</strong> stores our content and delivers images from its content delivery network,
+              <strong>Sanity</strong> stores the website content and delivers images from its content delivery network,
               which receives standard request information when images load.
             </li>
             <li>
@@ -83,31 +83,31 @@ export default async function PrivacyPolicyPage() {
           <h2>Cookies</h2>
           <p>
             This website does not set its own cookies for visitors, does not use analytics or advertising tools,
-            and does not use third-party tracking cookies. The website fonts are served from our own domain.
+            and does not use third-party tracking cookies. The website fonts are served from this website&apos;s own domain.
           </p>
 
           <h2>Links to other services</h2>
           <p>
-            Links to WhatsApp, LinkedIn, Facebook, Instagram, Gmail or a booking page take you to those services,
+            Links to WhatsApp, LinkedIn, Facebook, Instagram, GitHub or Gmail take you to those services,
             which have their own privacy policies. Nothing is shared with them unless you follow the link.
           </p>
 
           <h2>How long information is kept</h2>
           <p>
-            Contact form emails and any follow-up correspondence remain in our email inbox for as long as we need
-            them to handle your inquiry and keep a record of our communication. We do not run an automatic
+            Contact form emails and any follow-up correspondence remain in my email inbox for as long as I need
+            them to reply and keep a record of our conversation. I do not run an automatic
             deletion schedule.
           </p>
 
           <h2>Your choices</h2>
           <p>
-            You can ask what information we hold about you from your messages, ask us to correct it, or ask us to
-            delete your correspondence by contacting us at {contact}.
+            You can ask what information I hold about you from your messages, ask me to correct it, or ask me to
+            delete your correspondence by contacting me at {contact}.
           </p>
 
           <h2>Changes to this policy</h2>
           <p>
-            If we change how the website handles information, we will update this page and the date at the top.
+            If I change how the website handles information, I will update this page and the date at the top.
           </p>
         </div>
       </div>

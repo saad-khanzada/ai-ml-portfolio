@@ -93,7 +93,7 @@ export default async function ProjectPage({params}: PageProps) {
     <main id="main-content" tabIndex={-1} className="site-container site-section">
       <article className={styles.article}>
         <Link className={styles.back} href="/projects">
-          <span aria-hidden="true">{'\u2190'}</span> Back to work
+          <span aria-hidden="true">{'\u2190'}</span> Back to projects
         </Link>
 
         <header className={styles.header}>
@@ -195,8 +195,8 @@ export default async function ProjectPage({params}: PageProps) {
           </section>
         )}
         <aside className={styles.cta} aria-labelledby="project-cta">
-          <h2 id="project-cta">Need something similar for your business?</h2>
-          <p>Tell us how your leads or inquiries are handled today, and we will suggest what to automate first.</p>
+          <h2 id="project-cta">Questions about this project?</h2>
+          <p>If you are building something similar, spotted something to improve or want to compare notes, I would like to hear from you.</p>
           <Link className="site-button site-button-primary" href="/contact">Get in touch</Link>
         </aside>
       </article>

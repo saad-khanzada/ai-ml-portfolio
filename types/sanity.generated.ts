@@ -901,43 +901,6 @@ export type CERTIFICATIONS_QUERY_RESULT = Array<{
   featured: boolean | false;
 }>;
 
-// Source: sanity/lib/queries.ts
-// Variable: SERVICES_QUERY
-// Query: *[_type == "service" && defined(slug.current)]  | order(    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,    coalesce(displayOrder, 2147483647) asc,    title asc,    _id asc  ) {    _id,    title,    "slug": slug.current,    tier,    availability,    shortDescription,    problem,    whatWeBuild,    outcomes,    notIncluded,    relatedProjects[]-> {      _id,      title,      summary,      "slug": slug.current,      coverImage,      projectDate,      "featured": coalesce(featured, false),      projectType,      tags,      primaryCategory-> {        _id,        title,        "slug": slug.current      },      technologies[]-> {        _id,        name,        category      }    }  }
-export type SERVICES_QUERY_RESULT = Array<{
-  _id: string;
-  title: string | null;
-  slug: string | null;
-  tier: "additional" | "core" | "primary" | null;
-  availability: "available" | "on-request" | null;
-  shortDescription: string | null;
-  problem: string | null;
-  whatWeBuild: Array<string> | null;
-  outcomes: Array<string> | null;
-  notIncluded: Array<string> | null;
-  relatedProjects: Array<{
-    _id: string;
-    title: string | null;
-    summary: string | null;
-    slug: string | null;
-    coverImage: ContentImage | null;
-    projectDate: string | null;
-    featured: boolean | false;
-    projectType: "client" | "demo" | "internal" | "prototype" | null;
-    tags: Array<string> | null;
-    primaryCategory: {
-      _id: string;
-      title: string | null;
-      slug: string | null;
-    } | null;
-    technologies: Array<{
-      _id: string;
-      name: string | null;
-      category: string | null;
-    }> | null;
-  }> | null;
-}>;
-
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -951,7 +914,6 @@ declare global {
     '\n  *[_type == "blogPost" && defined(slug.current) && slug.current == $slug]\n  | order(_id asc) [0] {\n    _id,\n    title,\n    excerpt,\n    "slug": slug.current,\n    coverImage,\n    publishedAt,\n    updatedAt,\n    "featured": coalesce(featured, false),\n    tags,\n    category-> {\n      _id,\n      title,\n      "slug": slug.current\n    },\n    "textLength": length(pt::text(body)),\n    body,\n    socialImage,\n    author-> {\n      _id,\n      name\n    },\n    // Hand-picked recommendations; unpublished or removed items do not resolve and are skipped.\n    "relatedProjects": relatedProjects[defined(@->slug.current) && defined(@->title)]-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage\n    },\n    "relatedArticles": relatedArticles[defined(@->slug.current) && defined(@->title)]-> {\n      _id,\n      title,\n      excerpt,\n      "slug": slug.current,\n      coverImage\n    },\n    // Previous single-project field, used only when relatedProjects is empty.\n    relatedProject-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage\n    },\n    seoTitle,\n    seoDescription,\n    "previous": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt < ^.publishedAt]\n      | order(publishedAt desc) [0] {title, "slug": slug.current},\n    "next": *[_type == "blogPost" && defined(slug.current) && defined(title) &&\n      _id != ^._id && publishedAt > ^.publishedAt]\n      | order(publishedAt asc) [0] {title, "slug": slug.current}\n  }\n': ARTICLE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "experience"]\n  | order(coalesce(isCurrent, false) desc, startDate desc, _id asc) {\n    _id,\n    "featuredOnHome": coalesce(featuredOnHome, false),\n    role,\n    organization,\n    employmentType,\n    startDate,\n    endDate,\n    "isCurrent": coalesce(isCurrent, false),\n    location,\n    workplaceType,\n    description,\n    responsibilities,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    organizationLogo,\n    externalUrl\n  }\n': EXPERIENCE_QUERY_RESULT;
     '\n  *[_type == "certification"]\n  | order(coalesce(featured, false) desc, issueDate desc, _id asc) {\n    _id,\n    title,\n    provider,\n    issueDate,\n    credentialId,\n    credentialUrl,\n    certificateImage,\n    skills[]-> {\n      _id,\n      name,\n      category\n    },\n    "featured": coalesce(featured, false)\n  }\n': CERTIFICATIONS_QUERY_RESULT;
-    '\n  *[_type == "service" && defined(slug.current)]\n  | order(\n    select(tier == "primary" => 0, tier == "core" => 1, 2) asc,\n    coalesce(displayOrder, 2147483647) asc,\n    title asc,\n    _id asc\n  ) {\n    _id,\n    title,\n    "slug": slug.current,\n    tier,\n    availability,\n    shortDescription,\n    problem,\n    whatWeBuild,\n    outcomes,\n    notIncluded,\n    relatedProjects[]-> {\n      _id,\n      title,\n      summary,\n      "slug": slug.current,\n      coverImage,\n      projectDate,\n      "featured": coalesce(featured, false),\n      projectType,\n      tags,\n      primaryCategory-> {\n        _id,\n        title,\n        "slug": slug.current\n      },\n      technologies[]-> {\n        _id,\n        name,\n        category\n      }\n    }\n  }\n': SERVICES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

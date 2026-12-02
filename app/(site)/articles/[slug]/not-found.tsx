@@ -10,7 +10,7 @@ export default function ArticleNotFound() {
         description="This article may have been moved, unpublished or not published yet."
       />
       <Link className="site-button site-button-secondary" href="/articles">
-        Browse all insights
+        Browse all articles
       </Link>
     </main>
   )

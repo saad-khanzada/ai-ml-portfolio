@@ -36,8 +36,8 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
 
   function directContact() {
     const parts = []
-    if (fallbackEmail) parts.push('email us at ' + fallbackEmail)
-    if (whatsappHref) parts.push('message us on WhatsApp')
+    if (fallbackEmail) parts.push('email me at ' + fallbackEmail)
+    if (whatsappHref) parts.push('message me on WhatsApp')
     return parts.length ? ' You can also ' + parts.join(' or ') + '.' : ''
   }
 
@@ -90,8 +90,8 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
       const message = result.error === 'rate-limited'
         ? 'Too many attempts in a short time. Please wait a few minutes and try again.'
         : result.error === 'not-configured'
-          ? 'Our contact form is not accepting messages yet.' + directContact()
-          : "We couldn't send your message just now. Please try again in a moment." + directContact()
+          ? 'The contact form is not accepting messages yet.' + directContact()
+          : "Your message could not be sent just now. Please try again in a moment." + directContact()
       setStatus({state: 'error', message})
     } catch {
       setStatus({
@@ -110,8 +110,8 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
         <h2>Thank you, your message is on its way.</h2>
         <p>
           {status.confirmationSent
-            ? <>We&apos;ve sent a confirmation to <strong>{status.email}</strong>. We will reply as soon as possible.</>
-            : <>We&apos;ve received your inquiry and will reply to <strong>{status.email}</strong>. The confirmation email could not be sent, so please check that address is correct.</>}
+            ? <>I&apos;ve sent a confirmation to <strong>{status.email}</strong> and will reply as soon as I can.</>
+            : <>I&apos;ve received your message and will reply to <strong>{status.email}</strong>. The confirmation email could not be sent, so please check that address is correct.</>}
         </p>
         <button type="button" className="site-button site-button-secondary" onClick={() => setStatus({state: 'idle'})}>
           Send another message
@@ -150,7 +150,7 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
 
       <div className={styles.field}>
         <label htmlFor="contact-email">Email <span className={styles.required} aria-hidden="true">*</span></label>
-        <input {...fieldProps('email')} type="email" autoComplete="email" inputMode="email" required maxLength={CONTACT_LIMITS.email.max} placeholder="you@company.com" />
+        <input {...fieldProps('email')} type="email" autoComplete="email" inputMode="email" required maxLength={CONTACT_LIMITS.email.max} placeholder="you@example.com" />
         {errorText('email')}
       </div>
 
@@ -163,7 +163,7 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
       <div className={styles.field}>
         <label htmlFor="contact-message">Message <span className={styles.required} aria-hidden="true">*</span></label>
         <textarea {...fieldProps('message')} rows={5} required maxLength={CONTACT_LIMITS.message.max}
-          placeholder="How can we help?" />
+          placeholder="What would you like to ask or share?" />
         {errorText('message')}
       </div>
 

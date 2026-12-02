@@ -27,11 +27,11 @@ export function FeaturedProjects({
       <div className={styles.header}>
         <SectionHeading
           id="featured-projects-heading"
-          eyebrow="Selected work"
-          title="Real builds, with the decisions explained"
+          eyebrow="Projects"
+          title="Personal projects, with the decisions explained"
         />
         <Link className="site-text-link" href="/projects">
-          View all work <span aria-hidden="true">{'→'}</span>
+          View all projects <span aria-hidden="true">{'→'}</span>
         </Link>
       </div>
       <ul className={'site-card-grid ' + styles.grid} data-count={featured.length}>

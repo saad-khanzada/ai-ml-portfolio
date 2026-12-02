@@ -14,11 +14,11 @@ export function LatestInsights({articles}: {articles: ARTICLES_QUERY_RESULT}) {
       <div className={styles.header}>
         <SectionHeading
           id="latest-insights-heading"
-          eyebrow="Insights"
-          title="Practical notes from our work"
+          eyebrow="Articles"
+          title="Practical notes from my projects"
         />
         <Link className="site-text-link" href="/articles">
-          All insights <span aria-hidden="true">{'→'}</span>
+          All articles <span aria-hidden="true">{'→'}</span>
         </Link>
       </div>
       <ul className={'site-card-grid ' + styles.grid} data-count={latest.length}>

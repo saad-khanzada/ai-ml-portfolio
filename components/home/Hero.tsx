@@ -3,10 +3,10 @@ import {ButtonLink} from '@/components/ui/Button'
 import {AutomationEcosystem} from '@/components/home/AutomationEcosystem'
 import styles from './Hero.module.css'
 
-const DEFAULT_LABEL = 'Business Automation'
-const DEFAULT_HEADLINE = 'Inquiries, automated.'
+const DEFAULT_LABEL = 'AI Automation Engineer'
+const DEFAULT_HEADLINE = 'Practical AI automation, built and explained.'
 const DEFAULT_SUBHEADLINE =
-  'Automation for the work that happens after a lead arrives, and beyond.'
+  'Personal projects, experiments and practical notes on AI automation, workflow design and LLM applications.'
 
 /** Text after the headline's final comma is shown in the accent colour. */
 function splitHeadline(headline: string): [string, string | null] {
@@ -34,10 +34,10 @@ export function Hero({profile}: {profile: PROFILE_QUERY_RESULT}) {
         </h1>
         <p className={styles.subheadline}>{subheadline}</p>
         <div className={styles.actions}>
-          <ButtonLink href="/contact">
-            Talk to us about your leads <span aria-hidden="true">{'→'}</span>
+          <ButtonLink href="/projects">
+            Explore projects <span aria-hidden="true">{'→'}</span>
           </ButtonLink>
-          <ButtonLink href="/projects" variant="secondary">See our work</ButtonLink>
+          <ButtonLink href="/articles" variant="secondary">Read articles</ButtonLink>
         </div>
       </div>
       <div className={styles.visual}>

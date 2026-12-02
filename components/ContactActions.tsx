@@ -2,14 +2,10 @@ import styles from './ContactActions.module.css'
 
 export type ContactLinks = {
   whatsapp: string | null
-  booking: string | null
   email: string | null
 }
 
-/**
- * The three contact options. Each button appears only when its link is valid;
- * booking stays hidden until a Cal.com URL is saved in Site Settings.
- */
+/** Personal contact options. Each button appears only when its link is valid. */
 export function ContactActions({
   links,
   tone = 'light',
@@ -17,7 +13,7 @@ export function ContactActions({
   links: ContactLinks
   tone?: 'light' | 'dark'
 }) {
-  if (!links.whatsapp && !links.booking && !links.email) return null
+  if (!links.whatsapp && !links.email) return null
 
   return (
     <div className={styles.actions} data-tone={tone}>
@@ -26,12 +22,6 @@ export function ContactActions({
           <WhatsAppIcon />
           Chat on WhatsApp
           <span className="visually-hidden"> (opens WhatsApp)</span>
-        </a>
-      )}
-      {links.booking && (
-        <a className={'site-button ' + styles.secondary} href={links.booking} target="_blank" rel="noopener noreferrer">
-          Book a Free Discovery Call
-          <span className="visually-hidden"> (opens booking page in a new tab)</span>
         </a>
       )}
       {links.email && (

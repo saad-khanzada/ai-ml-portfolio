@@ -21,7 +21,7 @@ export default async function TermsPage() {
 
   const contact = email
     ? <a href={'mailto:' + email}>{email}</a>
-    : <Link href="/contact">our Contact page</Link>
+    : <Link href="/contact">the Contact page</Link>
 
   return (
     <main id="main-content" tabIndex={-1} className="site-container site-section">
@@ -31,21 +31,21 @@ export default async function TermsPage() {
 
         <div className={styles.body}>
           <p>
-            These terms apply to your use of saadkabeer.online, the website of Saad Kabeer, an AI automation
-            practice. By using the website, you agree to them.
+            These terms apply to your use of saadkabeer.online, the personal website of Saad Kabeer, an AI
+            Automation Engineer. By using the website, you agree to them.
           </p>
 
           <h2>Information on this website</h2>
           <p>
-            Our articles, project write-ups and service descriptions are provided for general information. We aim to
-            keep them accurate, but tools, platforms and their limits change, so we cannot guarantee that every
+            The articles and project write-ups are provided for general and educational information. I aim to
+            keep them accurate, but tools, platforms and their limits change, so I cannot guarantee that every
             detail is complete or current. Please check anything important before relying on it, especially before
             using an example in a live business process.
           </p>
 
           <h2>Code, prompts and examples</h2>
           <p>
-            You are welcome to use the code snippets, commands, prompts and configuration examples published in our
+            You are welcome to use the code snippets, commands, prompts and configuration examples published in the
             articles in your own work. They are provided as they are, without any warranty, and you are responsible
             for testing them and for how you use them.
           </p>
@@ -57,33 +57,27 @@ export default async function TermsPage() {
             welcome. Names and logos of third-party products belong to their respective owners.
           </p>
 
-          <h2>Working with us</h2>
-          <p>
-            Nothing on this website is a binding offer. Any project we take on is agreed in writing beforehand,
-            including its scope, price and timeline, and that written agreement governs the work.
-          </p>
-
           <h2>Links to other websites</h2>
           <p>
-            We link to other websites and services for convenience. We do not control them and are not responsible
+            I link to other websites and services for convenience. I do not control them and am not responsible
             for their content or how they handle your information.
           </p>
 
           <h2>Limitation of liability</h2>
           <p>
-            To the extent permitted by law, we are not liable for losses arising from the use of this website or of
+            To the extent permitted by law, I am not liable for losses arising from the use of this website or of
             the information and examples it contains.
           </p>
 
           <h2>Privacy</h2>
           <p>
-            How we handle information you send us is described in our <Link href="/privacy-policy">Privacy Policy</Link>.
+            How I handle information you send me is described in the <Link href="/privacy-policy">Privacy Policy</Link>.
           </p>
 
           <h2>Changes and contact</h2>
           <p>
-            We may update these terms from time to time; the date at the top shows the latest version. If you have
-            a question about them, contact us at {contact}.
+            I may update these terms from time to time; the date at the top shows the latest version. If you have
+            a question about them, contact me at {contact}.
           </p>
         </div>
       </div>

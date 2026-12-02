@@ -2,19 +2,17 @@ import Link from 'next/link'
 import {getPageMetadata} from '@/lib/metadata'
 import {Hero} from '@/components/home/Hero'
 import {BenefitsStrip} from '@/components/home/BenefitsStrip'
-import {getArticles, getProfile, getProjects, getServices} from '@/sanity/lib/content'
+import {getArticles, getProfile, getProjects} from '@/sanity/lib/content'
 import {LatestInsights} from '@/components/home/LatestInsights'
 import {FeaturedProjects} from '@/components/home/FeaturedProjects'
 import {
   FinalCta,
-  HowWeWork,
-  ProblemsSection,
+  HowIBuild,
   ReliabilitySection,
-  ServicesOverview,
+  TopicsSection,
 } from '@/components/home/HomeSections'
 import {CmsFetchError} from '@/sanity/lib/fetch'
-import {emailHref, safeHttpsUrl, whatsappHref} from '@/lib/contact'
-import {navigationItems} from '@/lib/navigation'
+import {emailHref, whatsappHref} from '@/lib/contact'
 import {StructuredData} from '@/components/StructuredData'
 
 export async function generateMetadata() {
@@ -24,14 +22,12 @@ export async function generateMetadata() {
 export default async function Home() {
   let profile: Awaited<ReturnType<typeof getProfile>>
   let projects: Awaited<ReturnType<typeof getProjects>>
-  let services: Awaited<ReturnType<typeof getServices>>
   let articles: Awaited<ReturnType<typeof getArticles>> = []
 
   try {
-    ;[profile, projects, services] = await Promise.all([
+    ;[profile, projects] = await Promise.all([
       getProfile(),
       getProjects(),
-      getServices(),
     ])
   } catch (error) {
     if (!(error instanceof CmsFetchError)) throw error
@@ -42,7 +38,7 @@ export default async function Home() {
           <h1 className="site-heading site-heading-lg">Saad Kabeer</h1>
           <p className="site-copy">
             Content is temporarily unavailable. Please try again shortly, or{' '}
-            <Link href="/contact">contact us</Link>.
+            <Link href="/contact">get in touch</Link>.
           </p>
         </section>
       </main>
@@ -56,12 +52,8 @@ export default async function Home() {
     if (!(error instanceof CmsFetchError)) throw error
   }
 
-  const servicesPageAvailable = navigationItems.some(
-    (item) => item.href === '/services' && item.available,
-  )
   const links = {
     whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
-    booking: safeHttpsUrl(profile?.bookingUrl),
     email: emailHref(profile?.email),
   }
 
@@ -70,12 +62,11 @@ export default async function Home() {
       <StructuredData profile={profile} />
       <Hero profile={profile} />
       <BenefitsStrip />
-      <ProblemsSection />
-      <ServicesOverview services={services} servicesPageAvailable={servicesPageAvailable} />
-      <HowWeWork />
+      <TopicsSection />
       <FeaturedProjects projects={projects} />
-      <ReliabilitySection />
+      <HowIBuild />
       <LatestInsights articles={articles} />
+      <ReliabilitySection />
       <FinalCta links={links} />
     </main>
   )

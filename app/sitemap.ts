@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   const paths = new Set([
-    '/', '/services', '/projects', '/articles', '/about', '/contact',
+    '/', '/projects', '/articles', '/about', '/contact',
     '/privacy-policy', '/terms',
   ])
 

@@ -1184,6 +1184,24 @@ Closeout:
 - Future content additions and maintenance continue outside the completed
   original 16-phase roadmap.
 
+## Personal portfolio (branch `personal/v3`)
+
+Built from `rebuild/v2` so the live site keeps the V2 design and features while
+remaining a personal, educational and non-commercial portfolio (Vercel Hobby is
+for "personal or non-commercial use"). `rebuild/v2` is kept as the design reference.
+
+- Removed: the Services page, navigation item and home services overview; booking
+  links; business calls to action; `ProfessionalService` structured data.
+- Reframed in first person: home (focus areas, "What I explore", "How I build"),
+  About, Contact ("Get in touch"; form fields and protection unchanged), article
+  and project closing boxes, contact emails, Privacy Policy and Terms (no
+  "Working with us"), default descriptions and the social preview image.
+- Navigation: Home, Projects, Articles, About, Contact.
+- Sanity: Site Settings wording updated (hero, SEO description, footer tagline,
+  WhatsApp message). Service documents are kept but hidden from the Studio list.
+- Keep the site non-commercial: no services, pricing, booking, quotes or
+  "hire me" calls to action.
+
 ## V2 rebrand (branch `rebuild/v2`)
 
 Status: in progress; `main` and production are unchanged until the owner approves.

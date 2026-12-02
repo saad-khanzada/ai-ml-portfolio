@@ -13,7 +13,7 @@ type FooterProps = {
 }
 
 const DEFAULT_TAGLINE =
-  'Lead management automation for marketing agencies, and practical automation for growing businesses.'
+  'Personal projects, experiments and practical notes on AI automation.'
 
 function safeWebUrl(value?: string | null): string | null {
   if (!value?.trim()) return null

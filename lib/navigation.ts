@@ -2,9 +2,8 @@
 // Set `available: false` to show an item as unavailable without a broken link.
 export const navigationItems = [
   {label: 'Home', href: '/', available: true},
-  {label: 'Services', href: '/services', available: true},
-  {label: 'Work', href: '/projects', available: true},
-  {label: 'Insights', href: '/articles', available: true},
+  {label: 'Projects', href: '/projects', available: true},
+  {label: 'Articles', href: '/articles', available: true},
   {label: 'About', href: '/about', available: true},
 ] as const
 

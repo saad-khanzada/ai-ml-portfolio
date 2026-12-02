@@ -10,14 +10,14 @@ export const SITE_ORIGIN = 'https://saadkabeer.online'
 
 const FALLBACK_TITLE = 'Saad Kabeer | AI Automation Engineer'
 const FALLBACK_DESCRIPTION =
-  'Lead management automation for marketing agencies, plus AI chatbots, WhatsApp automation and custom business automation.'
+  'Personal portfolio of Saad Kabeer, AI Automation Engineer: projects, experiments and educational articles on AI automation.'
 
 // Branded fallback used when neither the page nor Site Settings provides a social image.
 const DEFAULT_SOCIAL_IMAGE = {
   url: '/images/og-default.png',
   width: 1200,
   height: 630,
-  alt: 'Saad Kabeer, AI Automation Engineer: lead management and business automation',
+  alt: 'Saad Kabeer, AI Automation Engineer: projects, experiments and articles on AI automation',
 }
 
 type PageMetadataOptions = {

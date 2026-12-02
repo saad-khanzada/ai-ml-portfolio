@@ -11,8 +11,8 @@ import styles from './Articles.module.css'
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/articles',
-    title: 'Insights',
-    description: 'Practical notes on lead management, inquiry handling, follow-ups and dependable business automation.',
+    title: 'Articles',
+    description: 'Educational articles on AI automation: workflow design, language models in practice, retrieval and building automations that handle failure well.',
   })
 }
 
@@ -47,7 +47,7 @@ export default async function ArticlesPage({searchParams}: PageProps) {
     if (!(error instanceof CmsFetchError)) throw error
     return (
       <main id="main-content" tabIndex={-1} className="site-container site-section">
-        <SectionHeading as="h1" eyebrow="Insights" title="Notes on dependable automation" />
+        <SectionHeading as="h1" eyebrow="Articles" title="Notes on dependable automation" />
         <EmptyState title="Articles are temporarily unavailable" description="Please try again shortly." />
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="site-button site-button-secondary" href="/articles">Try again</a>
@@ -84,20 +84,19 @@ export default async function ArticlesPage({searchParams}: PageProps) {
     <main id="main-content" tabIndex={-1} className="site-container site-section">
       <SectionHeading
         as="h1"
-        eyebrow="Insights"
+        eyebrow="Articles"
         title="Notes on dependable automation"
-        description="Practical write-ups on handling inquiries, following up on leads and building workflows that cope with the cases that do not fit the rules."
+        description="Practical, educational write-ups from my projects: building AI automations, testing them properly and designing for the cases that do not fit the rules."
       />
 
       {visible.length === 0 ? (
         <div className={styles.empty}>
           <EmptyState
             title="No articles published yet"
-            description="New insights will appear here soon. In the meantime, you can explore our work or get in touch."
+            description="New articles will appear here soon. In the meantime, you can explore my projects."
           />
           <div className={styles.emptyActions}>
-            <Link className="site-button site-button-secondary" href="/projects">See our work</Link>
-            <Link className="site-button site-button-primary" href="/contact">Contact us</Link>
+            <Link className="site-button site-button-primary" href="/projects">Explore projects</Link>
           </div>
         </div>
       ) : (

@@ -41,7 +41,7 @@ export function inquiryNotification(input: ContactInput, when: string) {
     ['Submitted', when],
   ]
   const text = [
-    'New inquiry from the website contact form.',
+    'New message from the website contact form.',
     '',
     ...rows.map(([label, value]) => `${label}: ${value}`),
     '',
@@ -52,7 +52,7 @@ export function inquiryNotification(input: ContactInput, when: string) {
   ].join('\n')
 
   const html = layout(`
-<p style="margin:0 0 16px;font-size:13px;color:#1f5f57">New website inquiry</p>
+<p style="margin:0 0 16px;font-size:13px;color:#1f5f57">New website message</p>
 <table style="width:100%;border-collapse:collapse;font-size:14px">
 ${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b7078;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:6px 0">${escapeHtml(value)}</td></tr>`).join('')}
 </table>
@@ -61,7 +61,7 @@ ${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b7
 <p style="margin:24px 0 0;font-size:12px;color:#6b7078">Reply to this email to respond directly to ${escapeHtml(input.name)}.</p>`)
 
   return {
-    subject: `New Website Inquiry — ${singleLine(input.name)}`,
+    subject: `New Website Message — ${singleLine(input.name)}`,
     text,
     html,
   }
@@ -72,24 +72,24 @@ export function customerConfirmation(input: ContactInput) {
   const text = [
     `Hi ${firstName},`,
     '',
-    'Thank you for reaching out to us.',
+    'Thank you for your message.',
     '',
-    "We've received your inquiry and appreciate your interest in our services. We will review your message and get back to you as soon as possible.",
+    "I've received it and will read it and reply as soon as I can.",
     '',
     'Best regards,',
     'Saad Kabeer',
-    'AI Automation & Business Process Solutions',
+    'AI Automation Engineer',
     SITE_URL,
   ].join('\n')
 
   const html = layout(`
 <p style="margin:0 0 16px;font-size:15px">Hi ${escapeHtml(firstName)},</p>
-<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Thank you for reaching out to us.</p>
-<p style="margin:0 0 20px;font-size:15px;line-height:1.6">We&#39;ve received your inquiry and appreciate your interest in our services. We will review your message and get back to you as soon as possible.</p>
-<p style="margin:0;font-size:15px;line-height:1.6">Best regards,<br><strong style="font-weight:600">Saad Kabeer</strong><br><span style="color:#6b7078">AI Automation &amp; Business Process Solutions</span><br><a href="${SITE_URL}" style="color:#1f5f57">saadkabeer.online</a></p>`)
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Thank you for your message.</p>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.6">I&#39;ve received it and will read it and reply as soon as I can.</p>
+<p style="margin:0;font-size:15px;line-height:1.6">Best regards,<br><strong style="font-weight:600">Saad Kabeer</strong><br><span style="color:#6b7078">AI Automation Engineer</span><br><a href="${SITE_URL}" style="color:#1f5f57">saadkabeer.online</a></p>`)
 
   return {
-    subject: "We've Received Your Message — Saad Kabeer",
+    subject: "Thanks for your message — Saad Kabeer",
     text,
     html,
   }

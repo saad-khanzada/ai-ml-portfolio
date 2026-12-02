@@ -361,6 +361,25 @@
   color: rgb(255 255 255 / 72%);
 }
 
+.finalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Light button on the dark band, matching the existing contact buttons. */
+.finalCta .finalActions .finalPrimary {
+  background: #ffffff;
+  color: var(--site-ink);
+}
+
+@media (hover: hover) {
+  .finalCta .finalActions .finalPrimary:hover {
+    background: #e9eaec;
+  }
+}
+
 @media (min-width: 64rem) {
   .finalInner {
     grid-template-columns: minmax(0, 1fr) auto;

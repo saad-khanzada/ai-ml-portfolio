@@ -12,7 +12,7 @@ type Profile = {
   whatsappMessage?: string | null
 } | null
 
-/** "Connect with us" links from Site Settings; hidden when none are set. */
+/** "Connect with me" links from Site Settings; hidden when none are set. */
 export function ArticleSocial({profile, variant}: {profile: Profile; variant: 'aside' | 'inline'}) {
   const links: {key: string; label: string; href: string | null; icon: ReactNode}[] = [
     {key: 'facebook', label: 'Facebook', href: safeHttpsUrl(profile?.facebookUrl), icon: <FacebookIcon />},
@@ -29,7 +29,7 @@ export function ArticleSocial({profile, variant}: {profile: Profile; variant: 'a
 
   return (
     <aside className={styles.social} data-variant={variant} aria-labelledby={headingId}>
-      <p id={headingId} className={styles.title}>Connect with us</p>
+      <p id={headingId} className={styles.title}>Connect with me</p>
       <ul>
         {links.map((link) => (
           <li key={link.key}>

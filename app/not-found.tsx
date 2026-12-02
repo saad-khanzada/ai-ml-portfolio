@@ -16,12 +16,12 @@ export default function NotFound() {
           as="h1"
           eyebrow="404"
           title="This page could not be found"
-          description="The link may be out of date, or the page may have moved. You can head back to the homepage or browse our latest insights."
+          description="The link may be out of date, or the page may have moved. You can head back to the homepage or browse the latest articles."
         />
         <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem 1.5rem', marginTop: '2rem'}}>
           <Link className="site-button site-button-primary" href="/">Back to homepage</Link>
           <Link className="site-text-link" href="/articles">
-            Read our insights <span aria-hidden="true">{'→'}</span>
+            Read the articles <span aria-hidden="true">{'→'}</span>
           </Link>
         </div>
       </main>

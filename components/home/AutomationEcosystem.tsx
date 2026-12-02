@@ -2,7 +2,7 @@ import type {ReactNode} from 'react'
 import styles from './AutomationEcosystem.module.css'
 
 /*
- * Visual summary of the service: inquiries from four channels pass through one
+ * Visual summary of a typical automation pattern: inquiries from four channels pass through one
  * automation engine and end in a recorded outcome. All labels are real text;
  * icons and connector lines are decorative SVG. Layout coordinates live in the
  * CSS (a 1000 x 625 stage); the connector paths below use the same system.

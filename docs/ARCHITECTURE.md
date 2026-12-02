@@ -20,7 +20,6 @@ content-serving infrastructure.
 | `app/layout.tsx`, `app/globals.css` | Root layout/fonts and shared CSS foundations |
 | `app/(site)/layout.tsx` | Public shell; header, footer and content area |
 | `app/(site)/page.tsx`, `components/home/` | Homepage orchestration and sections |
-| `app/(site)/services/` | Services page driven by Sanity `service` documents |
 | `app/(site)/about/`, `contact/` | About (brand introduction: intro, approach principles, two experience entries, contact prompt; bio, education, certifications and skills are not rendered) and Contact; `/experience` redirects to `/about#experience` |
 | `app/(site)/projects/`, `articles/` | Work and Insights listings with dynamic `[slug]` detail routes; local CSS and not-found views. `/blog` URLs redirect to `/articles` (next.config.ts) |
 | `components/articles/`, `lib/articles.ts` | Article cards, article body renderer (tables, code with Copy, prompts, click-to-load YouTube, dividers), contents tracker, social links and helpers (reading time, headings/TOC, YouTube IDs) |

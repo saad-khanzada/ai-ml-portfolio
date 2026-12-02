@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react'
 import {copyText} from '@/lib/clipboard'
 import styles from './CopyEmailButton.module.css'
 
-/** Copies the business email address and briefly confirms it. */
+/** Copies the contact email address and briefly confirms it. */
 export function CopyEmailButton({email}: {email: string}) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
