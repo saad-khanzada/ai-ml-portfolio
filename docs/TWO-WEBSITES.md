@@ -125,9 +125,14 @@ commercial use. Nothing here affects the personal site if you follow the order.
 4. **Environment variables** on the new host: the same names as the table
    above, with new values (new project ID/dataset, a new Viewer token, a new
    random revalidate secret, and SMTP settings).
-5. **Code updates on `rebuild/v2`:** set the site address in `lib/metadata.ts`
-   (`SITE_ORIGIN`) to the new domain, and check the legal pages and contact
-   details.
+5. **Code updates on `rebuild/v2`:** replace the old domain everywhere it is
+   written in code. Find every place with
+   `git grep -n "saadkabeer.online" -- ':!sanity/schema.json'`. At the time of
+   writing these are `lib/metadata.ts` (`SITE_ORIGIN`),
+   `lib/email/contactEmails.ts` (links in the contact emails),
+   `components/articles/ArticleBody.tsx` (internal-link check) and the
+   Privacy Policy and Terms pages. Also regenerate
+   `public/images/og-default.png`, which shows the domain as text.
 6. **Sanity:** add the new domain to CORS, and create a new webhook pointing to
    `https://<new-domain>/api/revalidate` with the new secret (filter
    `_type in ["blogPost","articleCategory"]`).
