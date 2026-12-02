@@ -57,19 +57,6 @@ export default async function PrivacyPolicyPage() {
             accidental duplicates. These are not written to permanent storage and are lost when the server restarts.
           </p>
 
-          <h2>Website analytics</h2>
-          <p>
-            We use Vercel Web Analytics to understand how many people visit and which pages they read. According to
-            Vercel, it works without third-party cookies; visitors are identified by a hash created from the incoming
-            request, and that visitor session is discarded after 24 hours. The data recorded for each page view
-            includes the page address, the referring website, approximate location (country, region and city),
-            browser, operating system and device type, and the time of the visit. We see this information only in
-            aggregated reports. Vercel describes its practices in its{' '}
-            <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">
-              Web Analytics privacy documentation
-            </a>.
-          </p>
-
           <h2>Services that process data for this website</h2>
           <ul>
             <li>
@@ -95,8 +82,8 @@ export default async function PrivacyPolicyPage() {
 
           <h2>Cookies</h2>
           <p>
-            This website does not set its own cookies for visitors and does not use advertising or third-party
-            tracking cookies. The website fonts are served from our own domain.
+            This website does not set its own cookies for visitors, does not use analytics or advertising tools,
+            and does not use third-party tracking cookies. The website fonts are served from our own domain.
           </p>
 
           <h2>Links to other services</h2>
@@ -109,7 +96,7 @@ export default async function PrivacyPolicyPage() {
           <p>
             Contact form emails and any follow-up correspondence remain in our email inbox for as long as we need
             them to handle your inquiry and keep a record of our communication. We do not run an automatic
-            deletion schedule. Analytics data is kept by Vercel according to its own reporting period.
+            deletion schedule.
           </p>
 
           <h2>Your choices</h2>

@@ -1264,10 +1264,10 @@ Each step is a separate commit with a Vercel Preview deployment.
     legal pages; a branded default social image (`public/images/og-default.png`)
     is the Open Graph/Twitter fallback; `/privacy-policy` and `/terms` (linked
     discreetly in the footer, written from the actual form and service setup);
-    branded `app/not-found.tsx`; Vercel Web Analytics (`@vercel/analytics`,
-    public pages only); a Studio warning for images without alternative text.
-    Web Analytics must be enabled once in the Vercel dashboard (Analytics,
-    Enable); until then the analytics script returns 404.
+    branded `app/not-found.tsx`; a Studio warning for images without
+    alternative text. Vercel Web Analytics was added and then removed: it was
+    never enabled on the project, and the owner's zero-cost constraint plus the
+    Hobby plan's personal/non-commercial terms mean no analytics is used.
 
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
