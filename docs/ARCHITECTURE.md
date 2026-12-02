@@ -37,7 +37,9 @@ content-serving infrastructure.
 | `components/content/` | Portable Text, code blocks and shared content images |
 | `components/ui/`, `components/info/` | UI primitives, information styling and CMS-unavailable UI |
 | `lib/navigation.ts` | Enabled public navigation |
-| `lib/metadata.ts`, `app/sitemap.ts`, `app/robots.ts` | Canonicals, social metadata and crawler endpoints |
+| `lib/metadata.ts`, `app/sitemap.ts`, `app/robots.ts` | Canonicals, social metadata (default image `public/images/og-default.png`) and crawler endpoints |
+| `app/(site)/privacy-policy/`, `app/(site)/terms/`, `components/legal/` | Legal pages; keep the Privacy Policy in step with the contact form, email and analytics setup |
+| `app/not-found.tsx` | Branded 404 for unmatched URLs, rendered inside the site layout |
 | `lib/contentDate.ts` | Shared UTC date formatting |
 | `sanity/schemaTypes/` | Editable CMS schema definitions |
 | `sanity/constants.ts`, `sanity/structure.ts`, `sanity.config.ts` | Profile singleton identity and Studio configuration |

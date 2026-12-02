@@ -12,6 +12,14 @@ const FALLBACK_TITLE = 'Saad Kabeer | AI Automation Engineer'
 const FALLBACK_DESCRIPTION =
   'Lead management automation for marketing agencies, plus AI chatbots, WhatsApp automation and custom business automation.'
 
+// Branded fallback used when neither the page nor Site Settings provides a social image.
+const DEFAULT_SOCIAL_IMAGE = {
+  url: '/images/og-default.png',
+  width: 1200,
+  height: 630,
+  alt: 'Saad Kabeer, AI Automation Engineer: lead management and business automation',
+}
+
 type PageMetadataOptions = {
   path: string
   title?: string | null
@@ -58,8 +66,8 @@ export async function getPageMetadata({
   const resolvedDescription = description?.trim() ||
     profile?.seoDescription?.trim() || FALLBACK_DESCRIPTION
 
-  const sharingImage = socialImage(image) || socialImage(profile?.socialImage)
-  const images = sharingImage ? [sharingImage] : []
+  const sharingImage = socialImage(image) || socialImage(profile?.socialImage) || DEFAULT_SOCIAL_IMAGE
+  const images = [sharingImage]
   const url = new URL(path, SITE_ORIGIN).href
 
   const isoTime = (value?: string | null) => {
@@ -91,7 +99,7 @@ export async function getPageMetadata({
         }
       : {...commonOpenGraph, type: 'website'},
     twitter: {
-      card: sharingImage ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title: resolvedTitle,
       description: resolvedDescription,
       images,

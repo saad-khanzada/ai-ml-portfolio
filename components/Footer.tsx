@@ -78,9 +78,13 @@ export function Footer({
           )}
         </div>
 
-        <p className="site-copyright">
-          {'©'} {year} {name}. All rights reserved.
-        </p>
+        <div className="site-copyright">
+          <p>{'©'} {year} {name}. All rights reserved.</p>
+          <ul className="site-legal-links" aria-label="Legal">
+            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link href="/terms">Terms</Link></li>
+          </ul>
+        </div>
       </div>
     </footer>
   )

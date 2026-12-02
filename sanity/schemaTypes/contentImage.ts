@@ -31,6 +31,13 @@ export const contentImage = defineType({
       title: 'Alternative text',
       type: 'string',
       description: 'Describe the image for someone who cannot see it. Tip: export screenshots at 2x (2000px+ wide) as PNG so they stay sharp.',
+      // Non-blocking reminder: the website does not show images without alternative text.
+      validation: (Rule) => Rule.custom((alt, context) => {
+        const parent = context.parent as {asset?: unknown} | undefined
+        return parent?.asset && !String(alt ?? '').trim()
+          ? 'Add alternative text. Images without it are not shown on the website.'
+          : true
+      }).warning(),
     }),
     defineField({
       name: 'caption',

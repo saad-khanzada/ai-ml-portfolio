@@ -480,10 +480,41 @@ body {
 }
 
 .site-shell .site-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
   padding-top: 1.5rem;
   border-top: 1px solid var(--site-border);
   color: var(--site-text-subtle);
   font-size: 0.875rem;
+}
+
+.site-shell .site-copyright p {
+  margin: 0;
+}
+
+/* Discreet legal links beside the copyright line. */
+.site-shell .site-footer .site-legal-links {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-shell .site-footer .site-legal-links a {
+  color: var(--site-text-subtle);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .site-shell .site-footer .site-legal-links a:hover {
+    color: var(--site-text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
 }
 
 @media (hover: hover) {

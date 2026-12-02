@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react'
+import {Analytics} from '@vercel/analytics/next'
 import {Navbar} from '@/components/Navbar'
 import {Footer} from '@/components/Footer'
 import {getProfile} from '@/sanity/lib/content'
@@ -53,6 +54,8 @@ export default async function SiteLayout({
         email={profile?.email}
         whatsappHref={whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage)}
       />
+      {/* Vercel Web Analytics: public pages only (not Studio). */}
+      <Analytics />
     </div>
   )
 }

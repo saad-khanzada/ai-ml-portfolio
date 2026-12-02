@@ -1260,6 +1260,15 @@ Each step is a separate commit with a Vercel Preview deployment.
     hand-picked list. Insights now leads with the newest published article
     ("Latest"); the manual featured toggle is hidden in Studio.
 
+15. Final polish: `robots.txt` excludes `/studio` and `/api/`; sitemap adds the
+    legal pages; a branded default social image (`public/images/og-default.png`)
+    is the Open Graph/Twitter fallback; `/privacy-policy` and `/terms` (linked
+    discreetly in the footer, written from the actual form and service setup);
+    branded `app/not-found.tsx`; Vercel Web Analytics (`@vercel/analytics`,
+    public pages only); a Studio warning for images without alternative text.
+    Web Analytics must be enabled once in the Vercel dashboard (Analytics,
+    Enable); until then the analytics script returns 404.
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.

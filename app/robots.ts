@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // The editing Studio and API endpoints are not public content.
+      disallow: ['/studio', '/api/'],
     },
     sitemap: new URL('/sitemap.xml', SITE_ORIGIN).href,
   }
