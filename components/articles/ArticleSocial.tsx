@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react'
 import {safeContentUrl} from '@/components/content/RichText'
-import {FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon} from '@/components/icons/BrandIcons'
+import {FacebookIcon, GitHubIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon} from '@/components/icons/BrandIcons'
 import {safeHttpsUrl, whatsappHref} from '@/lib/contact'
 import styles from './ArticleSocial.module.css'
 
@@ -8,6 +8,8 @@ type Profile = {
   facebookUrl?: string | null
   linkedinUrl?: string | null
   instagramUrl?: string | null
+  githubUrl?: string | null
+  tiktokUrl?: string | null
   whatsappNumber?: string | null
   whatsappMessage?: string | null
 } | null
@@ -21,6 +23,8 @@ export function ArticleSocial({profile, variant}: {profile: Profile; variant: 'a
       key: 'instagram', label: 'Instagram', href: safeHttpsUrl(profile?.instagramUrl),
       icon: <InstagramIcon gradientId={'instagram-' + variant} />,
     },
+    {key: 'github', label: 'GitHub', href: safeHttpsUrl(profile?.githubUrl), icon: <GitHubIcon />},
+    {key: 'tiktok', label: 'TikTok', href: safeHttpsUrl(profile?.tiktokUrl), icon: <TikTokIcon />},
     {key: 'whatsapp', label: 'WhatsApp', href: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage), icon: <WhatsAppIcon />},
   ].filter((link) => link.href)
 
