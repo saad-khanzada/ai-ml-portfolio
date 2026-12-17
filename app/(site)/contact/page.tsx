@@ -10,6 +10,8 @@ import {CmsUnavailable} from '@/components/info/CmsUnavailable'
 import {ContactForm} from '@/components/contact/ContactForm'
 import {CopyEmailButton} from '@/components/contact/CopyEmailButton'
 import {emailHref, formatPhone, safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {bookingHref} from '@/lib/booking'
+import {BookingCard} from '@/components/booking/BookingCard'
 import {FacebookIcon, GitHubIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon} from '@/components/icons/BrandIcons'
 import styles from './Contact.module.css'
 
@@ -22,9 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Public location only; the street address, phase and landmark are never shown.
-const LOCATION = 'Ghori Town, Islamabad, Pakistan'
-// Neutral placeholder until a Contact page image is set in Site Settings.
-const PLACEHOLDER_IMAGE = '/images/contact-placeholder.webp'
+const LOCATION = 'Islamabad, Pakistan'
 
 export default async function ContactPage() {
   let profile: Awaited<ReturnType<typeof getProfile>>
@@ -41,9 +41,11 @@ export default async function ContactPage() {
   const mail = emailHref(email)
 
   const imageAlt = profile?.contactImage?.alt?.trim()
+  // Small round avatar beside the heading; hidden until an image with alt text is set.
   const cmsImage = imageAlt
-    ? getImageUrl(profile?.contactImage, {width: 1200, height: 1500})
+    ? getImageUrl(profile?.contactImage, {width: 256, height: 256})
     : null
+  const booking = bookingHref(profile?.bookingUrl)
 
   // Gmail web composer; visitors not signed in to Gmail are asked to sign in,
   // so the address stays visible with Copy and a mailto fallback.
@@ -64,66 +66,66 @@ export default async function ContactPage() {
   return (
     <main id="main-content" tabIndex={-1} className="site-container site-section">
       <div className={styles.layout}>
-        <div className={styles.media}>
-          <div className={styles.imageFrame}>
-            {cmsImage && imageAlt ? (
-              <Image src={cmsImage} alt={imageAlt} width={1200} height={1500} quality={80}
-                sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 24rem, calc(100vw - 2.5rem)" preload />
-            ) : (
-              <Image src={PLACEHOLDER_IMAGE} alt="" width={1200} height={1500}
-                sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 24rem, calc(100vw - 2.5rem)" />
-            )}
-          </div>
-          <p className={styles.mediaIntro}>
-            I write about AI automation and share personal projects and experiments, from
-            workflow automation with n8n to language models and document Q&amp;A.
-          </p>
-        </div>
-
-        <div className={styles.main}>
+        <div className={styles.side}>
           <header className={styles.header}>
-            <h1 className={'site-heading ' + styles.title}>Get in touch</h1>
-            <p className={styles.intro}>
-              Questions, feedback or ideas about my projects and articles? Send me a message.
-            </p>
+            {cmsImage && imageAlt && (
+              <Image className={styles.avatar} src={cmsImage} alt="" width={128} height={128} quality={80}
+                sizes="4rem" preload />
+            )}
+            <div>
+              <h1 className={'site-heading ' + styles.title}>Get in touch</h1>
+              <p className={styles.intro}>
+                Questions, feedback or ideas about my projects and articles? Send me a message.
+              </p>
+            </div>
           </header>
-          <ContactForm fallbackEmail={email} whatsappHref={whatsapp} />
-        </div>
-      </div>
 
-      <section className={styles.info} aria-labelledby="contact-info-heading">
-        <h2 id="contact-info-heading" className="visually-hidden">Contact information</h2>
-        <ul className={styles.infoGrid}>
-          <InfoItem title="Location" icon={<PinIcon />}>
-            <span>{LOCATION}</span>
-          </InfoItem>
-          {telHref && phone && (
-            <InfoItem title="Phone" icon={<PhoneIcon />}>
-              <a href={telHref}>{phone}</a>
+          {(whatsapp || telHref || mail) && (
+            <ul className={styles.quick} aria-label="Quick contact">
               {whatsapp && (
-                <a className={styles.whatsappAction} href={whatsapp} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />
-                  <span>Message me on WhatsApp</span>
-                  <span className="visually-hidden"> (opens WhatsApp in a new tab)</span>
-                </a>
+                <li>
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-kind="whatsapp">
+                    <WhatsAppIcon />
+                    <span>WhatsApp</span>
+                    <span className="visually-hidden"> (opens WhatsApp in a new tab)</span>
+                  </a>
+                </li>
               )}
-            </InfoItem>
+              {telHref && phone && (
+                <li>
+                  <a href={telHref} aria-label={'Call ' + phone}>
+                    <PhoneIcon />
+                    <span>Call</span>
+                  </a>
+                </li>
+              )}
+              {mail && email && (
+                <li>
+                  <a href={mail} aria-label={'Email ' + email}>
+                    <MailIcon />
+                    <span>Email</span>
+                  </a>
+                </li>
+              )}
+            </ul>
           )}
-          {mail && email && gmailCompose && (
-            <InfoItem title="Email" icon={<MailIcon />}>
-              <a href={gmailCompose} target="_blank" rel="noopener noreferrer" title="Opens Gmail in a new tab">
-                {email}<span className="visually-hidden"> (opens Gmail compose in a new tab)</span>
-              </a>
-              <span className={styles.emailActions}>
-                <CopyEmailButton email={email} />
-                <a className={styles.altEmailLink} href={mail}>Other email app</a>
-              </span>
-            </InfoItem>
-          )}
-        </ul>
 
-        {socials.length > 0 && (
-          <div className={styles.extras}>
+          <BookingCard href={booking} />
+
+          <div className={styles.meta}>
+            <p className={styles.metaLine}>
+              <PinIcon />
+              <span>{LOCATION}</span>
+            </p>
+            {email && gmailCompose && (
+              <p className={styles.metaLine}>
+                <MailIcon />
+                <a href={gmailCompose} target="_blank" rel="noopener noreferrer" title="Opens Gmail in a new tab">
+                  {email}<span className="visually-hidden"> (opens Gmail compose in a new tab)</span>
+                </a>
+                <CopyEmailButton email={email} />
+              </p>
+            )}
             {socials.length > 0 && (
               <ul className={styles.socials} aria-label="Social profiles">
                 {socials.map((social) => (
@@ -137,19 +139,14 @@ export default async function ContactPage() {
               </ul>
             )}
           </div>
-        )}
-      </section>
-    </main>
-  )
-}
+        </div>
 
-function InfoItem({title, icon, children}: {title: string; icon: ReactNode; children: ReactNode}) {
-  return (
-    <li>
-      <span className={styles.infoIcon} aria-hidden="true">{icon}</span>
-      <h3>{title}</h3>
-      <p>{children}</p>
-    </li>
+        <section className={styles.formArea} aria-labelledby="contact-form-heading">
+          <h2 id="contact-form-heading" className={styles.formTitle}>Send a message</h2>
+          <ContactForm fallbackEmail={email} whatsappHref={whatsapp} />
+        </section>
+      </div>
+    </main>
   )
 }
 

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import {footerNavigationItems} from '@/lib/navigation'
+import {bookNavigationItem, footerNavigationItems} from '@/lib/navigation'
 
 type FooterProps = {
   name: string
@@ -44,7 +44,6 @@ export function Footer({
   const emailHref = address && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)
     ? 'mailto:' + address
     : null
-  const hasContactLinks = Boolean(whatsapp || emailHref || linkedin || github)
 
   return (
     <footer className="site-footer">
@@ -65,17 +64,16 @@ export function Footer({
             </ul>
           </nav>
 
-          {hasContactLinks && (
-            <nav aria-labelledby="footer-contact-heading">
-              <p id="footer-contact-heading" className="site-footer-heading">Contact</p>
-              <ul>
-                {whatsapp && <li><a href={whatsapp}>WhatsApp</a></li>}
-                {emailHref && <li><a href={emailHref}>Email</a></li>}
-                {linkedin && <li><a href={linkedin}>LinkedIn</a></li>}
-                {github && <li><a href={github}>GitHub</a></li>}
-              </ul>
-            </nav>
-          )}
+          <nav aria-labelledby="footer-contact-heading">
+            <p id="footer-contact-heading" className="site-footer-heading">Contact</p>
+            <ul>
+              <li><Link href={bookNavigationItem.href}>{bookNavigationItem.label}</Link></li>
+              {whatsapp && <li><a href={whatsapp}>WhatsApp</a></li>}
+              {emailHref && <li><a href={emailHref}>Email</a></li>}
+              {linkedin && <li><a href={linkedin}>LinkedIn</a></li>}
+              {github && <li><a href={github}>GitHub</a></li>}
+            </ul>
+          </nav>
         </div>
 
         <div className="site-copyright">

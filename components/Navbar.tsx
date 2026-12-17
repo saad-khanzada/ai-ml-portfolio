@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 import {useRef} from 'react'
-import {contactNavigationItem, navigationItems} from '@/lib/navigation'
+import {bookNavigationItem, navigationItems} from '@/lib/navigation'
 
 type NavbarProps = {
   name: string
@@ -22,9 +22,9 @@ export function Navbar({name}: NavbarProps) {
     if (menuRef.current) menuRef.current.open = false
   }
 
-  function renderLinks(includeContact: boolean) {
-    const items = includeContact
-      ? [...navigationItems, {...contactNavigationItem, available: true}]
+  function renderLinks(includeBooking: boolean) {
+    const items = includeBooking
+      ? [...navigationItems, {...bookNavigationItem, available: true}]
       : navigationItems
     return items.map((item) => (
       <li key={item.href}>
@@ -58,12 +58,12 @@ export function Navbar({name}: NavbarProps) {
 
         <div className="site-header-actions">
           <Link
-            href={contactNavigationItem.href}
+            href={bookNavigationItem.href}
             className="site-button site-button-primary site-header-cta"
             onClick={closeMenu}
-            aria-current={isCurrent(pathname, contactNavigationItem.href) ? 'page' : undefined}
+            aria-current={isCurrent(pathname, bookNavigationItem.href) ? 'page' : undefined}
           >
-            {contactNavigationItem.label}
+            {bookNavigationItem.label}
           </Link>
           <details
             ref={menuRef}

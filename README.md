@@ -1198,11 +1198,18 @@ for "personal or non-commercial use"). `rebuild/v2` is kept as the design refere
   About, Contact ("Get in touch"; form fields and protection unchanged), article
   and project closing boxes, contact emails, Privacy Policy and Terms (no
   "Working with us"), default descriptions and the social preview image.
-- Navigation: Home, Projects, Articles, About, Contact.
+- Navigation: Home, Projects, Articles, About, Contact (plus the Book a Call button since 2026-12-17).
 - Sanity: Site Settings wording updated (hero, SEO description, footer tagline,
   WhatsApp message). Service documents are kept but hidden from the Studio list.
 - Keep the site non-commercial: no services, pricing, booking, quotes or
   "hire me" calls to action.
+- Superseded by the owner on 2026-12-17 for booking only: the header button is
+  now "Book a Call" (`/book`), Contact moved into the desktop nav and Menu, and
+  `/book` plus the Contact page link to the free 30-minute "AI Automation Audit
+  Call" on Cal.com (`lib/booking.ts`; Site Settings "Booking page URL" overrides
+  the default). The Contact page was made compact (small avatar, one-tap
+  WhatsApp / Call / Email, booking card, form). Vercel Hobby remains limited to
+  personal or non-commercial use, so review this before relying on Hobby long term.
 
 ## V2 rebrand (branch `rebuild/v2`)
 

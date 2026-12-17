@@ -217,7 +217,7 @@ export const profile = defineType({
       title: 'Booking page URL (Cal.com)',
       type: 'url',
       group: 'contact',
-      description: 'Paste your Cal.com event link after setting it up and making a test booking. The Book a Free Discovery Call button appears only when this is filled in.',
+      description: 'Cal.com link used by every "Book a Free AI Automation Audit Call" button on the /book and Contact pages. Leave empty to use the built-in link https://cal.com/saad-kabeer-wxyprv/ai-automation-audit-call. Only https cal.com links are accepted.',
       validation: (Rule) => Rule.uri({scheme: ['https'], allowRelative: false}),
     }),
     defineField({

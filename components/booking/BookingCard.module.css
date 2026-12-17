@@ -1,0 +1,83 @@
+/* The booking link is the site's single green, high-contrast call-to-action.
+   #15803d on white text is about 5:1 (WCAG AA). */
+.card,
+.button {
+  --book-green: #15803d;
+  --book-green-hover: #116a33;
+  color: #ffffff;
+  background: var(--book-green);
+  text-decoration: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 4.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--site-radius-card);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 16%);
+}
+
+.text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.meta {
+  color: rgb(255 255 255 / 88%);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.button svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .button:hover {
+    background: var(--book-green-hover);
+  }
+}
+
+.card:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--site-focus);
+  outline-offset: 3px;
+}

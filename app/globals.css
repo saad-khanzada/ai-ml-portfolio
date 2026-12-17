@@ -304,7 +304,8 @@ body {
 }
 
 .site-shell .site-header-cta.site-button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
+  white-space: nowrap;
   padding: 0.5rem 1.125rem;
   font-size: 0.875rem;
 }
@@ -348,7 +349,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.5rem 0.875rem;
   border: 1px solid var(--site-border-strong);
   border-radius: 999px;
@@ -390,6 +391,26 @@ body {
   padding-inline: 0;
   font-size: 1.0625rem;
   color: var(--site-text);
+}
+
+/* Smallest phones (360px and below): brand, Book a Call and Menu stay on one line. */
+@media (max-width: 22.5rem) {
+  .site-shell .site-header-inner {
+    gap: 0.5rem;
+  }
+
+  .site-shell .site-brand {
+    font-size: 1rem;
+  }
+
+  .site-shell .site-header-actions {
+    gap: 0.375rem;
+  }
+
+  .site-shell .site-header-cta.site-button,
+  .site-shell .site-mobile-menu > summary {
+    padding-inline: 0.75rem;
+  }
 }
 
 @media (hover: hover) {
