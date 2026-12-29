@@ -43,9 +43,12 @@ for server rendering on Pages is discontinued.
 - `functions/api/contact.ts` handles the contact form. It shares its code with the
   Vercel preview (`lib/contact/handleContact.ts`).
 - Files named `route.server.ts` need a Next.js server and are left out.
-- `wrangler.jsonc` holds the runtime settings (`nodejs_compat`). Keep
-  `PAGES_WRANGLER_MAJOR_VERSION` at `4`: with version 3 the contact form cannot open
-  an encrypted connection, and every message ends in an error after 10 seconds.
+- `wrangler.jsonc` holds the runtime settings (`nodejs_compat`).
+- `lib/email/cloudflareSocket.ts` opens the encrypted mail connection with
+  Cloudflare's own API. Pages bundles functions with an old Wrangler version (3.x)
+  that replaces `node:tls` with an empty stub. A test with a newer Wrangler on a
+  computer does not show this problem, so always send one real message after
+  changing the mail code.
 
 What is different from the Vercel preview:
 

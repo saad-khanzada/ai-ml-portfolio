@@ -7,9 +7,6 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "NODE_VERSION": "22",
-    // Required for the contact form. Version 3, the default of Pages, replaces
-    // node:tls with an empty stub, and no email could ever be sent.
-    "PAGES_WRANGLER_MAJOR_VERSION": "4"
+    "NODE_VERSION": "22"
   }
 }

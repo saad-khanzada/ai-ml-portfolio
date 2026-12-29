@@ -1,6 +1,8 @@
 // Server code only: never import this file from a client component.
 // (No 'server-only' import here, because Cloudflare Functions cannot load it.)
-import {connect as tlsConnect, type TLSSocket} from 'node:tls'
+import type {Socket} from 'node:net'
+import type {Duplex} from 'node:stream'
+import {connect as tlsConnect} from 'node:tls'
 import nodemailer, {type Transporter} from 'nodemailer'
 
 /*
@@ -44,30 +46,48 @@ function sender(): string {
   return `"${name}" <${env('SMTP_USER')}>`
 }
 
-type SocketCallback = (error: Error | null, socket?: {connection: TLSSocket; secured: true}) => void
+type SecureConnector = (host: string, port: number) => Promise<Duplex>
+type SocketCallback = (error: Error | null, socket?: {connection: Socket; secured: true}) => void
 
-/**
- * Nodemailer looks up the IP address first and connects to that. Cloudflare then
- * rejects the certificate, because it checks it against the IP address. Connecting
- * by name works on Cloudflare and on Node.js.
- */
+/** Connects by host name, so that the certificate is checked against the name. */
+const connectSecureOnNode: SecureConnector = (host, port) =>
+  new Promise((resolve, reject) => {
+    const socket = tlsConnect({host, port, servername: host})
+    socket.once('secureConnect', () => {
+      socket.off('error', reject)
+      resolve(socket)
+    })
+    socket.once('error', reject)
+  })
+
+let connectSecure = connectSecureOnNode
+
+/** Cloudflare needs its own way to open a connection (lib/email/cloudflareSocket.ts). */
+export function setSecureConnector(connector: SecureConnector) {
+  connectSecure = connector
+}
+
 function openSecureSocket(host: string, port: number, callback: SocketCallback) {
   let finished = false
-  const finish = (error: Error | null) => {
+  const timer = setTimeout(() => {
+    finished = true
+    callback(Object.assign(new Error('Connection timeout'), {code: 'ETIMEDOUT'}))
+  }, 10_000)
+  connectSecure(host, port).then((connection) => {
+    if (finished) {
+      connection.destroy()
+      return
+    }
+    finished = true
+    clearTimeout(timer)
+    // Nodemailer only uses the stream methods and setTimeout() of the socket.
+    callback(null, {connection: connection as Socket, secured: true})
+  }, (error) => {
     if (finished) return
     finished = true
     clearTimeout(timer)
-    if (error) {
-      socket.destroy()
-      callback(error)
-    } else {
-      callback(null, {connection: socket, secured: true})
-    }
-  }
-  const socket = tlsConnect({host, port, servername: host})
-  const timer = setTimeout(() => finish(Object.assign(new Error('Connection timeout'), {code: 'ETIMEDOUT'})), 10_000)
-  socket.once('secureConnect', () => finish(null))
-  socket.once('error', finish)
+    callback(Object.assign(new Error('Connection failed'), {code: error?.code ?? 'ECONNECTION'}))
+  })
 }
 
 let transport: Transporter | null = null
