@@ -58,13 +58,13 @@
 .body a {
   color: var(--site-text);
   text-decoration: underline;
-  text-decoration-color: #16834a;
+  text-decoration-color: var(--site-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 @media (hover: hover) {
   .body a:hover {
-    color: #16834a;
+    color: var(--site-accent);
   }
 }

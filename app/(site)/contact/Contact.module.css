@@ -198,7 +198,7 @@
 
 @media (hover: hover) {
   .infoGrid a:hover {
-    color: #16834a;
+    color: var(--site-accent);
     text-decoration-color: currentColor;
   }
 
@@ -239,4 +239,41 @@
   .main {
     align-self: center;
   }
+}
+
+/* What happens after the form is sent */
+.next {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--site-border);
+}
+
+.next h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.next ol {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: next;
+  color: var(--site-text-muted);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.next li {
+  position: relative;
+  padding-left: 1.75rem;
+  counter-increment: next;
+}
+
+.next li::before {
+  content: counter(next);
+  position: absolute;
+  left: 0;
+  color: var(--site-accent);
+  font-weight: 500;
 }

@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem);
+}
+
+.guide {
+  margin: 0;
+  color: var(--site-text-muted);
+}
+
+.guide a {
+  color: var(--site-accent-hover);
+  text-underline-offset: 0.25em;
+}
+
+.questions {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .questions {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 4rem;
+  }
+}

@@ -11,11 +11,12 @@ separate from Studio.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--site-background` / `--site-background-warm` | `#ffffff` / `#f7f6f2` | Page, alternating sections and image mats |
+| `--site-background` / `--site-background-warm` | `#ffffff` / `#f6faf8` | Page and all sections are white; the second value is only for image mats and small boxes |
 | `--site-text` / `--site-text-muted` / `--site-text-subtle` | `#16181d` / `#4f545c` / `#6b7078` | Headings, body, meta |
-| `--site-border` / `--site-border-strong` | `#e6e4de` / `#cfccc4` | Hairlines, hover and inputs |
-| `--site-accent` / `-hover` / `-tint` | `#1f5f57` / `#174842` / `#eaf2ef` | Labels, focus, active filters |
-| `--site-ink` / `--site-ink-hover` | `#16181d` / `#2b2f36` | Primary buttons and the final dark band |
+| `--site-border` / `--site-border-strong` | `#e4e9e6` / `#c9d2cd` | Hairlines, hover and inputs |
+| `--site-accent` / `-hover` / `-tint` / `-line` | `#12804a` / `#0d6439` / `#eaf6ef` / `#cfe8da` | The one brand colour: primary buttons, dots before section labels, ticks, step numbers, focus, active topics |
+| `--site-shadow-card` | soft green-grey shadow | Only the main card of a page (example, primary service, calculator result) |
+| `--site-ink` / `--site-ink-hover` | `#16181d` / `#2b2f36` | Text on light surfaces; no longer used for buttons |
 | `--site-review` / `--site-review-tint` | `#8a5a12` / `#fbf2e2` | Only for "held for review" states |
 
 Typography follows a clean single-family system (reference: blog.qoder.com):
@@ -32,7 +33,8 @@ accent colour. Avoid weights above 500, uppercase tracked labels and extra fonts
 | Body | 1rem, line height 1.65 |
 
 Container maximum 72rem with 2.5rem total gutter (4rem from 48rem). Section
-padding `clamp(4rem, 8vw, 7rem)`; `.site-section-warm` alternates backgrounds.
+padding `clamp(4rem, 8vw, 7rem)`; `.site-section-warm` is white with a hairline above
+and below. Green stays small, except for the one closing panel of a page.
 Buttons are pills with a 2.875rem minimum height. Cards use a 0.875rem radius,
 1px border and no shadow.
 

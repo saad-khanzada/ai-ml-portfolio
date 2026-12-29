@@ -1,0 +1,41 @@
+.faq details {
+  border-top: 1px solid var(--site-border);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--site-border);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-block: 0.75rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--site-text-subtle);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "\2212";
+}
+
+.faq details p {
+  max-width: 40rem;
+  margin: 0 0 1.25rem;
+  color: var(--site-text-muted);
+}

@@ -8,12 +8,13 @@ import {FeaturedProjects} from '@/components/home/FeaturedProjects'
 import {
   FinalCta,
   HowWeWork,
+  InquiryStory,
   ProblemsSection,
   ReliabilitySection,
   ServicesOverview,
 } from '@/components/home/HomeSections'
 import {CmsFetchError} from '@/sanity/lib/fetch'
-import {emailHref, safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {safeHttpsUrl, whatsappHref} from '@/lib/contact'
 import {navigationItems} from '@/lib/navigation'
 import {StructuredData} from '@/components/StructuredData'
 
@@ -62,7 +63,6 @@ export default async function Home() {
   const links = {
     whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
     booking: safeHttpsUrl(profile?.bookingUrl),
-    email: emailHref(profile?.email),
   }
 
   return (
@@ -70,6 +70,7 @@ export default async function Home() {
       <StructuredData profile={profile} />
       <Hero profile={profile} />
       <BenefitsStrip />
+      <InquiryStory />
       <ProblemsSection />
       <ServicesOverview services={services} servicesPageAvailable={servicesPageAvailable} />
       <HowWeWork />

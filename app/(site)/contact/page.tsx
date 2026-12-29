@@ -83,10 +83,18 @@ export default async function ContactPage() {
           <header className={styles.header}>
             <h1 className={'site-heading ' + styles.title}>Let&apos;s talk about your business</h1>
             <p className={styles.intro}>
-              Tell us a little about your inquiry and we will get back to you soon.
+              A few lines are enough. Describe one real case, and we can answer more precisely.
             </p>
           </header>
           <ContactForm fallbackEmail={email} whatsappHref={whatsapp} />
+          <section className={styles.next} aria-labelledby="contact-next-heading">
+            <h2 id="contact-next-heading">What happens next</h2>
+            <ol>
+              <li>A person reads your message, not a chatbot.</li>
+              <li>We answer by email, often with a question or two about how things run today.</li>
+              <li>If it makes sense for both sides, we agree a call. If automation is not the answer, we say so.</li>
+            </ol>
+          </section>
         </div>
       </div>
 

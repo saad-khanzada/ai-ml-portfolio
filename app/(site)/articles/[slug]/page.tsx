@@ -12,6 +12,9 @@ import {
   readingMinutes,
   type ArticleHeading,
 } from '@/lib/articles'
+import {serviceDetail, serviceForArticle, serviceHref} from '@/lib/serviceDetails'
+import {Breadcrumbs} from '@/components/Breadcrumbs'
+import {categoryHref} from '@/components/articles/ArticleIndex'
 import {ContentImage} from '@/components/content/ContentImage'
 import {ArticleBody} from '@/components/articles/ArticleBody'
 import {RelatedContent, type RelatedItem} from '@/components/articles/RelatedContent'
@@ -105,6 +108,9 @@ export default async function ArticlePage({params}: PageProps) {
       ? [{_id: item._id, title: item.title, slug: item.slug, coverImage: item.coverImage, description: item.summary}]
       : [])
 
+  const serviceSlug = serviceForArticle(article.slug, category?.slug)
+  const serviceName = serviceDetail(serviceSlug)?.shortName
+
   const url = SITE_ORIGIN + '/articles/' + article.slug
   const imageUrl = getImageUrl(article.socialImage?.asset ? article.socialImage : article.coverImage,
     {width: 1200, height: 675})
@@ -134,15 +140,16 @@ export default async function ArticlePage({params}: PageProps) {
         {showToc && <TableOfContents headings={headings} variant="aside" />}
 
         <div className={styles.main}>
-          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-            <ol>
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/articles">Insights</Link></li>
-              {category?.slug && (
-                <li><Link href={'/articles?category=' + encodeURIComponent(category.slug)}>{category.title}</Link></li>
-              )}
-            </ol>
-          </nav>
+          <div className={styles.breadcrumb}>
+            <Breadcrumbs showCurrent={false} items={[
+              {label: 'Home', href: '/'},
+              {label: 'Insights', href: '/articles'},
+              ...(category?.slug && category.title
+                ? [{label: category.title, href: categoryHref(category.slug)}]
+                : []),
+              {label: title, href: '/articles/' + article.slug},
+            ]} />
+          </div>
 
           <article>
             <header className={styles.header}>
@@ -182,9 +189,14 @@ export default async function ArticlePage({params}: PageProps) {
               <aside className={styles.cta} aria-labelledby="article-cta-heading">
                 <h2 id="article-cta-heading">Working through a similar process?</h2>
                 <p>Tell us how inquiries and follow-ups are handled today, and we will suggest what could be made more dependable.</p>
-                <Link className="site-text-link" href="/contact">
-                  Talk to us <span aria-hidden="true">{'\u2192'}</span>
-                </Link>
+                <div className={styles.ctaLinks}>
+                  <Link className="site-button site-button-primary" href="/contact">Talk to us</Link>
+                  {serviceName && (
+                    <Link className="site-text-link" href={serviceHref(serviceSlug)}>
+                      How we approach it: {serviceName} <span aria-hidden="true">{'\u2192'}</span>
+                    </Link>
+                  )}
+                </div>
               </aside>
             </div>
           </article>

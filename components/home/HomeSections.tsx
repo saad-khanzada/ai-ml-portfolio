@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type {SERVICES_QUERY_RESULT} from '@/types/sanity.generated'
 import {SectionHeading} from '@/components/ui/SectionHeading'
+import {serviceHref} from '@/lib/serviceDetails'
 import {ContactActions, type ContactLinks} from '@/components/ContactActions'
 import styles from './Home.module.css'
 
@@ -22,6 +22,15 @@ const PROBLEMS = [
     title: 'Unusual inquiries slip through',
     text: 'Duplicates, missing details and requests that do not fit the usual pattern sit without an owner.',
   },
+]
+
+const LEAD_FLOW = [
+  {title: 'Capture', text: 'Forms, ads, email and chats arrive in one place'},
+  {title: 'Check', text: 'Details, duplicates and spam'},
+  {title: 'Qualify and route', text: 'Your rules decide who gets the lead'},
+  {title: 'Reply and follow up', text: 'Until the lead answers'},
+  {title: 'Record in the CRM', text: 'With source and responsible person'},
+  {title: 'Unclear? A person decides', text: 'The reason is written next to it', review: true},
 ]
 
 const STEPS = [
@@ -75,8 +84,58 @@ export function ProblemsSection() {
   )
 }
 
-function serviceHref(slug: string | null) {
-  return slug ? '/services#' + slug : '/services'
+const WITHOUT_SYSTEM = [
+  ['Thu 21:12', 'Daniela fills in a form: new bathroom, budget given, a visit in March would suit.'],
+  ['Fri 08:30', 'The email sits between two newsletters and an invoice.'],
+  ['Fri 14:50', 'Somebody opens it and wants to ask a colleague first.'],
+  ['Mon 10:05', 'The first reply goes out. Daniela has already agreed a visit with another company.'],
+]
+
+const WITH_WORKFLOW = [
+  ['Thu 21:12', 'The same form. Her details are complete, and she is not in the CRM yet.'],
+  ['Thu 21:13', 'She gets a short reply: what has arrived, who will call, and when.'],
+  ['Thu 21:13', 'The inquiry is saved with source, budget and a responsible person.'],
+  ['Fri 08:30', 'It is at the top of the list. The call starts with the bathroom, not with questions.'],
+]
+
+/** A concrete case before any general statement. Clearly marked as an example. */
+export function InquiryStory() {
+  return (
+    <section aria-labelledby="story-heading" className="site-container">
+      <div className={styles.story}>
+        <div className={styles.storyIntro}>
+          <h2 id="story-heading" className="site-heading site-heading-md">One inquiry, two evenings</h2>
+          <p>It could be your own customer, or a lead from a campaign that you run for a client.</p>
+        </div>
+        <div className={styles.storyColumns}>
+          <div>
+            <h3>Without a system</h3>
+            <StorySteps steps={WITHOUT_SYSTEM} />
+          </div>
+          <div className={styles.storyWith}>
+            <h3>With an agreed workflow</h3>
+            <StorySteps steps={WITH_WORKFLOW} />
+          </div>
+        </div>
+        <div className={styles.storyFooter}>
+          <p>An invented example, not a client project.</p>
+          <Link className="site-text-link" href="/tools/automation-cost-calculator">
+            Calculate your own case <span aria-hidden="true">{'→'}</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function StorySteps({steps}: {steps: string[][]}) {
+  return (
+    <ol>
+      {steps.map(([time, text]) => (
+        <li key={time + text}><span className={styles.storyTime}>{time}</span><span>{text}</span></li>
+      ))}
+    </ol>
+  )
 }
 
 export function ServicesOverview({
@@ -112,14 +171,14 @@ export function ServicesOverview({
               </Link>
             )}
           </div>
-          <Image
-            className={styles.primaryDiagram}
-            src="/images/lead-management-workflow.webp"
-            alt="Lead management workflow: lead capture from web forms, ads and email; validation; qualification and routing; replies and follow-ups; CRM updates and human review."
-            width={1672}
-            height={941}
-            sizes="(min-width: 64rem) 32rem, calc(100vw - 6rem)"
-          />
+          <ol className={styles.flow} aria-label="How a lead moves through the workflow">
+            {LEAD_FLOW.map((step) => (
+              <li key={step.title} data-review={step.review ? 'true' : undefined}>
+                <strong>{step.title}</strong>
+                <span>{step.text}</span>
+              </li>
+            ))}
+          </ol>
         </article>
       )}
 
@@ -235,17 +294,25 @@ export function ReliabilitySection() {
   )
 }
 
-export function FinalCta({links}: {links: ContactLinks}) {
+export function FinalCta({
+  links,
+  title = 'Tell us how leads reach you today.',
+  text = 'We will show you where they get stuck and what we would automate first. If automation is not the answer, we say so.',
+  formHref,
+}: {
+  links: ContactLinks
+  title?: string
+  text?: string
+  formHref?: string
+}) {
   return (
-    <section aria-labelledby="final-cta-heading" className={styles.finalCta}>
-      <div className={'site-container ' + styles.finalInner}>
+    <section aria-labelledby="final-cta-heading" className={'site-container ' + styles.finalCta}>
+      <div className={styles.finalInner}>
         <div>
-          <h2 id="final-cta-heading" className="site-heading site-heading-md">
-            Tell us how leads reach you today.
-          </h2>
-          <p>We will show you where they get stuck and what we would automate first.</p>
+          <h2 id="final-cta-heading" className="site-heading site-heading-md">{title}</h2>
+          <p>{text}</p>
         </div>
-        <ContactActions links={links} tone="dark" />
+        <ContactActions links={links} tone="dark" formHref={formHref} />
       </div>
     </section>
   )

@@ -112,7 +112,7 @@
 
 @media (hover: hover) {
   .item:hover .link {
-    color: #16834a;
+    color: var(--site-accent);
   }
 
   .item:hover .thumb {

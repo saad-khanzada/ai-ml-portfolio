@@ -68,20 +68,20 @@
 .body a {
   color: var(--site-text);
   text-decoration: underline;
-  text-decoration-color: #16834a;
+  text-decoration-color: var(--site-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 @media (hover: hover) {
   .body a:hover {
-    color: #16834a;
+    color: var(--site-accent);
   }
 }
 
 .body blockquote {
   padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 3px solid #16834a;
+  border-left: 3px solid var(--site-accent);
   color: var(--site-text);
   font-size: 1.125rem;
 }
@@ -168,7 +168,7 @@
 }
 
 .copyButton[data-state='copied'] {
-  color: #16834a;
+  color: var(--site-accent);
 }
 
 .copyButton[data-state='failed'] {
@@ -188,13 +188,13 @@
 
 /* Prompts: clearly separated, wrapped prose that is easy to copy. */
 .code[data-kind='prompt'] {
-  border-color: #cfe3d8;
-  background: #f4f9f6;
+  border-color: var(--site-accent-line);
+  background: var(--site-accent-tint);
 }
 
 .code[data-kind='prompt'] .codeHeader {
-  border-bottom-color: #cfe3d8;
-  color: #1f5f57;
+  border-bottom-color: var(--site-accent-line);
+  color: var(--site-accent);
   font-weight: 500;
 }
 

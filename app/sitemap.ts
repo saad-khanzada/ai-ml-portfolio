@@ -1,5 +1,7 @@
 import type {MetadataRoute} from 'next'
-import {getProjects, getPublishedArticles} from '@/sanity/lib/content'
+import {getArticleCategories, getProjects, getPublishedArticles, getServices} from '@/sanity/lib/content'
+import {categoryHref, usedCategories} from '@/components/articles/ArticleIndex'
+import {serviceHref} from '@/lib/serviceDetails'
 import {articleHref} from '@/lib/articles'
 import {SITE_ORIGIN} from '@/lib/metadata'
 
@@ -12,15 +14,24 @@ function validSlug(value: string | null | undefined): value is string {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Preserve CMS failures as errors rather than publishing a misleading partial sitemap.
-  const [projects, posts] = await Promise.all([
+  const [projects, posts, services, categories] = await Promise.all([
     getProjects(),
     getPublishedArticles(),
+    getServices(),
+    getArticleCategories(),
   ])
 
   const paths = new Set([
     '/', '/services', '/projects', '/articles', '/about', '/contact',
-    '/privacy-policy', '/terms',
+    '/tools/automation-cost-calculator', '/privacy-policy', '/terms',
   ])
+
+  for (const service of services) {
+    if (service.title?.trim() && validSlug(service.slug)) paths.add(serviceHref(service.slug))
+  }
+  for (const category of usedCategories(categories, posts)) {
+    if (validSlug(category.slug)) paths.add(categoryHref(category.slug))
+  }
 
   for (const project of projects) {
     if (project.title?.trim() && validSlug(project.slug)) {

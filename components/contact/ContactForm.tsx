@@ -9,6 +9,7 @@ import {
   type ContactErrors,
   type ContactField,
 } from '@/lib/contactForm'
+import {INQUIRY_TOPICS} from '@/lib/serviceDetails'
 import styles from './ContactForm.module.css'
 
 type Status =
@@ -30,9 +31,14 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
   const startedAt = useRef(0)
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
+  const topicRef = useRef<HTMLSelectElement>(null)
 
   useEffect(() => {
     startedAt.current = performance.now()
+    // Service pages link here with ?topic=..., so the right entry is already chosen.
+    const topic = new URLSearchParams(window.location.search).get('topic')
+    const label = INQUIRY_TOPICS.find((item) => item.value === topic)?.label
+    if (topicRef.current && label) topicRef.current.value = label
   }, [])
 
   function directContact() {
@@ -167,9 +173,17 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
+        <label htmlFor="contact-topic">What is it about? <span className={styles.optional}>(optional)</span></label>
+        <select id="contact-topic" name="inquiryType" ref={topicRef} defaultValue="">
+          <option value="">Please choose</option>
+          {INQUIRY_TOPICS.map((item) => <option key={item.value}>{item.label}</option>)}
+        </select>
+      </div>
+
+      <div className={styles.field}>
         <label htmlFor="contact-message">Message <span className={styles.required} aria-hidden="true">*</span></label>
         <textarea {...fieldProps('message')} rows={5} required maxLength={CONTACT_LIMITS.message.max}
-          placeholder="How can we help?" />
+          placeholder="What arrives, who handles it today, and what goes wrong?" />
         {errorText('message')}
       </div>
 

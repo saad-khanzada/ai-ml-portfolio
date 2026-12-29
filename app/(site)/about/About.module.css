@@ -47,8 +47,8 @@
   height: 2.5rem;
   margin-bottom: 0.5rem;
   border-radius: 0.625rem;
-  background: #e9f5ee;
-  color: #16834a;
+  background: var(--site-accent-tint);
+  color: var(--site-accent);
 }
 
 .icon svg {

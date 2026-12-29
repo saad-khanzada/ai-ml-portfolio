@@ -1,0 +1,29 @@
+.page {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 7rem);
+}
+
+.header {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.count {
+  margin: 0;
+  color: var(--site-text-subtle);
+  font-size: 0.9375rem;
+}
+
+.service {
+  margin: 3rem 0 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--site-accent-line);
+  border-radius: var(--site-radius-card);
+  background: var(--site-accent-tint);
+}
+
+.service a {
+  color: var(--site-accent-hover);
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}

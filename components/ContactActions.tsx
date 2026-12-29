@@ -1,28 +1,29 @@
+import Link from 'next/link'
 import styles from './ContactActions.module.css'
 
 export type ContactLinks = {
   whatsapp: string | null
   booking: string | null
-  email: string | null
 }
 
 /**
- * The three contact options. Each button appears only when its link is valid;
- * booking stays hidden until a Cal.com URL is saved in Site Settings.
+ * The contact form always works; WhatsApp and booking appear only when their
+ * link is valid. Booking stays hidden until a URL is saved in Site Settings.
  */
 export function ContactActions({
   links,
   tone = 'light',
+  formHref = '/contact',
 }: {
   links: ContactLinks
   tone?: 'light' | 'dark'
+  formHref?: string
 }) {
-  if (!links.whatsapp && !links.booking && !links.email) return null
-
   return (
     <div className={styles.actions} data-tone={tone}>
+      <Link className={'site-button ' + styles.primary} href={formHref}>Send us a message</Link>
       {links.whatsapp && (
-        <a className={'site-button ' + styles.primary} href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+        <a className={'site-button ' + styles.secondary} href={links.whatsapp} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon />
           Chat on WhatsApp
           <span className="visually-hidden"> (opens WhatsApp)</span>
@@ -32,11 +33,6 @@ export function ContactActions({
         <a className={'site-button ' + styles.secondary} href={links.booking} target="_blank" rel="noopener noreferrer">
           Book a Free Discovery Call
           <span className="visually-hidden"> (opens booking page in a new tab)</span>
-        </a>
-      )}
-      {links.email && (
-        <a className={'site-button ' + styles.secondary} href={links.email}>
-          Send an Email
         </a>
       )}
     </div>

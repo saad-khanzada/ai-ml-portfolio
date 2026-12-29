@@ -5,7 +5,7 @@
 }
 
 .primary {
-  background: var(--site-ink);
+  background: var(--site-accent);
   color: #ffffff;
 }
 
@@ -17,17 +17,17 @@
 
 .actions[data-tone='dark'] .primary {
   background: #ffffff;
-  color: var(--site-ink);
+  color: var(--site-accent-hover);
 }
 
 .actions[data-tone='dark'] .secondary {
-  border-color: rgb(255 255 255 / 35%);
+  border-color: rgb(255 255 255 / 55%);
   color: #ffffff;
 }
 
 @media (hover: hover) {
   .primary:hover {
-    background: var(--site-ink-hover);
+    background: var(--site-accent-hover);
   }
 
   .secondary:hover {
@@ -35,7 +35,7 @@
   }
 
   .actions[data-tone='dark'] .primary:hover {
-    background: #e9e7e1;
+    background: var(--site-accent-tint);
   }
 
   .actions[data-tone='dark'] .secondary:hover {

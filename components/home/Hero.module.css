@@ -20,9 +20,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0.875rem 0.375rem 0.75rem;
-  border: 1px solid #d3eadc;
+  border: 1px solid var(--site-accent-line);
   border-radius: 999px;
-  background: #f1f8f4;
+  background: var(--site-accent-tint);
   color: var(--site-text);
   font-size: 0.875rem;
   font-weight: 500;
@@ -33,7 +33,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 999px;
-  background: #16834a;
+  background: var(--site-accent);
 }
 
 .headline {
@@ -44,7 +44,7 @@
 
 .accent {
   display: block;
-  color: #16834a;
+  color: var(--site-accent);
 }
 
 .subheadline {

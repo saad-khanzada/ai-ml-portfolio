@@ -39,6 +39,8 @@ export async function POST(request: NextRequest) {
   revalidateTag(ARTICLES_TAG, {expire: 0})
   revalidatePath('/articles')
   revalidatePath('/(site)/articles/[slug]', 'page')
+  revalidatePath('/(site)/articles/category/[slug]', 'page')
+  revalidatePath('/(site)/services/[slug]', 'page')
   if (slug && type === 'blogPost') revalidatePath('/articles/' + slug)
   revalidatePath('/')
   revalidatePath('/sitemap.xml')

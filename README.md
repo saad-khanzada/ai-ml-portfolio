@@ -1270,6 +1270,11 @@ Each step is a separate commit with a Vercel Preview deployment.
     never enabled on the project, and the owner's zero-cost constraint plus the
     Hobby plan's personal/non-commercial terms mean no analytics is used.
 
+16. Services website improvements (December 2026): white design with a single
+    green accent; one page per service; topic pages for articles; an automation
+    cost calculator; a concrete example on the homepage; service links in
+    articles and the footer; a topic field and next steps on the contact page.
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.

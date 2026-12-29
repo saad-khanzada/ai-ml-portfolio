@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import {footerNavigationItems} from '@/lib/navigation'
 
+export type FooterLink = {label: string; href: string}
+
 type FooterProps = {
   name: string
   year: number
@@ -10,6 +12,8 @@ type FooterProps = {
   linkedinUrl?: string | null
   email?: string | null
   whatsappHref?: string | null
+  services?: FooterLink[]
+  topics?: FooterLink[]
 }
 
 const DEFAULT_TAGLINE =
@@ -27,6 +31,16 @@ function safeWebUrl(value?: string | null): string | null {
   }
 }
 
+function FooterColumn({id, title, links}: {id: string; title: string; links: FooterLink[]}) {
+  if (links.length === 0) return null
+  return (
+    <nav aria-labelledby={id}>
+      <p id={id} className="site-footer-heading">{title}</p>
+      <ul>{links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
+    </nav>
+  )
+}
+
 export function Footer({
   name,
   year,
@@ -36,6 +50,8 @@ export function Footer({
   linkedinUrl,
   email,
   whatsappHref,
+  services = [],
+  topics = [],
 }: FooterProps) {
   const github = safeWebUrl(githubUrl)
   const linkedin = safeWebUrl(linkedinUrl)
@@ -56,8 +72,10 @@ export function Footer({
         </div>
 
         <div className="site-footer-columns">
+          <FooterColumn id="footer-services-heading" title="Services" links={services} />
+          <FooterColumn id="footer-topics-heading" title="Guides" links={topics} />
           <nav aria-labelledby="footer-pages-heading">
-            <p id="footer-pages-heading" className="site-footer-heading">Pages</p>
+            <p id="footer-pages-heading" className="site-footer-heading">Company</p>
             <ul>
               {footerNavigationItems.map((item) => (
                 <li key={item.href}><Link href={item.href}>{item.label}</Link></li>

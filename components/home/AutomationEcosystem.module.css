@@ -1,8 +1,8 @@
 /* Stage geometry mirrors the SVG viewBox (1000 x 625). */
 .figure {
-  --eco-green: #16834a;
-  --eco-green-tint: #e9f5ee;
-  --eco-line: #d6d3cb;
+  --eco-green: var(--site-accent);
+  --eco-green-tint: var(--site-accent-tint);
+  --eco-line: #cbd8d1;
 
   container: ecosystem / inline-size;
   width: 100%;
@@ -176,7 +176,7 @@
   width: 24%;
   height: 48%;
   padding: 1.6cqi;
-  border: 1px solid #bfe0cc;
+  border: 1px solid var(--site-accent-line);
   border-radius: 2.4cqi;
   background: var(--site-surface);
   box-shadow: 0 0 0 0.8cqi rgb(22 131 74 / 5%), 0 2cqi 5cqi rgb(22 131 74 / 10%);

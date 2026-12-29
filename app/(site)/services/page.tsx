@@ -4,17 +4,18 @@ import type {SERVICES_QUERY_RESULT} from '@/types/sanity.generated'
 import {getPageMetadata} from '@/lib/metadata'
 import {getProfile, getServices} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
-import {ProjectCard} from '@/components/ProjectCard'
+import {Faq} from '@/components/Faq'
+import {serviceHref} from '@/lib/serviceDetails'
 import {EmptyState} from '@/components/ui/EmptyState'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import {FinalCta} from '@/components/home/HomeSections'
-import {emailHref, safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {safeHttpsUrl, whatsappHref} from '@/lib/contact'
 import styles from './Services.module.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/services',
-    title: 'Services',
+    title: 'AI Automation Services | Saad Kabeer',
     description:
       'Lead management automation for marketing agencies, plus AI chatbots, WhatsApp automation and custom business automation.',
   })
@@ -55,69 +56,30 @@ const FAQ = [
   },
 ]
 
-function List({title, items, tone}: {title: string; items?: string[] | null; tone?: 'muted'}) {
-  const visible = (items ?? []).filter((item) => item?.trim())
-  if (visible.length === 0) return null
-  return (
-    <div className={styles.list} data-tone={tone}>
-      <h4>{title}</h4>
-      <ul>
-        {visible.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </div>
-  )
-}
-
-function ServiceBlock({
-  service,
-  primary = false,
-}: {
-  service: SERVICES_QUERY_RESULT[number]
-  primary?: boolean
-}) {
-  if (!service.title?.trim()) return null
-  const related = (service.relatedProjects ?? []).filter((project) => project?.title?.trim())
+function ServiceCard({service, primary = false}: {service: SERVICES_QUERY_RESULT[number]; primary?: boolean}) {
+  if (!service.title?.trim() || !service.slug) return null
+  const items = (service.whatWeBuild ?? []).filter((item) => item?.trim())
 
   return (
-    <section
-      id={service.slug ?? undefined}
-      aria-labelledby={'service-' + service._id}
-      className={styles.service + (primary ? ' ' + styles.primary : '')}
-    >
-      <div className={styles.serviceIntro}>
-        <p className="site-label">
-          {primary ? 'Primary specialization' : 'Service'}
-          {service.availability === 'on-request' && (
-            <span className={styles.availability}>Available on request</span>
-          )}
-        </p>
-        <h2 id={'service-' + service._id} className={styles.serviceTitle}>{service.title}</h2>
-        {service.shortDescription && <p className={styles.lead}>{service.shortDescription}</p>}
-        {service.problem && (
-          <div className={styles.problem}>
-            <h3>The problem</h3>
-            <p>{service.problem}</p>
-          </div>
+    // The id keeps older links such as /services#ai-chatbots working.
+    <article id={service.slug} className={styles.card} data-primary={primary ? 'true' : undefined}>
+      <div className={styles.cardIntro}>
+        {(primary || service.availability === 'on-request') && (
+          <p className="site-label">
+            {primary ? 'Our main focus' : 'Service'}
+            {service.availability === 'on-request' && (
+              <span className={styles.availability}>Available on request</span>
+            )}
+          </p>
         )}
+        <h2 className={styles.cardTitle}><Link href={serviceHref(service.slug)}>{service.title}</Link></h2>
+        {service.shortDescription && <p>{service.shortDescription}</p>}
+        <span className={styles.cardMore} aria-hidden="true">See how it works {'\u2192'}</span>
       </div>
-      <div className={styles.serviceDetail}>
-        <List title="What we build" items={service.whatWeBuild} />
-        <List title="How it helps" items={service.outcomes} />
-        <List title="Not included" items={service.notIncluded} tone="muted" />
-      </div>
-      {related.length > 0 && (
-        <div className={styles.related}>
-          <h3>Related work</h3>
-          <ul className="site-card-grid">
-            {related.map((project) => (
-              <li key={project._id}>
-                <ProjectCard project={project} headingLevel="h4" />
-              </li>
-            ))}
-          </ul>
-        </div>
+      {primary && items.length > 0 && (
+        <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
       )}
-    </section>
+    </article>
   )
 }
 
@@ -142,7 +104,6 @@ export default async function ServicesPage() {
   const links = {
     whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
     booking: safeHttpsUrl(profile?.bookingUrl),
-    email: emailHref(profile?.email),
   }
 
   return (
@@ -156,15 +117,6 @@ export default async function ServicesPage() {
           Our main focus is lead management for marketing agencies. We also build AI chatbots,
           WhatsApp automation and custom workflows for businesses that want repetitive work handled reliably.
         </p>
-        {services.length > 0 && (
-          <nav aria-label="Services on this page" className={styles.jump}>
-            <ul>
-              {services.filter((service) => service.slug && service.title).map((service) => (
-                <li key={service._id}><a href={'#' + service.slug}>{service.title}</a></li>
-              ))}
-            </ul>
-          </nav>
-        )}
       </header>
 
       {services.length === 0 ? (
@@ -172,11 +124,12 @@ export default async function ServicesPage() {
           <EmptyState title="Service details are being updated" description="Please contact us to discuss your project." />
         </div>
       ) : (
-        <div className={'site-container ' + styles.services}>
-          {primary && <ServiceBlock service={primary} primary />}
-          {core.map((service) => <ServiceBlock key={service._id} service={service} />)}
-          {additional.map((service) => <ServiceBlock key={service._id} service={service} />)}
-        </div>
+        <ul className={'site-container ' + styles.services}>
+          {primary && <li data-wide="true"><ServiceCard service={primary} primary /></li>}
+          {[...core, ...additional].map((service) => (
+            <li key={service._id}><ServiceCard service={service} /></li>
+          ))}
+        </ul>
       )}
 
       <section aria-labelledby="process-heading" className="site-section site-section-warm">
@@ -205,14 +158,7 @@ export default async function ServicesPage() {
               Something else? <Link href="/contact">Ask us directly</Link>.
             </p>
           </div>
-          <div className={styles.faq}>
-            {FAQ.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
+          <Faq items={FAQ} />
         </div>
       </section>
 
