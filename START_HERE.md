@@ -35,7 +35,9 @@ use Roman Urdu for guidance and English for website copy and documentation.
 3. For visual work, read [Design system](docs/DESIGN_SYSTEM.md).
 4. For setup, validation, deployment, recovery or dependencies, read
    [Operations](docs/OPERATIONS.md).
-5. Consult [README](README.md) for detailed historical decisions and acceptance
+5. For writing, improving or reviewing articles, read
+   [Article standards](docs/ARTICLE_STANDARDS.md).
+6. Consult [README](README.md) for detailed historical decisions and acceptance
    evidence. Earlier phase statements may describe superseded behavior.
 
 These guides describe the reviewed baseline, not an automatic feed of live state.
