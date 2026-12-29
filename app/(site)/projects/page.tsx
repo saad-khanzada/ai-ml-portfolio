@@ -52,7 +52,11 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
     )
   }
 
+  const displayableProjects = projects.filter((project) => project.title?.trim())
+  // Only offer categories that have published projects.
+  const usedCategoryIds = new Set(displayableProjects.map((project) => project.primaryCategory?._id))
   const availableCategories = categories.filter((category) =>
+    usedCategoryIds.has(category._id) &&
     category.title?.trim() &&
     category.slug &&
     category.slug.length <= 96 &&
@@ -64,7 +68,6 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
     : undefined
   const invalidFilter = hasFilter && !selectedCategory
 
-  const displayableProjects = projects.filter((project) => project.title?.trim())
   const visibleProjects = invalidFilter
     ? []
     : selectedCategory
@@ -82,7 +85,7 @@ export default async function ProjectsPage({searchParams}: ProjectsPageProps) {
         description="Real builds and demonstrations, with the decisions and failure cases explained. Each project is labelled so you know whether it is a demo, a prototype or client work."
       />
 
-      {(availableCategories.length > 0 || hasFilter) && (
+      {(availableCategories.length > 1 || hasFilter) && (
         <nav className={styles.filters} aria-label="Filter projects by category">
           <ul>
             <li>
