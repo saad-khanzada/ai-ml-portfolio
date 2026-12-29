@@ -9,7 +9,7 @@ launching each need the owner's explicit approval.
 | Item | Decision |
 | --- | --- |
 | Hosting | Cloudflare Pages, Free plan |
-| Address | `https://services.saadkabeer.online` (provisional; set in `lib/site.ts`) |
+| Address | `https://services.saadkabeer.online` (confirmed by the owner on 29 December 2026; set in `lib/site.ts`) |
 | Brand | Saad Kabeer |
 | Portfolio | Stays at `https://saadkabeer.online` on Vercel, unchanged |
 

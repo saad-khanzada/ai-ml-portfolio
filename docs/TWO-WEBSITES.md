@@ -121,11 +121,12 @@ subdomain of `saadkabeer.online`, and free hosting on Cloudflare Pages is intend
 No new domain, no fixed prices yet. Terms, technical checks and the launch
 checklist: [Cloudflare Pages](CLOUDFLARE.md).
 
-- The address is set in one place, `lib/site.ts` (provisional:
-  `https://services.saadkabeer.online`). Metadata, sitemap, emails and legal pages
+- The address `https://services.saadkabeer.online` is confirmed and set in one
+  place, `lib/site.ts`. Metadata, sitemap, emails and legal pages
   use it.
-- Articles still contain links to `https://saadkabeer.online/articles/...`.
-  `lib/links.ts` opens them on the services website.
+- The selected article drafts in `u5jaooze` link to the services address. Older
+  published versions still link to `https://saadkabeer.online/articles/...`;
+  `lib/links.ts` opens those on the services website.
 - The agency wording of Site Settings is published in `u5jaooze`. The booking URL is
   empty, so the booking button stays hidden.
 
