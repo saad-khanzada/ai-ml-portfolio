@@ -1,8 +1,10 @@
 # Services website on Cloudflare Pages
 
-Status on 29 December 2026: prepared and tested locally. **Nothing is created,
-connected or deployed.** Creating the project, adding the DNS record and
-launching each need the owner's explicit approval.
+Status on 29 December 2026: the Pages project `saad-kabeer-services` exists on the
+Free plan and builds `rebuild/v2` after every push. It is reachable only at the test
+address https://saad-kabeer-services.pages.dev, which asks search engines not to
+index it. **Not launched:** no custom domain, no DNS change. Adding the DNS record,
+publishing articles and launching each need the owner's explicit approval.
 
 ## The plan
 
@@ -41,7 +43,9 @@ for server rendering on Pages is discontinued.
 - `functions/api/contact.ts` handles the contact form. It shares its code with the
   Vercel preview (`lib/contact/handleContact.ts`).
 - Files named `route.server.ts` need a Next.js server and are left out.
-- `wrangler.jsonc` holds the runtime settings (`nodejs_compat`).
+- `wrangler.jsonc` holds the runtime settings (`nodejs_compat`). Keep
+  `PAGES_WRANGLER_MAJOR_VERSION` at `4`: with version 3 the contact form cannot open
+  an encrypted connection, and every message ends in an error after 10 seconds.
 
 What is different from the Vercel preview:
 
