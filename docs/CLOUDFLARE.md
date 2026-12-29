@@ -4,7 +4,7 @@ Status on 29 December 2026: the Pages project `saad-kabeer-services` exists on t
 Free plan and builds `rebuild/v2` after every push. It is reachable only at the test
 address https://saad-kabeer-services.pages.dev, which asks search engines not to
 index it. **Not launched:** no custom domain, no DNS change. Adding the DNS record,
-publishing articles and launching each need the owner's explicit approval.
+publishing more articles and launching each need the owner's explicit approval.
 
 ## The plan
 
@@ -54,7 +54,7 @@ What is different from the Vercel preview:
 
 | Topic | On Cloudflare Pages |
 | --- | --- |
-| Publishing in Sanity | A webhook starts a new build. The change is online after the build, not within seconds |
+| Publishing in Sanity | A webhook starts a new build. The change is online after the build, a few minutes later |
 | Draft preview in Studio | Not available; use the Vercel preview or `npm run dev` |
 | Studio | Works at `/studio`; the address must be allowed in Sanity (CORS) |
 
@@ -82,11 +82,15 @@ npx wrangler pages dev out
    Optional: `CONTACT_TO_EMAIL`, `CONTACT_FROM_NAME`.
 4. Test on the `*.pages.dev` address: all pages, and one real contact message.
    Check that both emails arrive. This is the first test with the real Gmail server.
-5. Publish the launch articles in Sanity project `u5jaooze` and handle the old versions.
-6. Sanity (`u5jaooze`): add the new address to CORS with credentials, and create a
-   webhook to a Pages deploy hook for `create`, `update` and `delete` of published
-   documents (`blogPost`, `articleCategory`, `project`, `service`, `profile`).
-   The deploy hook address is a secret.
+5. Done on 29 December 2026: 24 launch articles are published in Sanity project
+   `u5jaooze`, and four copies of portfolio articles went back to drafts. The WhatsApp
+   cost article (`whatsapp-business-api-cost-per-message-calculate`) stays a draft
+   until its prices and rules are checked on Meta's own pages.
+6. Sanity (`u5jaooze`): add the new address to CORS with credentials, so that Studio
+   works there. The webhook "Rebuild services website" exists since 29 December 2026.
+   It calls the Pages deploy hook "Sanity publish" when a published document is
+   created, updated or deleted; drafts do not start a build. Each published change
+   uses one of the 500 builds a month. The deploy hook address is a secret.
 7. Add the custom domain in the Pages project first, then the CNAME record
    `services` pointing to `<project>.pages.dev` at the DNS provider. The other order
    gives error 522.
