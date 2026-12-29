@@ -1,7 +1,7 @@
 import {getDetailMetadata} from '@/lib/metadata'
 import {notFound} from 'next/navigation'
 import Link from 'next/link'
-import {getProjectBySlug} from '@/sanity/lib/content'
+import {getProjectBySlug, getProjects} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import {EmptyState} from '@/components/ui/EmptyState'
@@ -12,6 +12,15 @@ import {PROJECT_TYPE_LABELS} from '@/components/ProjectCard'
 import styles from './CaseStudy.module.css'
 
 type PageProps = {params: Promise<{slug: string}>}
+
+export async function generateStaticParams() {
+  try {
+    return (await getProjects()).flatMap(({slug, title}) => (slug && title?.trim() ? [{slug}] : []))
+  } catch (error) {
+    if (!(error instanceof CmsFetchError)) throw error
+    return [] // Built on the first visit instead.
+  }
+}
 
 export async function generateMetadata({params}: PageProps) {
   const {slug} = await params

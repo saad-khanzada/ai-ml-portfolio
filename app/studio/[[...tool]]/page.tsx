@@ -12,6 +12,11 @@ import config from '../../../sanity.config'
 
 export const dynamic = 'force-static'
 
+// One HTML page is enough: the Studio handles its own addresses in the browser.
+export function generateStaticParams() {
+  return [{tool: []}]
+}
+
 export { metadata, viewport } from 'next-sanity/studio'
 
 export default function StudioPage() {

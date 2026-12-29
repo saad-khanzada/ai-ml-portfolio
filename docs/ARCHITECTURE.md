@@ -21,17 +21,18 @@ content-serving infrastructure.
 | `app/(site)/layout.tsx` | Public shell; header, footer and content area |
 | `app/(site)/page.tsx`, `components/home/` | Homepage orchestration and sections |
 | `app/(site)/services/`, `lib/serviceDetails.ts` | Overview plus one page per Sanity `service` document. Short facts come from Sanity; the example, limits, needs and questions of each service are in `lib/serviceDetails.ts`, which also links articles to services |
-| `app/(site)/articles/category/` , `components/articles/ArticleIndex.tsx` | Topic pages for article categories with published articles. The old `/articles?category=` links redirect here (308) |
+| `app/(site)/articles/category/` , `components/articles/ArticleIndex.tsx` | Topic pages for article categories with published articles. `/articles/page/2` and so on hold older articles |
+| `lib/site.ts`, `scripts/build-cloudflare.mjs`, `wrangler.jsonc` | Public address, and the static build for Cloudflare Pages ([guide](CLOUDFLARE.md)). `route.server.ts` files are only used where a Next.js server runs |
 | `app/(site)/tools/automation-cost-calculator/`, `lib/calculator.ts` | Free calculator, runs only in the browser. Same method and example as the article `is-automation-worth-it-calculation`; change both together |
 | `app/(site)/about/`, `contact/` | About (brand introduction: intro, approach principles, two experience entries, contact prompt; bio, education, certifications and skills are not rendered) and Contact; `/experience` redirects to `/about#experience` |
 | `app/(site)/projects/`, `articles/` | Work and Insights listings with dynamic `[slug]` detail routes; local CSS and not-found views. `/blog` URLs redirect to `/articles` (next.config.ts) |
 | `components/articles/`, `lib/articles.ts` | Article cards, article body renderer (tables, code with Copy, prompts, click-to-load YouTube, dividers), contents tracker, social links and helpers (reading time, headings/TOC, YouTube IDs) |
 | `components/icons/BrandIcons.tsx`, `lib/clipboard.ts` | Shared brand icons (Contact page and articles) and the clipboard helper |
 | `app/api/draft-mode/`, `sanity/lib/preview.ts`, `sanity/presentation/`, `components/preview/` | Signed draft preview (Presentation tool), draft-aware article reads and the preview banner |
-| `app/api/revalidate/route.ts` | Signed Sanity webhook that expires the `articles` cache tag and article paths |
+| `app/api/revalidate/route.server.ts` | Signed Sanity webhook that expires the `articles` cache tag and article paths |
 | `app/studio/[[...tool]]/page.tsx` | Embedded Studio, outside the public shell |
 | `components/ProjectCard.tsx`, `components/ui/ContentCard.*`, `components/ui/CardImage.*` | Shared card system and 16:9 card images |
-| `app/api/contact/route.ts`, `lib/contactForm.ts`, `lib/email/` | Contact form API (validation, honeypot, timing check, per-instance rate limit, duplicate guard) and Gmail SMTP sending of the inquiry notification and visitor confirmation |
+| `lib/contact/handleContact.ts`, `app/api/contact/route.server.ts`, `functions/api/contact.ts`, `lib/contactForm.ts`, `lib/email/` | Contact form API (validation, honeypot, timing check, per-instance rate limit, duplicate guard) and Gmail SMTP sending of the inquiry notification and visitor confirmation |
 | `components/contact/ContactForm.*` | Client contact form with loading, success and error states |
 | `components/ContactActions.*`, `lib/contact.ts` | WhatsApp / booking / email buttons and safe link builders |
 | `components/StructuredData.tsx` | Homepage JSON-LD (Person, ProfessionalService) |
@@ -81,9 +82,8 @@ are rejected before fetching. Fetch failures throw `CmsFetchError`; they must
 not masquerade as empty collections or genuine missing documents. Homepage
 currently uses an all-or-nothing availability fallback if its content fetches fail.
 
-Projects filtering is server-side over the list query result using
-`?category=<slug>` and category document IDs. Unknown/repeated categories have
-an unavailable state. Pagination is not implemented.
+The Work page lists every published project. Articles have topic pages and a
+paginated list (`/articles`, `/articles/page/2`). All of them are pre-built.
 
 ## CMS relationships
 

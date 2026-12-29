@@ -1,6 +1,7 @@
 import 'server-only'
 
 import {draftMode} from 'next/headers'
+import {STATIC_EXPORT} from '@/lib/site'
 import {client} from './client'
 import {CmsFetchError, fetchPublishedQuery} from './fetch'
 
@@ -22,7 +23,7 @@ export function previewClient() {
 
 /** True only when Draft Mode is on (set by the secured enable route) and a token exists. */
 export async function isPreviewEnabled(): Promise<boolean> {
-  if (!readToken) return false
+  if (!readToken || STATIC_EXPORT) return false
   try {
     return (await draftMode()).isEnabled
   } catch {

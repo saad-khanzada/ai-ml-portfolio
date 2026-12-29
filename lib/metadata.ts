@@ -5,8 +5,9 @@ import type {ContentImage} from '@/types/sanity.generated'
 import {getProfile, getProjectBySlug, getArticleBySlug} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {getImageUrl} from '@/sanity/lib/image'
+import {SITE_ORIGIN} from '@/lib/site'
 
-export const SITE_ORIGIN = 'https://saadkabeer.online'
+export {SITE_ORIGIN}
 
 const FALLBACK_TITLE = 'Saad Kabeer | AI Automation Engineer'
 const FALLBACK_DESCRIPTION =

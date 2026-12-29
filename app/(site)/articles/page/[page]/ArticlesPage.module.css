@@ -1,0 +1,9 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 7rem);
+}
+
+.page > * {
+  min-width: 0;
+}

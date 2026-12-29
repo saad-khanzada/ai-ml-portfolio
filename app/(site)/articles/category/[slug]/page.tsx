@@ -6,7 +6,6 @@ import {
   ArticleGrid,
   categoryHref,
   CategoryNav,
-  pageNumber,
   usedCategories,
   visibleArticles,
 } from '@/components/articles/ArticleIndex'
@@ -18,9 +17,16 @@ import {getArticleCategories, getArticles} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import styles from './Category.module.css'
 
-type PageProps = {
-  params: Promise<{slug: string}>
-  searchParams: Promise<{[key: string]: string | string[] | undefined}>
+type PageProps = {params: Promise<{slug: string}>}
+
+export async function generateStaticParams() {
+  try {
+    const [articles, categories] = await Promise.all([getArticles(), getArticleCategories()])
+    return usedCategories(categories, articles).map(({slug}) => ({slug}))
+  } catch (error) {
+    if (!(error instanceof CmsFetchError)) throw error
+    return [] // Built on the first visit instead.
+  }
 }
 
 async function load(slug: string) {
@@ -34,15 +40,14 @@ async function load(slug: string) {
   }
 }
 
-export async function generateMetadata({params, searchParams}: PageProps): Promise<Metadata> {
+export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   const {slug} = await params
-  const page = pageNumber((await searchParams).page)
   try {
     const {category} = await load(slug)
     if (!category) return {title: 'Topic not found', robots: {index: false, follow: true}}
     return getPageMetadata({
-      path: categoryHref(slug) + (page > 1 ? '?page=' + page : ''),
-      title: category.title + ': Guides' + (page > 1 ? ', page ' + page : '') + ' | Saad Kabeer',
+      path: categoryHref(slug),
+      title: category.title + ': Guides' + ' | Saad Kabeer',
       description: category.description?.trim()
         ? category.description.trim() + ' Practical guides with examples, limits and checklists.'
         : undefined,
@@ -53,9 +58,8 @@ export async function generateMetadata({params, searchParams}: PageProps): Promi
   }
 }
 
-export default async function CategoryPage({params, searchParams}: PageProps) {
+export default async function CategoryPage({params}: PageProps) {
   const {slug} = await params
-  const page = pageNumber((await searchParams).page)
   let data: Awaited<ReturnType<typeof load>>
   try {
     data = await load(slug)
@@ -86,7 +90,7 @@ export default async function CategoryPage({params, searchParams}: PageProps) {
         <p className={styles.count}>{articles.length} {articles.length === 1 ? 'article' : 'articles'}</p>
       </header>
       <CategoryNav categories={categories} current={slug} />
-      <ArticleGrid articles={articles} page={page} base={categoryHref(slug)} heading="All articles on this topic" />
+      <ArticleGrid articles={articles} heading="All articles on this topic" />
       {service && serviceName && (
         <p className={styles.service}>
           Would you rather have it built?{' '}

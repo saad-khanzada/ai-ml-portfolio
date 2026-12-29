@@ -1,8 +1,9 @@
-import 'server-only'
-
+// Server code only: never import this file from a client component.
+// (No 'server-only' import here, because Cloudflare Functions cannot load it.)
 import type {ContactInput} from '@/lib/contactForm'
+import {SITE_HOST, SITE_ORIGIN} from '@/lib/site'
 
-const SITE_URL = 'https://saadkabeer.online/'
+const SITE_URL = SITE_ORIGIN + '/'
 
 function escapeHtml(value: string): string {
   return value
@@ -56,7 +57,7 @@ export function inquiryNotification(input: ContactInput, when: string, suspect: 
   ].join('\n')
 
   const html = layout(`
-<p style="margin:0 0 16px;font-size:13px;color:#1f5f57">New website inquiry</p>
+<p style="margin:0 0 16px;font-size:13px;color:#12804a">New website inquiry</p>
 ${warning ? `<p style="margin:0 0 16px;padding:10px 12px;font-size:13px;line-height:1.5;color:#8a5a12;background:#fbf2e2;border-radius:8px">${escapeHtml(warning)}</p>` : ''}
 <table style="width:100%;border-collapse:collapse;font-size:14px">
 ${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b7078;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:6px 0">${escapeHtml(value)}</td></tr>`).join('')}
@@ -91,7 +92,7 @@ export function customerConfirmation(input: ContactInput) {
 <p style="margin:0 0 16px;font-size:15px">Hi ${escapeHtml(firstName)},</p>
 <p style="margin:0 0 12px;font-size:15px;line-height:1.6">Thank you for reaching out to us.</p>
 <p style="margin:0 0 20px;font-size:15px;line-height:1.6">We&#39;ve received your inquiry and appreciate your interest in our services. We will review your message and get back to you as soon as possible.</p>
-<p style="margin:0;font-size:15px;line-height:1.6">Best regards,<br><strong style="font-weight:600">Saad Kabeer</strong><br><span style="color:#6b7078">AI Automation &amp; Business Process Solutions</span><br><a href="${SITE_URL}" style="color:#1f5f57">saadkabeer.online</a></p>`)
+<p style="margin:0;font-size:15px;line-height:1.6">Best regards,<br><strong style="font-weight:600">Saad Kabeer</strong><br><span style="color:#6b7078">AI Automation &amp; Business Process Solutions</span><br><a href="${SITE_URL}" style="color:#12804a">${SITE_HOST}</a></p>`)
 
   return {
     subject: "We've Received Your Message — Saad Kabeer",

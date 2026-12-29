@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {getDetailMetadata, SITE_ORIGIN} from '@/lib/metadata'
-import {getArticleBySlug, getProfile} from '@/sanity/lib/content'
+import {getArticleBySlug, getProfile, getPublishedArticles} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
 import {getImageUrl} from '@/sanity/lib/image'
 import {contentDate} from '@/lib/contentDate'
@@ -28,6 +28,15 @@ type PageProps = {params: Promise<{slug: string}>}
 
 const PRACTICE_NAME = 'Saad Kabeer'
 const TOC_MIN_HEADINGS = 3
+
+export async function generateStaticParams() {
+  try {
+    return (await getPublishedArticles()).flatMap(({slug, title}) => (slug && title?.trim() ? [{slug}] : []))
+  } catch (error) {
+    if (!(error instanceof CmsFetchError)) throw error
+    return [] // Built on the first visit instead.
+  }
+}
 
 export async function generateMetadata({params}: PageProps) {
   const {slug} = await params

@@ -12,7 +12,7 @@ has passed.
 | Website | Branch | Where it runs | Status |
 | --- | --- | --- | --- |
 | Personal portfolio (non-commercial, educational) | Work on `personal/v3`, then merge into `main` | `main` deploys automatically to https://saadkabeer.online (Vercel Hobby) | Live |
-| AI Automation services website (V2) | `rebuild/v2` | Vercel Preview only | Parked until it has its own domain and commercial hosting |
+| AI Automation services website (V2) | `rebuild/v2` | Vercel Preview only; intended: Cloudflare Pages at a subdomain | In preparation, not launched |
 
 - `main` and `personal/v3` hold the same website. `main` is what the public sees.
 - `rebuild/v2` is a separate website. **Never merge it into `main` or
@@ -74,7 +74,8 @@ one branch, then copy that single commit to the other with
 
 ### Contact form
 
-- `/api/contact` checks a hidden honeypot field, a minimum fill time, a rate
+- `/api/contact` (on `rebuild/v2`: `lib/contact/handleContact.ts`) checks a hidden
+  honeypot field, a minimum fill time, a rate
   limit and duplicate messages, then sends two emails through Gmail SMTP
   (`lib/email/send.ts`): a notification to you and a confirmation to the
   sender. Nothing is stored in a database.
@@ -113,45 +114,20 @@ Sanity allows Studio sign-in only from listed origins: `localhost:3000`,
 `saadkabeer.online`, `ai-ml-portfolio-swart.vercel.app` and the two branch
 Preview addresses. A new domain needs its own entry (with credentials).
 
-## Launching the services website (V2) on its own
+## Launching the services website
 
-Do this only when you have budget for a domain and hosting that allows
-commercial use. Nothing here affects the personal site if you follow the order.
+The owner's decisions (December 2026): the brand stays Saad Kabeer, the site uses a
+subdomain of `saadkabeer.online`, and free hosting on Cloudflare Pages is intended.
+No new domain, no fixed prices yet. Terms, technical checks and the launch
+checklist: [Cloudflare Pages](CLOUDFLARE.md).
 
-1. **Hosting and domain.** Buy a new domain and a host that permits commercial
-   use and runs Next.js with server routes (for example Vercel Pro, or a
-   Node.js host). Create a **new** hosting project for `rebuild/v2`; do not
-   reuse the personal Vercel project.
-2. **Separate content.** Done: `rebuild/v2` uses `u5jaooze`. Articles there
-   contain full links to `https://saadkabeer.online/...`. `lib/links.ts` turns
-   them into links on the services website, so they already work. Changing the
-   stored links to the new domain is still cleaner; then update `lib/links.ts`.
-3. **Restore the V2 Site Settings wording** in the new dataset:
-   - Hero label: `Business Automation`
-   - Hero headline: `Inquiries, automated.`
-   - Hero subheadline: `Automation for the work that happens after a lead arrives, and beyond.`
-   - SEO description: `AI Automation Engineer helping businesses and agencies manage inquiries, automate follow-ups, and handle unusual leads.`
-   - Footer tagline: `Lead response and follow-up automation for small businesses and agencies.`
-   - WhatsApp message: `Hello Saad, I found your website and would like to discuss automating how we handle leads and inquiries.`
-   - Booking URL: your Cal.com link, if you use one (the button is hidden when empty).
-4. **Environment variables** on the new host: the same names as the table
-   above, with new values (`SERVICES_SANITY_READ_TOKEN` as a new Viewer token, a
-   new random revalidate secret, and SMTP settings). The project ID needs none.
-5. **Code updates on `rebuild/v2`:** replace the old domain everywhere it is
-   written in code. Find every place with
-   `git grep -n "saadkabeer.online" -- ':!sanity/schema.json'`. At the time of
-   writing these are `lib/metadata.ts` (`SITE_ORIGIN`),
-   `lib/email/contactEmails.ts` (links in the contact emails),
-   `lib/links.ts` (internal links in articles) and the
-   Privacy Policy and Terms pages. Also regenerate
-   `public/images/og-default.png`, which shows the domain as text.
-6. **Sanity:** add the new domain to CORS, and create a new webhook pointing to
-   `https://<new-domain>/api/revalidate` with the new secret (filter
-   `_type in ["blogPost","articleCategory"]`).
-7. **DNS:** point the new domain at the new host using the host's own records.
-   Do not change saadkabeer.online's DNS.
-8. **Test:** every page, Studio sign-in, publish → update, draft preview, and
-   the contact form (both emails arrive).
+- The address is set in one place, `lib/site.ts` (provisional:
+  `https://services.saadkabeer.online`). Metadata, sitemap, emails and legal pages
+  use it.
+- Articles still contain links to `https://saadkabeer.online/articles/...`.
+  `lib/links.ts` opens them on the services website.
+- The agency wording of Site Settings is published in `u5jaooze`. The booking URL is
+  empty, so the booking button stays hidden.
 
 ## Never
 

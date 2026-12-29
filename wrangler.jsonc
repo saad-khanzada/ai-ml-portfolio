@@ -1,0 +1,8 @@
+// Cloudflare Pages settings. Nothing is deployed from here automatically:
+// the Pages project has to be created and connected first (docs/CLOUDFLARE.md).
+{
+  "name": "saad-kabeer-services",
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"]
+}

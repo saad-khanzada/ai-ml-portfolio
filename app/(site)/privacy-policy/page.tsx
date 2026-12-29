@@ -1,6 +1,7 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {getPageMetadata} from '@/lib/metadata'
+import {HOSTING_PROVIDER, SITE_HOST} from '@/lib/site'
 import {getProfile} from '@/sanity/lib/content'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import styles from '@/components/legal/Legal.module.css'
@@ -31,7 +32,7 @@ export default async function PrivacyPolicyPage() {
 
         <div className={styles.body}>
           <p>
-            This policy explains what information saadkabeer.online collects, why it is collected and how it is
+            This policy explains what information {SITE_HOST} collects, why it is collected and how it is
             handled. The website is run by Saad Kabeer, an AI automation practice based in Islamabad, Pakistan.
             If you have a question about this policy, contact us at {contact}.
           </p>
@@ -60,7 +61,7 @@ export default async function PrivacyPolicyPage() {
           <h2>Services that process data for this website</h2>
           <ul>
             <li>
-              <strong>Vercel</strong> hosts the website. Like any web host, its servers receive technical
+              <strong>{HOSTING_PROVIDER}</strong> hosts the website. Like any web host, its servers receive technical
               information such as your IP address and browser details when you load a page.
             </li>
             <li>

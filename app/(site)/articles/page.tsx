@@ -1,6 +1,5 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
-import {permanentRedirect} from 'next/navigation'
 import {getPageMetadata} from '@/lib/metadata'
 import {getArticleCategories, getArticles} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
@@ -9,35 +8,22 @@ import {EmptyState} from '@/components/ui/EmptyState'
 import {FeaturedArticle} from '@/components/articles/ArticleCard'
 import {
   ArticleGrid,
-  categoryHref,
+  articlePageCount,
   CategoryNav,
-  pageNumber,
   usedCategories,
   visibleArticles,
 } from '@/components/articles/ArticleIndex'
 import styles from './Articles.module.css'
 
-type PageProps = {
-  searchParams: Promise<{[key: string]: string | string[] | undefined}>
-}
-
-export async function generateMetadata({searchParams}: PageProps): Promise<Metadata> {
-  const page = pageNumber((await searchParams).page)
+export function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
-    path: page > 1 ? '/articles?page=' + page : '/articles',
-    title: (page > 1 ? 'Insights, page ' + page : 'Automation Guides for Business Owners') + ' | Saad Kabeer',
+    path: '/articles',
+    title: 'Automation Guides for Business Owners | Saad Kabeer',
     description: 'Practical guides on leads, inquiries, chatbots, WhatsApp and dependable automation, written for owners and agencies, with examples and limits.',
   })
 }
 
-export default async function ArticlesPage({searchParams}: PageProps) {
-  const parameters = await searchParams
-  const page = pageNumber(parameters.page)
-
-  // Categories used to be a filter (?category=...); they now have their own pages.
-  const oldCategory = typeof parameters.category === 'string' ? parameters.category.trim() : ''
-  if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(oldCategory)) permanentRedirect(categoryHref(oldCategory))
-
+export default async function ArticlesPage() {
   let articles: Awaited<ReturnType<typeof getArticles>>
   let categories: Awaited<ReturnType<typeof getArticleCategories>>
   try {
@@ -55,7 +41,7 @@ export default async function ArticlesPage({searchParams}: PageProps) {
   }
 
   const visible = visibleArticles(articles)
-  // The newest published article leads the first page (the list is ordered newest first).
+  // The newest published article leads the page (the list is ordered newest first).
   const [featured, ...rest] = visible
 
   return (
@@ -80,13 +66,13 @@ export default async function ArticlesPage({searchParams}: PageProps) {
         </div>
       ) : (
         <>
-          {page === 1 && featured && (
+          {featured && (
             <section aria-label="Latest article" className={styles.featured}>
               <FeaturedArticle article={featured} />
             </section>
           )}
           <CategoryNav categories={usedCategories(categories, articles)} />
-          <ArticleGrid articles={rest} page={page} base="/articles" heading="More articles" />
+          <ArticleGrid articles={rest} page={1} pageCount={articlePageCount(visible.length)} heading="More articles" />
         </>
       )}
     </main>

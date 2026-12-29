@@ -1275,6 +1275,10 @@ Each step is a separate commit with a Vercel Preview deployment.
     cost calculator; a concrete example on the homepage; service links in
     articles and the footer; a topic field and next steps on the contact page.
 
+17. Cloudflare Pages preparation (December 2026): static build with
+    `npm run build:cloudflare`, contact form as a Pages Function, own public
+    address in `lib/site.ts`. See `docs/CLOUDFLARE.md`. Not launched.
+
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,
 project types (demo, prototype), and five service records.

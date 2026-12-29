@@ -3,9 +3,6 @@ import {MIN_FILL_MS, normalizeContactInput, TRAP_FIELD, validateContactInput} fr
 import {inquiryRecipient, isMailConfigured, sendMail} from '@/lib/email/send'
 import {customerConfirmation, inquiryNotification, submittedAt} from '@/lib/email/contactEmails'
 
-export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
-
 const MAX_BODY_BYTES = 10_000
 const RATE_WINDOW_MS = 15 * 60_000
 const RATE_MAX = 5
@@ -27,7 +24,7 @@ function json(body: object, status = 200) {
 
 function clientKey(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  const ip = forwarded || request.headers.get('x-real-ip') || 'unknown'
+  const ip = request.headers.get('cf-connecting-ip') || forwarded || request.headers.get('x-real-ip') || 'unknown'
   // Store only a hash, not the visitor's IP address.
   return createHash('sha256').update(ip).digest('hex').slice(0, 32)
 }
@@ -63,7 +60,8 @@ function tooManySuspects(now: number): boolean {
   return suspects.length > SUSPECT_MAX
 }
 
-export async function POST(request: Request) {
+/** The whole contact form logic. Uses only standard Request/Response, so it runs on Node.js and Cloudflare. */
+export async function handleContact(request: Request): Promise<Response> {
   const now = Date.now()
 
   const type = request.headers.get('content-type') ?? ''

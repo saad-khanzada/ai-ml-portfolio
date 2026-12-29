@@ -1,5 +1,6 @@
 ﻿import 'server-only'
 
+import {STATIC_EXPORT} from '@/lib/site'
 import {client} from './client'
 
 const publishedClient = client.withConfig({
@@ -33,7 +34,10 @@ export async function fetchPublishedQuery<
         next: {revalidate: 60, tags: options.tags},
       },
     )
-  } catch {
+  } catch (error) {
+    // A static build must stop here. Otherwise a short outage would be published
+    // as "temporarily unavailable" pages until the next build.
+    if (STATIC_EXPORT) throw new Error('Sanity request failed during the static build.', {cause: error})
     // A failed request must not masquerade as an empty CMS collection.
     // Keep upstream response details out of errors passed to the frontend.
     throw new CmsFetchError()

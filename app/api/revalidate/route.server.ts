@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
   revalidatePath('/articles')
   revalidatePath('/(site)/articles/[slug]', 'page')
   revalidatePath('/(site)/articles/category/[slug]', 'page')
+  revalidatePath('/(site)/articles/page/[page]', 'page')
   revalidatePath('/(site)/services/[slug]', 'page')
   if (slug && type === 'blogPost') revalidatePath('/articles/' + slug)
   revalidatePath('/')

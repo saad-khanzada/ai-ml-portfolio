@@ -1,6 +1,7 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {getPageMetadata} from '@/lib/metadata'
+import {SITE_HOST} from '@/lib/site'
 import {getProfile} from '@/sanity/lib/content'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import styles from '@/components/legal/Legal.module.css'
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
     path: '/terms',
     title: 'Terms',
-    description: 'The terms that apply when you use the saadkabeer.online website.',
+    description: 'The terms that apply when you use the website ' + SITE_HOST + '.',
   })
 }
 
@@ -31,7 +32,7 @@ export default async function TermsPage() {
 
         <div className={styles.body}>
           <p>
-            These terms apply to your use of saadkabeer.online, the website of Saad Kabeer, an AI automation
+            These terms apply to your use of {SITE_HOST}, the website of Saad Kabeer, an AI automation
             practice. By using the website, you agree to them.
           </p>
 
