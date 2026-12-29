@@ -3,7 +3,7 @@ import {client} from '@/sanity/lib/client'
 
 // Enabled only through Sanity's Presentation tool, which creates a short-lived
 // signed secret. The Viewer token stays on the server and validates that secret.
-const readToken = process.env.SANITY_API_READ_TOKEN?.trim()
+const readToken = process.env.SERVICES_SANITY_READ_TOKEN?.trim()
 
 const enable = readToken
   ? defineEnableDraftMode({client: client.withConfig({token: readToken, useCdn: false})})

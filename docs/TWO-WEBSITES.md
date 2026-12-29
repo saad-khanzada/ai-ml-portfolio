@@ -43,18 +43,18 @@ one branch, then copy that single commit to the other with
 
 ## What the two websites share
 
-### Sanity content (the main risk)
+### Sanity content
 
-- Both branches read the **same** Sanity project (`smoxl14u`) and dataset
-  (`production`). Editing Site Settings, projects, articles or categories in
-  either Studio changes **both** websites.
-- A **separate** Sanity project for the services website now exists:
-  `u5jaooze`, dataset `production` (created December 2026 as a full copy of
-  `smoxl14u`). No branch or deployment uses it yet. The agency versions of the
-  articles are saved there as unpublished drafts, so they do not affect the
-  personal site. Keep the personal articles in `smoxl14u` and the agency
-  articles in `u5jaooze`. See [Article standards](ARTICLE_STANDARDS.md).
-- Site Settings (`site-profile`) currently holds the **personal** wording.
+- Since 29 December 2026 the content is **separate**. `main` and `personal/v3`
+  read Sanity project `smoxl14u`. `rebuild/v2` reads `u5jaooze`, set in
+  `sanity/env.ts`, and refuses to start with the portfolio project. Both use
+  the dataset `production`.
+- `u5jaooze` began as a full copy of `smoxl14u` (December 2026), so document
+  IDs are the same in both. Always check the project before editing.
+- Older `rebuild/v2` Previews, built before this change, still read `smoxl14u`.
+- Keep the personal articles in `smoxl14u` and the agency articles in
+  `u5jaooze`. See [Article standards](ARTICLE_STANDARDS.md).
+- Site Settings (`site-profile`) in `smoxl14u` hold the **personal** wording.
 - The five `service` documents still exist. The personal Studio hides them
   (`sanity/structure.ts`); the V2 branch shows them.
 - Schemas are additive: no field used by either site has been removed.
@@ -69,7 +69,8 @@ one branch, then copy that single commit to the other with
   `/api/revalidate` answers "Revalidation is not configured" until a
   production secret is added; that is expected.
 - Draft preview: Studio → Presentation uses `/api/draft-mode/enable`, which
-  needs `SANITY_API_READ_TOKEN`.
+  needs `SANITY_API_READ_TOKEN` (personal) or `SERVICES_SANITY_READ_TOKEN`
+  (services; a Viewer token of `u5jaooze`, not created yet).
 
 ### Contact form
 
@@ -77,6 +78,9 @@ one branch, then copy that single commit to the other with
   limit and duplicate messages, then sends two emails through Gmail SMTP
   (`lib/email/send.ts`): a notification to you and a confirmation to the
   sender. Nothing is stored in a database.
+- On `rebuild/v2`, a message that looks automated is not dropped. It arrives
+  with "[Possible spam]" in the subject, and the sender gets no confirmation.
+  At most about 20 such messages per hour are delivered per server instance.
 - It uses a Google **App Password**, not the Gmail account password. To replace
   it: Google Account → Security → App passwords, then update `SMTP_PASS` in
   Vercel and redeploy.
@@ -91,6 +95,7 @@ one branch, then copy that single commit to the other with
 | `SMTP_USER` | Gmail address that sends contact emails | Production + Preview |
 | `SMTP_PASS` | Google App Password for that address | Production + Preview |
 | `SANITY_API_READ_TOKEN` | Viewer token for draft preview | Production + Preview, plus a `rebuild/v2` copy |
+| `SERVICES_SANITY_READ_TOKEN` | Viewer token for draft preview on `rebuild/v2` | Not set yet; draft preview answers 503 until then |
 | `SANITY_REVALIDATE_SECRET` | Webhook signing secret | `personal/v3` Preview only (the general Preview copy holds an unused random value) |
 
 Optional, not set: `CONTACT_TO_EMAIL` (where notifications go; defaults to
@@ -117,10 +122,10 @@ commercial use. Nothing here affects the personal site if you follow the order.
    use and runs Next.js with server routes (for example Vercel Pro, or a
    Node.js host). Create a **new** hosting project for `rebuild/v2`; do not
    reuse the personal Vercel project.
-2. **Separate content.** Done: use Sanity project `u5jaooze` (see above). It
-   was copied in December 2026, so later edits in `smoxl14u` are not in it.
-   Many articles contain full links to `https://saadkabeer.online/...`; change
-   them to the new domain before launch.
+2. **Separate content.** Done: `rebuild/v2` uses `u5jaooze`. Articles there
+   contain full links to `https://saadkabeer.online/...`. `lib/links.ts` turns
+   them into links on the services website, so they already work. Changing the
+   stored links to the new domain is still cleaner; then update `lib/links.ts`.
 3. **Restore the V2 Site Settings wording** in the new dataset:
    - Hero label: `Business Automation`
    - Hero headline: `Inquiries, automated.`
@@ -130,14 +135,14 @@ commercial use. Nothing here affects the personal site if you follow the order.
    - WhatsApp message: `Hello Saad, I found your website and would like to discuss automating how we handle leads and inquiries.`
    - Booking URL: your Cal.com link, if you use one (the button is hidden when empty).
 4. **Environment variables** on the new host: the same names as the table
-   above, with new values (new project ID/dataset, a new Viewer token, a new
-   random revalidate secret, and SMTP settings).
+   above, with new values (`SERVICES_SANITY_READ_TOKEN` as a new Viewer token, a
+   new random revalidate secret, and SMTP settings). The project ID needs none.
 5. **Code updates on `rebuild/v2`:** replace the old domain everywhere it is
    written in code. Find every place with
    `git grep -n "saadkabeer.online" -- ':!sanity/schema.json'`. At the time of
    writing these are `lib/metadata.ts` (`SITE_ORIGIN`),
    `lib/email/contactEmails.ts` (links in the contact emails),
-   `components/articles/ArticleBody.tsx` (internal-link check) and the
+   `lib/links.ts` (internal links in articles) and the
    Privacy Policy and Terms pages. Also regenerate
    `public/images/og-default.png`, which shows the domain as text.
 6. **Sanity:** add the new domain to CORS, and create a new webhook pointing to
@@ -153,6 +158,6 @@ commercial use. Nothing here affects the personal site if you follow the order.
 - Merge `rebuild/v2` with `main` or `personal/v3`.
 - Put passwords, tokens or secrets in code, docs, screenshots or `NEXT_PUBLIC_`
   variables.
-- Edit shared Sanity content assuming only one website will change.
+- Edit content without checking which Sanity project is open.
 - Add services, pricing or booking to the personal site while it is on Vercel
   Hobby.

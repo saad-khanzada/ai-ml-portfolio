@@ -100,7 +100,8 @@ prove every document-validation rule or editor interaction works.
 ## Sanity access and cost
 
 Project: AI ML Portfolio
-Project ID: smoxl14u
+Project ID: smoxl14u (personal portfolio). The services website on this branch
+uses its own project, u5jaooze; see docs/TWO-WEBSITES.md.
 Dataset: production (public)
 
 The account displayed a $0 Growth Trial with automatic transition to Free.
@@ -1231,7 +1232,7 @@ Each step is a separate commit with a Vercel Preview deployment.
     and an article body with tables, code (sugar-high, server-side), YouTube
     (privacy-enhanced embed) and dividers. Homepage shows up to three latest
     insights. Draft previews: Presentation tool in Studio -> signed
-    `/api/draft-mode/enable` (needs `SANITY_API_READ_TOKEN`, Viewer role).
+    `/api/draft-mode/enable` (needs `SERVICES_SANITY_READ_TOKEN`, Viewer role).
     Instant updates: signed Sanity webhook -> `/api/revalidate` (needs
     `SANITY_REVALIDATE_SECRET`); without it, published changes appear within
     about 60 seconds. Six initial categories were created in Sanity.

@@ -2,6 +2,7 @@ import type {ComponentProps, ReactNode} from 'react'
 import {PortableText} from 'next-sanity'
 import {highlight, type LanguageName} from 'sugar-high'
 import type {ArticleBody as ArticleBodyValue, ContentImage as ImageValue} from '@/types/sanity.generated'
+import {ownPath} from '@/lib/links'
 import {ContentImage} from '@/components/content/ContentImage'
 import {safeContentUrl} from '@/components/content/RichText'
 import {codeLanguage, youtubeId, type ArticleHeading} from '@/lib/articles'
@@ -114,9 +115,10 @@ export function ArticleBody({
     },
     marks: {
       link: ({value: link, children}: {value?: {href?: string}; children?: ReactNode}) => {
-        const href = safeContentUrl(link?.href, true)
-        if (!href) return <>{children}</>
-        const external = /^https?:\/\//.test(href) && !href.startsWith('https://saadkabeer.online')
+        const safe = safeContentUrl(link?.href, true)
+        if (!safe) return <>{children}</>
+        const href = ownPath(safe)
+        const external = /^https?:\/\//.test(href)
         return external
           ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
           : <a href={href}>{children}</a>

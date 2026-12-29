@@ -9,6 +9,12 @@ export const CONTACT_LIMITS = {
   message: {min: 10, max: 3000},
 } as const
 
+/** Hidden trap field. The name says nothing, so browser autofill leaves it alone. */
+export const TRAP_FIELD = 'contact_check'
+
+/** Below this time a submission is marked as possible spam, never dropped. */
+export const MIN_FILL_MS = 3_000
+
 export type ContactInput = {
   name: string
   email: string

@@ -32,7 +32,10 @@ export function submittedAt(date = new Date()): string {
   }).format(date) + ' (PKT)'
 }
 
-export function inquiryNotification(input: ContactInput, when: string) {
+export function inquiryNotification(input: ContactInput, when: string, suspect: string | null = null) {
+  const warning = suspect
+    ? `Possible spam: ${suspect}. No confirmation was sent to the sender. If this is a real person, please reply.`
+    : null
   const rows: [string, string][] = [
     ['Name', input.name],
     ['Email', input.email],
@@ -43,6 +46,7 @@ export function inquiryNotification(input: ContactInput, when: string) {
   const text = [
     'New inquiry from the website contact form.',
     '',
+    ...(warning ? [warning, ''] : []),
     ...rows.map(([label, value]) => `${label}: ${value}`),
     '',
     'Message:',
@@ -53,6 +57,7 @@ export function inquiryNotification(input: ContactInput, when: string) {
 
   const html = layout(`
 <p style="margin:0 0 16px;font-size:13px;color:#1f5f57">New website inquiry</p>
+${warning ? `<p style="margin:0 0 16px;padding:10px 12px;font-size:13px;line-height:1.5;color:#8a5a12;background:#fbf2e2;border-radius:8px">${escapeHtml(warning)}</p>` : ''}
 <table style="width:100%;border-collapse:collapse;font-size:14px">
 ${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b7078;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:6px 0">${escapeHtml(value)}</td></tr>`).join('')}
 </table>
@@ -61,7 +66,7 @@ ${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b7
 <p style="margin:24px 0 0;font-size:12px;color:#6b7078">Reply to this email to respond directly to ${escapeHtml(input.name)}.</p>`)
 
   return {
-    subject: `New Website Inquiry — ${singleLine(input.name)}`,
+    subject: `${suspect ? '[Possible spam] ' : ''}New Website Inquiry — ${singleLine(input.name)}`,
     text,
     html,
   }

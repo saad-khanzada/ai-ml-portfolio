@@ -5,7 +5,7 @@ import {getProfile} from '@/sanity/lib/content'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import styles from '@/components/legal/Legal.module.css'
 
-const LAST_UPDATED = {iso: '2026-12-02', label: '2 December 2026'}
+const LAST_UPDATED = {iso: '2026-12-29', label: '29 December 2026'}
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata({
@@ -51,8 +51,8 @@ export default async function PrivacyPolicyPage() {
 
           <h2>Spam protection</h2>
           <p>
-            To limit spam, the form includes a hidden field and a minimum time before it can be sent. Our server also
-            keeps, in temporary memory only, a one-way hash derived from your IP address for up to 15 minutes to limit
+            To recognise spam, the form includes a hidden field and measures how long it was open. A message that looks
+            automated is marked for us and gets no automatic confirmation. Our server also keeps, in temporary memory only, a one-way hash derived from your IP address for up to 15 minutes to limit
             repeated submissions, and a hash of your email address and message for up to 10 minutes to ignore
             accidental duplicates. These are not written to permanent storage and are lost when the server restarts.
           </p>

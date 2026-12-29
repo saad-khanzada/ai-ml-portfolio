@@ -1,6 +1,7 @@
 import type {ComponentProps, ReactNode} from 'react'
 import {PortableText} from 'next-sanity'
 import type {RichText as RichTextValue} from '@/types/sanity.generated'
+import {ownPath} from '@/lib/links'
 import {ContentImage, imagePresentation} from './ContentImage'
 import styles from './Content.module.css'
 
@@ -53,7 +54,7 @@ const components = {
   marks: {
     link: ({value, children}: {value?: {href?: string}; children?: ReactNode}) => {
       const href = safeContentUrl(value?.href, true)
-      return href ? <a href={href}>{children}</a> : <>{children}</>
+      return href ? <a href={ownPath(href)}>{children}</a> : <>{children}</>
     },
   },
 } satisfies NonNullable<ComponentProps<typeof PortableText>['components']>

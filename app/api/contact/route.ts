@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {normalizeContactInput, validateContactInput} from '@/lib/contactForm'
+import {MIN_FILL_MS, normalizeContactInput, TRAP_FIELD, validateContactInput} from '@/lib/contactForm'
 import {inquiryRecipient, isMailConfigured, sendMail} from '@/lib/email/send'
 import {customerConfirmation, inquiryNotification, submittedAt} from '@/lib/email/contactEmails'
 
@@ -7,16 +7,19 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const MAX_BODY_BYTES = 10_000
-const MIN_FILL_MS = 3_000
 const RATE_WINDOW_MS = 15 * 60_000
 const RATE_MAX = 5
 const DUPLICATE_WINDOW_MS = 10 * 60_000
+// Marked messages are delivered too, but a flood must not use up the mailbox limit.
+const SUSPECT_WINDOW_MS = 60 * 60_000
+const SUSPECT_MAX = 20
 
 // Best-effort, per-server-instance memory. Serverless instances may be
 // recycled or run in parallel, so this limits bursts rather than guaranteeing
 // a global quota; Gmail's own daily sending limit is the final backstop.
 const attempts = new Map<string, number[]>()
-const recent = new Map<string, number>()
+const recent = new Map<string, {time: number; confirmed: boolean}>()
+let suspects: number[] = []
 
 function json(body: object, status = 200) {
   return Response.json(body, {status, headers: {'Cache-Control': 'no-store'}})
@@ -37,9 +40,27 @@ function rateLimited(key: string, now: number): boolean {
   return list.length > RATE_MAX
 }
 
-function isDuplicate(fingerprint: string, now: number): boolean {
-  for (const [key, time] of recent) if (now - time > DUPLICATE_WINDOW_MS) recent.delete(key)
-  return recent.has(fingerprint)
+function findDuplicate(fingerprint: string, now: number) {
+  for (const [key, entry] of recent) if (now - entry.time > DUPLICATE_WINDOW_MS) recent.delete(key)
+  return recent.get(fingerprint)
+}
+
+/** Why a message looks automated, or null. A person can trigger these rules too. */
+function suspicion(raw: Record<string, unknown>): string | null {
+  const trap = raw[TRAP_FIELD]
+  if (typeof trap === 'string' && trap.trim() !== '') {
+    return `the hidden field was filled in with "${trap.trim().slice(0, 80)}"`
+  }
+  const openFor = raw.openForMs
+  if (typeof openFor !== 'number' || !Number.isFinite(openFor)) return 'the time on the page is missing'
+  if (openFor < MIN_FILL_MS) return `it was sent after ${(openFor / 1000).toFixed(1)} seconds`
+  return null
+}
+
+function tooManySuspects(now: number): boolean {
+  suspects = suspects.filter((time) => now - time < SUSPECT_WINDOW_MS)
+  suspects.push(now)
+  return suspects.length > SUSPECT_MAX
 }
 
 export async function POST(request: Request) {
@@ -62,13 +83,6 @@ export async function POST(request: Request) {
     return json({ok: false, error: 'invalid-request'}, 400)
   }
 
-  // Spam signals: a filled hidden field or an implausibly fast submission.
-  // Respond as if accepted so bots learn nothing, but send no email.
-  const honeypot = typeof raw.website === 'string' && raw.website.trim() !== ''
-  const startedAt = Number(raw.startedAt)
-  const tooFast = !Number.isFinite(startedAt) || now - startedAt < MIN_FILL_MS
-  if (honeypot || tooFast) return json({ok: true, confirmationSent: true})
-
   if (rateLimited(clientKey(request), now)) {
     return json({ok: false, error: 'rate-limited'}, 429)
   }
@@ -82,8 +96,9 @@ export async function POST(request: Request) {
   const fingerprint = createHash('sha256')
     .update(input.email + '\n' + input.message)
     .digest('hex')
-  if (isDuplicate(fingerprint, now)) {
-    return json({ok: true, duplicate: true, confirmationSent: true})
+  const duplicate = findDuplicate(fingerprint, now)
+  if (duplicate) {
+    return json({ok: true, duplicate: true, confirmationSent: duplicate.confirmed})
   }
 
   const recipient = inquiryRecipient()
@@ -91,8 +106,17 @@ export async function POST(request: Request) {
     return json({ok: false, error: 'not-configured'}, 503)
   }
 
+  // A suspicious message is marked and delivered, never dropped: a returning
+  // customer with autofill can look like a bot. If there are too many, the
+  // visitor sees an error with other ways to reach us instead of a false success.
+  const suspect = suspicion(raw)
+  if (suspect && tooManySuspects(now)) {
+    console.warn('[contact] Suspicious message not delivered, hourly limit reached')
+    return json({ok: false, error: 'send-failed'}, 503)
+  }
+
   // 1. Notify the business. Without this, nothing is confirmed to the visitor.
-  const notification = inquiryNotification(input, submittedAt(new Date(now)))
+  const notification = inquiryNotification(input, submittedAt(new Date(now)), suspect)
   const notified = await sendMail({
     to: recipient,
     replyTo: input.email,
@@ -102,13 +126,16 @@ export async function POST(request: Request) {
     console.error('[contact] Inquiry notification failed:', notified.reason)
     return json({ok: false, error: 'send-failed'}, 502)
   }
-  recent.set(fingerprint, now)
+  recent.set(fingerprint, {time: now, confirmed: false})
 
   // 2. Confirm to the visitor only after the inquiry was accepted for delivery.
+  // Never for suspicious messages: a bot may have typed a stranger's address.
+  if (suspect) return json({ok: true, confirmationSent: false})
   const confirmation = await sendMail({to: input.email, ...customerConfirmation(input)})
   if (!confirmation.ok) {
     console.error('[contact] Confirmation email failed:', confirmation.reason)
   }
+  recent.set(fingerprint, {time: now, confirmed: confirmation.ok})
 
   return json({ok: true, confirmationSent: confirmation.ok})
 }

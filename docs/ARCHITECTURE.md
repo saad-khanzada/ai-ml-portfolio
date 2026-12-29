@@ -70,7 +70,7 @@ Article data is fetched with the `articles` cache tag. A signed Sanity webhook
 Insights, article, homepage and sitemap paths immediately; the 60-second
 revalidation remains the fallback. Draft Mode is enabled only through the
 Presentation tool's signed secret (`/api/draft-mode/enable`, server-only
-`SANITY_API_READ_TOKEN`); while it is on, article reads use the drafts
+`SERVICES_SANITY_READ_TOKEN`); while it is on, article reads use the drafts
 perspective without caching and a banner offers Exit preview. Other content
 always reads published data.
 

@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState, type FormEvent} from 'react'
 import {
   CONTACT_LIMITS,
+  TRAP_FIELD,
   normalizeContactInput,
   validateContactInput,
   type ContactErrors,
@@ -31,7 +32,7 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
   const statusRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    startedAt.current = Date.now()
+    startedAt.current = performance.now()
   }, [])
 
   function directContact() {
@@ -64,7 +65,12 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({...input, website: data.website ?? '', startedAt: startedAt.current}),
+        // Elapsed time measured in the browser, so a wrong computer clock does not matter.
+        body: JSON.stringify({
+          ...input,
+          [TRAP_FIELD]: data[TRAP_FIELD] ?? '',
+          openForMs: Math.round(performance.now() - startedAt.current),
+        }),
       })
       const result = await response.json().catch(() => ({})) as {
         ok?: boolean
@@ -111,7 +117,7 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
         <p>
           {status.confirmationSent
             ? <>We&apos;ve sent a confirmation to <strong>{status.email}</strong>. We will reply as soon as possible.</>
-            : <>We&apos;ve received your inquiry and will reply to <strong>{status.email}</strong>. The confirmation email could not be sent, so please check that address is correct.</>}
+            : <>We&apos;ve received your inquiry and will reply to <strong>{status.email}</strong>. We have not sent a confirmation email this time, so please check that this address is correct.</>}
         </p>
         <button type="button" className="site-button site-button-secondary" onClick={() => setStatus({state: 'idle'})}>
           Send another message
@@ -169,8 +175,8 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
 
       {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
       <div className={styles.honeypot} aria-hidden="true">
-        <label htmlFor="contact-website">Website</label>
-        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="contact-check">Leave this field empty</label>
+        <input id="contact-check" name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <button type="submit" className={'site-button site-button-primary ' + styles.submit} disabled={submitting}>

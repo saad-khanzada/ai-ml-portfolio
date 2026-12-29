@@ -15,7 +15,7 @@ const profileActions = new Set(['publish', 'discardChanges', 'restore'])
 
 export default defineConfig({
   name: 'default',
-  title: 'AI ML Portfolio',
+  title: 'Services Website',
   basePath: '/studio',
   projectId,
   dataset,

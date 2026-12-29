@@ -11,8 +11,8 @@ Copy `.env.example` to `.env.local` only if the local file does not already exis
 
 | Public variable | Accepted configuration |
 | --- | --- |
-| NEXT_PUBLIC_SANITY_PROJECT_ID | smoxl14u |
-| NEXT_PUBLIC_SANITY_DATASET | production |
+| NEXT_PUBLIC_SERVICES_SANITY_PROJECT_ID | optional; default `u5jaooze` in `sanity/env.ts` |
+| NEXT_PUBLIC_SERVICES_SANITY_DATASET | optional; default `production` |
 | NEXT_PUBLIC_SANITY_API_VERSION | 2026-09-09 |
 
 These values are public configuration. The dataset is public; no private API

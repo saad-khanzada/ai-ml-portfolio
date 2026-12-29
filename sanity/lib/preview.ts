@@ -5,12 +5,12 @@ import {client} from './client'
 import {CmsFetchError, fetchPublishedQuery} from './fetch'
 
 /** Viewer token used only on the server for draft previews. Never expose it. */
-const readToken = process.env.SANITY_API_READ_TOKEN?.trim() || undefined
+const readToken = process.env.SERVICES_SANITY_READ_TOKEN?.trim() || undefined
 
 export const ARTICLES_TAG = 'articles'
 
 export function previewClient() {
-  if (!readToken) throw new Error('SANITY_API_READ_TOKEN is not configured.')
+  if (!readToken) throw new Error('SERVICES_SANITY_READ_TOKEN is not configured.')
   return client.withConfig({
     token: readToken,
     perspective: 'drafts',
