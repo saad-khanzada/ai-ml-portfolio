@@ -48,6 +48,12 @@ one branch, then copy that single commit to the other with
 - Both branches read the **same** Sanity project (`smoxl14u`) and dataset
   (`production`). Editing Site Settings, projects, articles or categories in
   either Studio changes **both** websites.
+- A **separate** Sanity project for the services website now exists:
+  `u5jaooze`, dataset `production` (created December 2026 as a full copy of
+  `smoxl14u`). No branch or deployment uses it yet. The agency versions of the
+  articles are saved there as unpublished drafts, so they do not affect the
+  personal site. Keep the personal articles in `smoxl14u` and the agency
+  articles in `u5jaooze`. See [Article standards](ARTICLE_STANDARDS.md).
 - Site Settings (`site-profile`) currently holds the **personal** wording.
 - The five `service` documents still exist. The personal Studio hides them
   (`sanity/structure.ts`); the V2 branch shows them.
@@ -111,9 +117,10 @@ commercial use. Nothing here affects the personal site if you follow the order.
    use and runs Next.js with server routes (for example Vercel Pro, or a
    Node.js host). Create a **new** hosting project for `rebuild/v2`; do not
    reuse the personal Vercel project.
-2. **Separate content.** Create a new Sanity project or a new dataset for V2,
-   then copy the content into it (`sanity dataset export` / `import`). From
-   then on, edits to one site cannot change the other.
+2. **Separate content.** Done: use Sanity project `u5jaooze` (see above). It
+   was copied in December 2026, so later edits in `smoxl14u` are not in it.
+   Many articles contain full links to `https://saadkabeer.online/...`; change
+   them to the new domain before launch.
 3. **Restore the V2 Site Settings wording** in the new dataset:
    - Hero label: `Business Automation`
    - Hero headline: `Inquiries, automated.`
