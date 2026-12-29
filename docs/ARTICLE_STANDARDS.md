@@ -1,40 +1,73 @@
 # Article standards
 
-How to write, improve and review articles for the AI automation services
-website. The rules apply to every article and draft, new or existing, and to
-anyone who works on them, including AI assistants.
+How to write, improve and review articles in this repository. The rules apply
+to every article and draft, new or existing, and to anyone who works on them,
+including AI assistants.
 
-## Which website and which project
+Two different websites use this file. **Quality, technical accuracy, SEO and
+review rules are shared. Identity is not:** each website keeps its own
+audience, tone, positioning and business purpose.
 
-| Website | Sanity project | Voice |
+## Which website is it?
+
+Decide this before writing a word, and check the project ID before every write.
+
+| | Personal portfolio | Commercial services website |
 | --- | --- | --- |
-| AI automation services website | `u5jaooze`, dataset `production` | Agency: "we", "our", "us" |
-| Personal portfolio (saadkabeer.online) | `smoxl14u`, dataset `production` | Personal and non-commercial |
+| Branch | `personal/v3` (live from `main`) | `rebuild/v2` |
+| Sanity project | `smoxl14u`, dataset `production` | `u5jaooze`, dataset `production` |
+| Who is speaking | One person, Saad Kabeer | An AI automation agency |
+| Voice | "I", "my" | "we", "our", "us" |
+| Audience | People who want to learn from real projects | Businesses that want a process to work reliably |
+| Purpose | Share projects, experiments and lessons | Show expertise and earn trust as a service provider |
+| Commercial content | None: no services, prices or offers | Allowed on service pages; articles still teach first |
 
-Check the project ID before every write. Agency wording does not belong on the
-personal site, which must stay non-commercial. Its technical and quality rules
-are the same.
+Rules for keeping them apart:
 
-## Voice and positioning
+- Do not make the portfolio sound like an agency.
+- Do not force personal portfolio language into the commercial website.
+- New articles are planned for one website at a time, and the two will differ.
+  Do not copy an article from one website to the other unchanged. If a topic
+  is useful on both, write it for that website's reader, with its own voice,
+  angle, title and opening. Near-identical articles also compete with each
+  other in search.
+- A technical correction may be needed on both websites. Make the same
+  correction in each one's own words.
+- Do not change existing content or branding only to make the websites match.
 
-- Write as a professional AI automation agency that has done this work and
-  explains it openly.
+## Voice: personal portfolio
+
+- Write in the first person about what was built, tested and learned: "I
+  tested this with ten invented leads".
+- Be open about limits, mistakes and unfinished work.
+- Use "we" only for a real group, never to suggest a team or a company.
+- Keep it educational and non-commercial. The site runs on a hosting plan for
+  non-commercial use.
+
+## Voice: commercial services website
+
+- Write as a professional agency that has done this work and explains it
+  openly.
 - Prefer "we", "our" and "us" where a person would say it. Many sentences need
   neither "I" nor "we": address the reader or state the fact.
 - Replacing "I" with "we" is not an improvement. "I would start with five
   percent" becomes "Five percent is a good start", not "We would start with
   five percent".
-- Keep the first person where somebody else is speaking: a customer's message,
-  a reader's question, a quote, a prompt, a form or an interface label.
-- Teach first. A reader who never contacts us should still be able to use the
-  article. No sales pitch, and no "contact us" in the middle of an explanation.
 - Where our interest affects the advice, say so. An article about project
   prices, for example, should state that we sell such projects.
+- Do not invent a team, clients or company history.
+
+## Voice: both websites
+
+- Keep the first person where somebody else is speaking: a customer's message,
+  a reader's question, a quote, a prompt, a form or an interface label.
+- Teach first. A reader who never makes contact should still be able to use the
+  article. No sales pitch, and no "contact us" in the middle of an explanation.
 
 ## Language
 
-- Clear, natural and professional English for a business reader. Prefer short
-  sentences and everyday words, and explain a technical term when it first
+- Clear, natural and professional English, written for that website's reader.
+  Prefer short sentences and everyday words, and explain a technical term when it first
   appears.
 - Start with the reader's problem and give the short answer early.
 - Vary the rhythm. Read the text aloud and rewrite what nobody would say.
@@ -47,8 +80,8 @@ are the same.
 ## Honesty
 
 - Never invent clients, results, numbers, tests, features or experience.
-  Describe demonstration projects as our own projects or demos, and name their
-  known limits.
+  Describe demonstration projects as what they are, and name their known
+  limits.
 - No exaggerated claims such as "guaranteed", "fully automatic" or "never
   fails".
 - Say what the method cannot do, what it costs, and when it is not worth it.
@@ -57,6 +90,16 @@ are the same.
   or say so.
 - Legal, tax and medical topics: describe the rule, name the source, and send
   the reader to a professional for a decision.
+
+## SEO
+
+- One clear search intent for each article. The title, opening and headings
+  answer the question that the reader typed.
+- SEO title up to 60 characters, meta description up to 160, excerpt up to 300.
+  They promise only what the article delivers.
+- Use the words that readers use. No keyword stuffing.
+- Link to related articles on the **same** website, and to primary sources.
+- Describe images with alternative text.
 
 ## Preserve what works
 
@@ -119,7 +162,8 @@ section only when the topic needs it.
 - [ ] Code tested, or clearly marked as an example
 - [ ] Sources open and support the statement; prices, limits, model names and
       laws checked again on the day of publication
-- [ ] Voice, language and honesty rules followed
+- [ ] Right website and Sanity project, and that website's own voice
+- [ ] Language and honesty rules followed
 - [ ] Links work, and linked articles are already published
 - [ ] Images have alternative text
 - [ ] SEO title up to 60 characters, meta description up to 160, excerpt up to
