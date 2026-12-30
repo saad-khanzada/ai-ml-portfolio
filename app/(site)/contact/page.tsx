@@ -10,7 +10,7 @@ import {CmsUnavailable} from '@/components/info/CmsUnavailable'
 import {ContactForm} from '@/components/contact/ContactForm'
 import {CopyEmailButton} from '@/components/contact/CopyEmailButton'
 import {emailHref, formatPhone, safeHttpsUrl, whatsappHref} from '@/lib/contact'
-import {FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon} from '@/components/icons/BrandIcons'
+import {FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon} from '@/components/icons/BrandIcons'
 import styles from './Contact.module.css'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,10 +54,14 @@ export default async function ContactPage() {
   const phoneDigits = profile?.whatsappNumber?.replace(/[^\d+]/g, '')
   const telHref = phone && phoneDigits ? 'tel:' + phoneDigits : null
 
+  // The switch in Site Settings hides the link without deleting the address.
+  const tiktok = profile?.showTiktok === false ? null : safeHttpsUrl(profile?.tiktokUrl)
+
   const socials = [
     {key: 'facebook', label: 'Facebook', href: safeHttpsUrl(profile?.facebookUrl), icon: <FacebookIcon />},
     {key: 'instagram', label: 'Instagram', href: safeHttpsUrl(profile?.instagramUrl), icon: <InstagramIcon />},
     {key: 'linkedin', label: 'LinkedIn', href: safeContentUrl(profile?.linkedinUrl), icon: <LinkedInIcon />},
+    {key: 'tiktok', label: 'TikTok', href: tiktok, icon: <TikTokIcon />},
   ].filter((social) => social.href)
 
   return (

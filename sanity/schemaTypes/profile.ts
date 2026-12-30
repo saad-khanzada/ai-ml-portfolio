@@ -244,6 +244,22 @@ export const profile = defineType({
       validation: (Rule) => Rule.uri({scheme: ['https'], allowRelative: false}),
     }),
     defineField({
+      name: 'tiktokUrl',
+      title: 'TikTok URL',
+      type: 'url',
+      group: 'contact',
+      description: 'Optional. Shown on the Contact page when filled in and switched on below.',
+      validation: (Rule) => Rule.uri({scheme: ['https'], allowRelative: false}),
+    }),
+    defineField({
+      name: 'showTiktok',
+      title: 'Show TikTok on the website',
+      type: 'boolean',
+      group: 'contact',
+      description: 'Switch off to hide the TikTok link. The address above is kept.',
+      initialValue: true,
+    }),
+    defineField({
       name: 'contactAddress',
       title: 'Location shown on Contact',
       type: 'string',
