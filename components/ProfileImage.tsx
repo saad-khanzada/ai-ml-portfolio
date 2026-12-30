@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type {ContentImage} from '@/types/sanity.generated'
+import {sharpSizes} from '@/lib/imageSizes'
 import {getImageUrl} from '@/sanity/lib/image'
 import styles from './ProfileImage.module.css'
 
@@ -30,7 +31,8 @@ export function ProfileImage({
       alt={alt}
       width={960}
       height={1200}
-      sizes={sizes}
+      sizes={sharpSizes(sizes)}
+      quality={85}
       preload={preload}
     />
   )

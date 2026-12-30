@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type {ContentImage} from '@/types/sanity.generated'
+import {sharpSizes} from '@/lib/imageSizes'
 import {getCroppedDimensions, getImageUrl} from '@/sanity/lib/image'
 import styles from './CardImage.module.css'
 
@@ -20,7 +21,7 @@ export function CardImage({image, sizes, chip, preload = false}: CardImageProps)
   const dimensions = getCroppedDimensions(image)
   if (!alt || !dimensions) return null
 
-  const src = getImageUrl(image, {width: Math.min(dimensions.width, 2000)})
+  const src = getImageUrl(image, {width: Math.min(dimensions.width, 2400)})
   if (!src) return null
 
   const ratio = dimensions.width / dimensions.height
@@ -36,8 +37,8 @@ export function CardImage({image, sizes, chip, preload = false}: CardImageProps)
         alt={alt}
         width={dimensions.width}
         height={dimensions.height}
-        sizes={sizes}
-        quality={75}
+        sizes={sharpSizes(sizes)}
+        quality={85}
         preload={preload}
       />
       {chip?.trim() && <span className={styles.chip}>{chip.trim()}</span>}

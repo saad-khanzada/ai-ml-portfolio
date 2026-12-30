@@ -106,7 +106,7 @@ export function ArticleBody({
     },
     types: {
       contentImage: ({value: image}: {value: ImageValue}) => (
-        <ContentImage image={image} variant="projectScreenshot" />
+        <ContentImage image={image} variant="projectScreenshot" columnWidth={704} />
       ),
       codeBlock: ({value: code}: {value: CodeValue}) => <CodeBlock value={code} />,
       table: ({value: table}: {value: TableValue}) => <Table value={table} />,

@@ -122,3 +122,13 @@ components and server-only imports out of client bundles. Reuse UI primitives.
 Resource URL validation rejects unsupported protocols and embedded credentials;
 rich-text links additionally allow mailto. Preserve that boundary.
 Generate schema/types with the commands in Operations; never hand-edit them.
+
+## Image sharpness
+
+Pictures come from Sanity's CDN through `sanity/lib/imageLoader.ts`. Browsers soften
+small text when a picture is only slightly larger than its place, or more than twice
+as large. `lib/imageSizes.ts` therefore asks for about 1.6 times the displayed width
+on ordinary screens; phones and Retina screens already ask for more. Wrap every
+`sizes` value of a Sanity image in `sharpSizes()`. Covers narrower than 1200 px are
+shown at their own size instead of being stretched. Upload screenshots at least
+1600 px wide.

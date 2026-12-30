@@ -4,6 +4,7 @@ import type {ReactNode} from 'react'
 import {getPageMetadata} from '@/lib/metadata'
 import {getProfile} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
+import {sharpSizes} from '@/lib/imageSizes'
 import {getImageUrl} from '@/sanity/lib/image'
 import {safeContentUrl} from '@/components/content/RichText'
 import {CmsUnavailable} from '@/components/info/CmsUnavailable'
@@ -70,8 +71,8 @@ export default async function ContactPage() {
         <div className={styles.media}>
           <div className={styles.imageFrame}>
             {cmsImage && imageAlt ? (
-              <Image src={cmsImage} alt={imageAlt} width={1200} height={1500} quality={80}
-                sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 24rem, calc(100vw - 2.5rem)" preload />
+              <Image src={cmsImage} alt={imageAlt} width={1200} height={1500} quality={85}
+                sizes={sharpSizes('(min-width: 64rem) 30rem, (min-width: 40rem) 24rem, calc(100vw - 2.5rem)')} preload />
             ) : (
               <Image src={PLACEHOLDER_IMAGE} alt="" width={1200} height={1500}
                 sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 24rem, calc(100vw - 2.5rem)" />

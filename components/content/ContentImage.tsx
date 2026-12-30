@@ -1,8 +1,12 @@
 import Image from 'next/image'
 import type {CSSProperties} from 'react'
 import type {ContentImage as ImageValue} from '@/types/sanity.generated'
+import {sharpSizes} from '@/lib/imageSizes'
 import {getImageUrl, urlFor} from '@/sanity/lib/image'
 import styles from './Content.module.css'
+
+/** Covers narrower than this are not stretched to the full column. */
+const SMALL_IMAGE = 1200
 
 export function imagePresentation(image: ImageValue | null | undefined, includeFullSizeUrl = false) {
   const alt = image?.alt?.trim()
@@ -49,21 +53,26 @@ export function ContentImage({
   preload = false,
   variant = 'natural',
   sizes,
+  columnWidth = 896,
 }: {
   image: ImageValue | null | undefined
   preload?: boolean
   /** Overrides the default responsive sizes, e.g. for a narrower column. */
   sizes?: string
+  /** Width in pixels of the text column that a screenshot is shown in. */
+  columnWidth?: number
   variant?: 'natural' | 'cover' | 'projectScreenshot'
 }) {
   const screenshot = variant === 'projectScreenshot'
   const natural = imagePresentation(image, screenshot)
   if (!natural) return null
 
-  const coverUrl = variant === 'cover'
+  // A small upload is shown at its own size; stretching it would make it blurry.
+  const cover = variant === 'cover' && natural.width >= SMALL_IMAGE
+  const coverUrl = cover
     ? getImageUrl(image, {width: 1920, height: 1080})
     : null
-  if (variant === 'cover' && !coverUrl) return null
+  if (cover && !coverUrl) return null
 
   const presentation = coverUrl
     ? {...natural, url: coverUrl, width: 1920, height: 1080}
@@ -92,12 +101,14 @@ export function ContentImage({
     '--screenshot-native-width': presentation.width + 'px',
     '--screenshot-preset-width': presetWidth + 'rem',
     '--screenshot-mobile-width': (26 * ratio) + 'rem',
-    '--screenshot-desktop-width': (32 * ratio) + 'rem',
-  } as CSSProperties : undefined
+    '--screenshot-desktop-width': (38 * ratio) + 'rem',
+  } as CSSProperties : variant === 'cover' && !cover
+    ? {maxWidth: natural.width + 'px', marginInline: 'auto'}
+    : undefined
 
   const caption = image?.caption?.trim()
   const desktopWidth = Math.ceil(Math.min(
-    presentation.width, presetWidth * 16, 512 * ratio,
+    presentation.width, presetWidth * 16, 608 * ratio, columnWidth,
   ))
 
   return (
@@ -114,12 +125,12 @@ export function ContentImage({
         alt={presentation.alt}
         width={presentation.width}
         height={presentation.height}
-        sizes={sizes ?? (screenshot
+        sizes={sharpSizes(sizes ?? (screenshot
           ? '(min-width: 1024px) ' + desktopWidth + 'px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2.5rem)'
-          : '(min-width: 960px) 896px, 100vw')}
+          : '(min-width: 960px) 896px, 100vw'))}
         preload={preload}
         // Screenshots and diagrams keep a little more detail for legible text.
-        quality={screenshot ? 80 : 75}
+        quality={screenshot ? 90 : 85}
         className={styles.image}
       />
       {(caption || screenshot) && (

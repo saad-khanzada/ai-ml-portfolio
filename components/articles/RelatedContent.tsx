@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type {ContentImage} from '@/types/sanity.generated'
+import {sharpSizes} from '@/lib/imageSizes'
 import {getImageUrl} from '@/sanity/lib/image'
 import styles from './RelatedContent.module.css'
 
@@ -29,14 +30,14 @@ export function RelatedContent({kind, items}: {kind: 'project' | 'article'; item
       <h2 id={headingId} className={styles.heading}>{rows.length === 1 ? text.single : text.plural}</h2>
       <ul className={styles.list}>
         {rows.map((item) => {
-          // Square crop at 2x of the largest displayed size (80px).
+          // Square crop; the loader picks the size that the screen needs.
           const thumb = getImageUrl(item.coverImage, {width: 160, height: 160})
           const description = item.description?.trim()
           return (
             <li key={item._id} className={styles.item}>
               <div className={styles.thumb}>
                 {thumb && (
-                  <Image src={thumb} alt="" width={80} height={80} sizes="(min-width: 40rem) 80px, 64px" quality={75} />
+                  <Image src={thumb} alt="" width={80} height={80} sizes={sharpSizes('(min-width: 40rem) 80px, 64px')} quality={85} />
                 )}
               </div>
               <div className={styles.body}>
