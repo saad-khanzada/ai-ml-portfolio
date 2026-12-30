@@ -44,7 +44,8 @@ export function ProjectCard({
       label={project.primaryCategory?.title}
       description={project.summary}
       tags={technologies}
-      linkText="View project"
+      linkText={project.hasVideo ? 'Watch the demo' : 'View project'}
+      video={project.hasVideo}
       headingLevel={headingLevel}
     />
   )

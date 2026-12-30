@@ -70,6 +70,7 @@ export const PROFILE_QUERY = defineQuery(`
     whatsappNumber,
     whatsappMessage,
     bookingUrl,
+    bookingDetails,
     contactAddress,
     contactImage,
     facebookUrl,
@@ -90,6 +91,7 @@ export const PROJECTS_QUERY = defineQuery(`
     projectDate,
     "featured": coalesce(featured, false),
     projectType,
+    "hasVideo": defined(videoUrl),
     tags,
     primaryCategory-> {
       _id,
@@ -310,6 +312,7 @@ export const SERVICES_QUERY = defineQuery(`
       projectDate,
       "featured": coalesce(featured, false),
       projectType,
+      "hasVideo": defined(videoUrl),
       tags,
       primaryCategory-> {
         _id,

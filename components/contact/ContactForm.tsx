@@ -154,6 +154,7 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
 
   return (
     <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate aria-busy={submitting}>
+      <div className={styles.pair}>
       <div className={styles.field}>
         <label htmlFor="contact-name">Your name <span className={styles.required} aria-hidden="true">*</span></label>
         <input {...fieldProps('name')} type="text" autoComplete="name" required maxLength={CONTACT_LIMITS.name.max} placeholder="Name" />
@@ -167,17 +168,18 @@ export function ContactForm({fallbackEmail, whatsappHref}: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="contact-phone">Phone number <span className={styles.optional}>(optional)</span></label>
+        <label htmlFor="contact-phone">Phone <span className={styles.optional}>(optional)</span></label>
         <input {...fieldProps('phone')} type="tel" autoComplete="tel" inputMode="tel" maxLength={CONTACT_LIMITS.phone.max} placeholder="+92 300 1234567" />
         {errorText('phone')}
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="contact-topic">What is it about? <span className={styles.optional}>(optional)</span></label>
+        <label htmlFor="contact-topic">What is it about?</label>
         <select id="contact-topic" name="inquiryType" ref={topicRef} defaultValue="">
-          <option value="">Please choose</option>
+          <option value="">Choose (optional)</option>
           {INQUIRY_TOPICS.map((item) => <option key={item.value}>{item.label}</option>)}
         </select>
+      </div>
       </div>
 
       <div className={styles.field}>

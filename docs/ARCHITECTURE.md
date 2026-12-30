@@ -132,3 +132,28 @@ on ordinary screens; phones and Retina screens already ask for more. Wrap every
 `sizes` value of a Sanity image in `sharpSizes()`. Covers narrower than 1200 px are
 shown at their own size instead of being stretched. Upload screenshots at least
 1600 px wide.
+
+## Booking call
+
+"Booking page URL" and "Booking details" in Site Settings (`profile.bookingUrl`,
+`profile.bookingDetails`) are the only source; the code holds no address.
+`lib/booking.ts` returns null for an empty or unsafe address. Then every booking
+button is hidden and the header button leads to Contact. The link opens the hosted
+page (Cal.com) in a new tab: no embed, no script, no extra request.
+
+## Videos and live demos on project pages
+
+- `project.videoUrl`: a YouTube link becomes `components/media/VideoPlayer.tsx`. The
+  page loads one picture. The player (youtube-nocookie.com) loads after a click, and
+  leaving the page removes it. Other video links open on their own site.
+- `project.liveDemoUrl`: the button "Try the live demo", opened in a new tab.
+- Host chatbot, voice or HTML demos at their own address, for example a second free
+  Cloudflare Pages project. Never store HTML in Sanity to run it inside this website:
+  the demo could read or change the page, and a broken demo would break the site.
+
+## Cost calculator
+
+`lib/calculator.ts` holds the method, shared with the article "Is This Automation
+Worth It?". The component asks four questions; the other five numbers are assumptions
+that are shown in one sentence and can be changed. The careful second calculation is
+always shown, and the set-up cost is marked as an example, not as our price.

@@ -253,62 +253,6 @@
 }
 
 /* Video */
-.videoFrame {
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--site-border);
-  border-radius: 0.75rem;
-  background: var(--site-background-warm);
-}
-
-.videoFrame iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* Click-to-load poster: no YouTube scripts until the reader presses play. */
-.videoPoster {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #111;
-}
-
-.videoPoster img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.playButton {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 2.75rem;
-  border-radius: 0.75rem;
-  background: rgba(22, 24, 29, 0.82);
-  color: #fff;
-  transform: translate(-50%, -50%);
-  transition: background-color 150ms ease;
-}
-
-@media (hover: hover) {
-  .videoPoster:hover .playButton {
-    background: #ff0033;
-  }
-}
-
-.videoPoster:focus-visible .playButton {
-  background: #ff0033;
-}
-
 /* Separator */
 .divider {
   height: 1px;

@@ -14,7 +14,8 @@ import {
   ServicesOverview,
 } from '@/components/home/HomeSections'
 import {CmsFetchError} from '@/sanity/lib/fetch'
-import {safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {getBooking} from '@/lib/booking'
+import {whatsappHref} from '@/lib/contact'
 import {navigationItems} from '@/lib/navigation'
 import {StructuredData} from '@/components/StructuredData'
 
@@ -62,7 +63,7 @@ export default async function Home() {
   )
   const links = {
     whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
-    booking: safeHttpsUrl(profile?.bookingUrl),
+    booking: getBooking(profile)?.href ?? null,
   }
 
   return (

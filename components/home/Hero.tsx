@@ -1,4 +1,6 @@
 import type {PROFILE_QUERY_RESULT} from '@/types/sanity.generated'
+import {BookingLink} from '@/components/booking/BookingLink'
+import {BOOKING_LABEL, getBooking} from '@/lib/booking'
 import {ButtonLink} from '@/components/ui/Button'
 import {AutomationEcosystem} from '@/components/home/AutomationEcosystem'
 import styles from './Hero.module.css'
@@ -19,6 +21,7 @@ export function Hero({profile}: {profile: PROFILE_QUERY_RESULT}) {
   const label = profile?.heroLabel?.trim() || DEFAULT_LABEL
   const headline = profile?.heroHeadline?.trim() || DEFAULT_HEADLINE
   const subheadline = profile?.heroSubheadline?.trim() || DEFAULT_SUBHEADLINE
+  const booking = getBooking(profile)
   const [lead, accent] = splitHeadline(headline)
 
   return (
@@ -34,9 +37,13 @@ export function Hero({profile}: {profile: PROFILE_QUERY_RESULT}) {
         </h1>
         <p className={styles.subheadline}>{subheadline}</p>
         <div className={styles.actions}>
-          <ButtonLink href="/contact">
-            Talk to us about your leads <span aria-hidden="true">{'→'}</span>
-          </ButtonLink>
+          {booking ? (
+            <BookingLink href={booking.href}>{BOOKING_LABEL}</BookingLink>
+          ) : (
+            <ButtonLink href="/contact">
+              Talk to us about your leads <span aria-hidden="true">{'→'}</span>
+            </ButtonLink>
+          )}
           <ButtonLink href="/projects" variant="secondary">See our work</ButtonLink>
         </div>
       </div>

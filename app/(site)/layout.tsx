@@ -5,6 +5,7 @@ import {categoryHref, usedCategories} from '@/components/articles/ArticleIndex'
 import {serviceDetail, serviceHref} from '@/lib/serviceDetails'
 import {getArticleCategories, getArticles, getProfile, getServices} from '@/sanity/lib/content'
 import {CmsFetchError} from '@/sanity/lib/fetch'
+import {getBooking} from '@/lib/booking'
 import {whatsappHref} from '@/lib/contact'
 import {isPreviewEnabled} from '@/sanity/lib/preview'
 import {PreviewBanner} from '@/components/preview/PreviewBanner'
@@ -56,7 +57,7 @@ export default async function SiteLayout({
       <a className="site-skip-link" href="#main-content">
         Skip to content
       </a>
-      <Navbar name={name} resumeUrl={resumeUrl} />
+      <Navbar name={name} resumeUrl={resumeUrl} bookingHref={getBooking(profile)?.href} />
       <div className="site-content">{children}</div>
       <Footer
         name={name}

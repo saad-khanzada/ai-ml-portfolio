@@ -72,7 +72,7 @@ export default async function PrivacyPolicyPage() {
               <strong>Google (Gmail)</strong> delivers the contact form emails described above.
             </li>
             <li>
-              <strong>YouTube (Google):</strong> articles that include a video show a thumbnail image loaded from
+              <strong>YouTube (Google):</strong> pages that include a video show a thumbnail image loaded from
               YouTube. The video player itself, in YouTube&apos;s privacy-enhanced mode, loads only after you choose
               to play the video.
             </li>

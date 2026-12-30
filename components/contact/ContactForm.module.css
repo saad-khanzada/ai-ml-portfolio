@@ -1,6 +1,11 @@
 .form {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.125rem;
+}
+
+.pair {
+  display: grid;
+  gap: 1.125rem 1rem;
 }
 
 .field {
@@ -29,8 +34,8 @@
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 3.25rem;
-  padding: 0.875rem 1rem;
+  min-height: 3rem;
+  padding: 0.75rem 0.875rem;
   border: 1px solid var(--site-border-strong);
   border-radius: 0.75rem;
   background: var(--site-surface);
@@ -146,3 +151,9 @@
   color: #ffffff;
 }
 
+@media (min-width: 30rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

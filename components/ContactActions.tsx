@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import {BookingLink} from '@/components/booking/BookingLink'
+import {BOOKING_LABEL} from '@/lib/booking'
 import styles from './ContactActions.module.css'
 
 export type ContactLinks = {
@@ -7,8 +9,8 @@ export type ContactLinks = {
 }
 
 /**
- * The contact form always works; WhatsApp and booking appear only when their
- * link is valid. Booking stays hidden until a URL is saved in Site Settings.
+ * Two choices at most: the booking call first, writing second. Without a booking
+ * page, the contact form comes first and WhatsApp second.
  */
 export function ContactActions({
   links,
@@ -21,18 +23,17 @@ export function ContactActions({
 }) {
   return (
     <div className={styles.actions} data-tone={tone}>
-      <Link className={'site-button ' + styles.primary} href={formHref}>Send us a message</Link>
-      {links.whatsapp && (
+      {links.booking && (
+        <BookingLink className={'site-button ' + styles.primary} href={links.booking}>{BOOKING_LABEL}</BookingLink>
+      )}
+      <Link className={'site-button ' + (links.booking ? styles.secondary : styles.primary)} href={formHref}>
+        Send us a message
+      </Link>
+      {!links.booking && links.whatsapp && (
         <a className={'site-button ' + styles.secondary} href={links.whatsapp} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon />
           Chat on WhatsApp
           <span className="visually-hidden"> (opens WhatsApp)</span>
-        </a>
-      )}
-      {links.booking && (
-        <a className={'site-button ' + styles.secondary} href={links.booking} target="_blank" rel="noopener noreferrer">
-          Book a Free Discovery Call
-          <span className="visually-hidden"> (opens booking page in a new tab)</span>
         </a>
       )}
     </div>

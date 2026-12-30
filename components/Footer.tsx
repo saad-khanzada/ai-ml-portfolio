@@ -84,7 +84,7 @@ export function Footer({
           </nav>
 
           {hasContactLinks && (
-            <nav aria-labelledby="footer-contact-heading">
+            <nav aria-labelledby="footer-contact-heading" className="site-footer-contact">
               <p id="footer-contact-heading" className="site-footer-heading">Contact</p>
               <ul>
                 {whatsapp && <li><a href={whatsapp}>WhatsApp</a></li>}

@@ -14,9 +14,10 @@ type CardImageProps = {
   sizes: string
   chip?: string | null
   preload?: boolean
+  video?: boolean
 }
 
-export function CardImage({image, sizes, chip, preload = false}: CardImageProps) {
+export function CardImage({image, sizes, chip, preload = false, video = false}: CardImageProps) {
   const alt = image?.alt?.trim()
   const dimensions = getCroppedDimensions(image)
   if (!alt || !dimensions) return null
@@ -41,6 +42,11 @@ export function CardImage({image, sizes, chip, preload = false}: CardImageProps)
         quality={85}
         preload={preload}
       />
+      {video && (
+        <span className={styles.play} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+        </span>
+      )}
       {chip?.trim() && <span className={styles.chip}>{chip.trim()}</span>}
     </div>
   )

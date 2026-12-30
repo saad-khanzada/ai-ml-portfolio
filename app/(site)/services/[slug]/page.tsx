@@ -8,7 +8,8 @@ import {ArticleCard} from '@/components/articles/ArticleCard'
 import {FinalCta} from '@/components/home/HomeSections'
 import {EmptyState} from '@/components/ui/EmptyState'
 import {SectionHeading} from '@/components/ui/SectionHeading'
-import {safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {getBooking} from '@/lib/booking'
+import {whatsappHref} from '@/lib/contact'
 import {getPageMetadata, SITE_ORIGIN} from '@/lib/metadata'
 import {serviceDetail, serviceHref} from '@/lib/serviceDetails'
 import {getArticles, getProfile, getServices} from '@/sanity/lib/content'
@@ -91,7 +92,7 @@ export default async function ServicePage({params}: PageProps) {
   const formHref = '/contact?topic=' + encodeURIComponent(slug)
   const links = {
     whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
-    booking: safeHttpsUrl(profile?.bookingUrl),
+    booking: getBooking(profile)?.href ?? null,
   }
   const name = detail?.shortName ?? service.title
 

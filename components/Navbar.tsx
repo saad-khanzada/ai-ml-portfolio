@@ -3,18 +3,22 @@
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 import {useRef} from 'react'
+import {BookingLink} from '@/components/booking/BookingLink'
+import {BOOKING_LABEL_SHORT} from '@/lib/booking'
 import {contactNavigationItem, navigationItems} from '@/lib/navigation'
 
 type NavbarProps = {
   name: string
   resumeUrl?: string | null
+  /** The header button; without it, the button leads to Contact. */
+  bookingHref?: string | null
 }
 
 function isCurrent(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/')
 }
 
-export function Navbar({name}: NavbarProps) {
+export function Navbar({name, bookingHref}: NavbarProps) {
   const menuRef = useRef<HTMLDetailsElement>(null)
   const pathname = usePathname() ?? '/'
 
@@ -53,18 +57,24 @@ export function Navbar({name}: NavbarProps) {
         </Link>
 
         <nav className="site-desktop-nav" aria-label="Main navigation">
-          <ul>{renderLinks(false)}</ul>
+          <ul>{renderLinks(Boolean(bookingHref))}</ul>
         </nav>
 
         <div className="site-header-actions">
-          <Link
-            href={contactNavigationItem.href}
-            className="site-button site-button-primary site-header-cta"
-            onClick={closeMenu}
-            aria-current={isCurrent(pathname, contactNavigationItem.href) ? 'page' : undefined}
-          >
-            {contactNavigationItem.label}
-          </Link>
+          {bookingHref ? (
+            <BookingLink href={bookingHref} icon={false} className="site-button site-button-primary site-header-cta" onClick={closeMenu}>
+              {BOOKING_LABEL_SHORT}
+            </BookingLink>
+          ) : (
+            <Link
+              href={contactNavigationItem.href}
+              className="site-button site-button-primary site-header-cta"
+              onClick={closeMenu}
+              aria-current={isCurrent(pathname, contactNavigationItem.href) ? 'page' : undefined}
+            >
+              {contactNavigationItem.label}
+            </Link>
+          )}
           <details
             ref={menuRef}
             className="site-mobile-menu"

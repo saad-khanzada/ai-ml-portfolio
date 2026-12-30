@@ -15,6 +15,8 @@ type ContentCardProps = {
   meta?: ReactNode
   tags?: string[]
   linkText?: string
+  /** Marks the picture with a play symbol: the page behind the card has a video. */
+  video?: boolean
   headingLevel?: 'h2' | 'h3' | 'h4'
 }
 
@@ -34,6 +36,7 @@ export function ContentCard({
   meta,
   tags = [],
   linkText,
+  video = false,
   headingLevel: Heading = 'h3',
 }: ContentCardProps) {
   const visibleTags = tags.slice(0, 3)
@@ -41,7 +44,7 @@ export function ContentCard({
 
   return (
     <article className={styles.card + (href ? ' ' + styles.clickable : '')}>
-      <CardImage image={image} sizes={imageSizes} chip={chip} />
+      <CardImage image={image} sizes={imageSizes} chip={chip} video={video} />
       <div className={styles.body}>
         {label?.trim() && <p className={'site-label ' + styles.label}>{label}</p>}
         <Heading className={styles.title}>

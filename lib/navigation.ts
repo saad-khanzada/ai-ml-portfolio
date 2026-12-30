@@ -1,4 +1,5 @@
-// Primary navigation. Contact is rendered separately as the header button.
+// Primary navigation. Contact is the header button, or the last link when the
+// header button is the booking call (see components/Navbar.tsx).
 // Set `available: false` to show an item as unavailable without a broken link.
 export const navigationItems = [
   {label: 'Home', href: '/', available: true},

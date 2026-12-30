@@ -7,7 +7,7 @@ import {ContentImage} from '@/components/content/ContentImage'
 import {safeContentUrl} from '@/components/content/RichText'
 import {codeLanguage, youtubeId, type ArticleHeading} from '@/lib/articles'
 import {CopyCodeButton} from './CopyCodeButton'
-import {YouTubeEmbed} from './YouTubeEmbed'
+import {VideoPlayer} from '@/components/media/VideoPlayer'
 import styles from './ArticleBody.module.css'
 
 type Member = ArticleBodyValue[number]
@@ -77,9 +77,7 @@ function YouTube({value}: {value: YouTubeValue}) {
   const title = value.title?.trim() || 'YouTube video'
   return (
     <figure className={styles.video}>
-      <div className={styles.videoFrame}>
-        <YouTubeEmbed id={id} title={title} />
-      </div>
+      <VideoPlayer id={id} title={title} />
       {value.caption?.trim() && <figcaption>{value.caption.trim()}</figcaption>}
     </figure>
   )

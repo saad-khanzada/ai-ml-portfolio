@@ -1419,6 +1419,16 @@
         },
         "optional": true
       },
+      "bookingDetails": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      },
       "contactImage": {
         "type": "objectAttribute",
         "value": {
@@ -2434,7 +2444,7 @@
         },
         "optional": true
       },
-      "githubUrl": {
+      "videoUrl": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
@@ -2442,6 +2452,13 @@
         "optional": true
       },
       "liveDemoUrl": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "githubUrl": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
@@ -2463,13 +2480,6 @@
         "optional": true
       },
       "datasetUrl": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "string"
-        },
-        "optional": true
-      },
-      "videoUrl": {
         "type": "objectAttribute",
         "value": {
           "type": "string"

@@ -436,6 +436,11 @@ body {
 }
 
 /* Footer */
+/* The Contact page shows the same details just above the footer. */
+.site-shell:has([data-contact-page]) .site-footer-contact {
+  display: none;
+}
+
 .site-shell .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--site-border);

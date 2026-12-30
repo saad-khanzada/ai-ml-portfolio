@@ -1,3 +1,4 @@
+.page { padding-block: clamp(1.25rem, 3vw, 2rem) clamp(4rem, 8vw, 7rem); }
 .article {
   width: 100%;
   max-width: 56rem;
@@ -49,6 +50,8 @@
   line-height: 1.2;
   letter-spacing: -0.022em;
 }
+.ctaActions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.video { margin-bottom: 2rem; }
 .cta p { margin: 0; max-width: 36rem; color: var(--site-text-muted); }
 .header {
   display: grid;

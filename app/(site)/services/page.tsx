@@ -9,7 +9,8 @@ import {serviceHref} from '@/lib/serviceDetails'
 import {EmptyState} from '@/components/ui/EmptyState'
 import {SectionHeading} from '@/components/ui/SectionHeading'
 import {FinalCta} from '@/components/home/HomeSections'
-import {safeHttpsUrl, whatsappHref} from '@/lib/contact'
+import {getBooking} from '@/lib/booking'
+import {whatsappHref} from '@/lib/contact'
 import styles from './Services.module.css'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -103,7 +104,7 @@ export default async function ServicesPage() {
   const additional = services.filter((service) => service.tier === 'additional')
   const links = {
     whatsapp: whatsappHref(profile?.whatsappNumber, profile?.whatsappMessage),
-    booking: safeHttpsUrl(profile?.bookingUrl),
+    booking: getBooking(profile)?.href ?? null,
   }
 
   return (

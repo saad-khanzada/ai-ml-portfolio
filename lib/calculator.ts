@@ -1,5 +1,5 @@
 // Same method as the article "Is This Automation Worth It? Calculate Before You
-// Build". Change both together, so the numbers stay the same.
+// Build". Change the method in both places together.
 
 export type AutomationInput = {
   minutesPerCase: number
@@ -15,19 +15,25 @@ export type AutomationInput = {
 }
 
 export type AutomationResult = {
+  /** Hours of the team per month: today, and afterwards (by hand plus checking). */
   hoursBefore: number
+  hoursAfter: number
   before: number
   after: number
+  /** The parts of `after`. */
+  work: number
+  care: number
+  tools: number
   saving: number
   build: number
   /** Null when the automation costs as much as it saves, or more. */
   months: number | null
 }
 
-/** The example of the article: 60 inquiries, 12 minutes each. */
+/** An invented example: an office that types 150 inquiries a month into its CRM. */
 export const EXAMPLE: AutomationInput = {
   minutesPerCase: 12,
-  casesPerMonth: 60,
+  casesPerMonth: 150,
   hourCost: 30,
   percentAutomated: 70,
   minutesChecking: 2,
@@ -41,14 +47,19 @@ export function calculate(t: AutomationInput): AutomationResult {
   const hoursBefore = (t.minutesPerCase * t.casesPerMonth) / 60
   const before = hoursBefore * t.hourCost
   const automated = t.casesPerMonth * (t.percentAutomated / 100)
-  const byHand = (((t.casesPerMonth - automated) * t.minutesPerCase) / 60) * t.hourCost
-  const checking = ((automated * t.minutesChecking) / 60) * t.hourCost
-  const after = byHand + checking + t.careHoursPerMonth * t.careHourCost + t.toolsPerMonth
+  const hoursAfter = ((t.casesPerMonth - automated) * t.minutesPerCase + automated * t.minutesChecking) / 60
+  const work = hoursAfter * t.hourCost
+  const care = t.careHoursPerMonth * t.careHourCost
+  const after = work + care + t.toolsPerMonth
   const saving = before - after
   return {
     hoursBefore,
+    hoursAfter,
     before,
     after,
+    work,
+    care,
+    tools: t.toolsPerMonth,
     saving,
     build: t.buildCost,
     months: saving > 0 ? Math.ceil(t.buildCost / saving) : null,

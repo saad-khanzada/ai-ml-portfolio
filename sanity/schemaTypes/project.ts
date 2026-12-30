@@ -193,15 +193,24 @@ export const project = defineType({
     defineField({name: 'challenges', title: 'Challenges', type: 'richText'}),
     defineField({name: 'whatILearned', title: 'What I learned', type: 'richText'}),
     ...[
+      {
+        name: 'videoUrl',
+        title: 'Demo video',
+        description: 'Paste a YouTube link. The project page shows a picture with a play button; the video loads only after a click. Other video links open in a new tab.',
+      },
+      {
+        name: 'liveDemoUrl',
+        title: 'Live demo link',
+        description: 'For a chatbot, a voice agent or an interactive HTML demo that runs at its own address. Shown as the button "Try the live demo", which opens in a new tab.',
+      },
       {name: 'githubUrl', title: 'GitHub URL'},
-      {name: 'liveDemoUrl', title: 'Live demo URL'},
       {name: 'huggingFaceUrl', title: 'Hugging Face URL'},
       {name: 'notebookUrl', title: 'Notebook URL'},
       {name: 'datasetUrl', title: 'Dataset URL'},
-      {name: 'videoUrl', title: 'Video / demo URL'},
-    ].map(({name, title}) => defineField({
+    ].map(({name, title, description}: {name: string; title: string; description?: string}) => defineField({
       name,
       title,
+      description,
       type: 'url',
       validation: (Rule) => Rule.uri({
         scheme: ['http', 'https'],
