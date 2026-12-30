@@ -12,7 +12,7 @@ has passed.
 | Website | Branch | Where it runs | Status |
 | --- | --- | --- | --- |
 | Personal portfolio (non-commercial, educational) | Work on `personal/v3`, then merge into `main` | `main` deploys automatically to https://saadkabeer.online (Vercel Hobby) | Live |
-| AI Automation services website (V2) | `rebuild/v2` | Vercel Preview only; intended: Cloudflare Pages at a subdomain | In preparation, not launched |
+| AI Automation services website (V2) | `rebuild/v2` | Cloudflare Pages: https://services.saadkabeer.online | Live since 30 December 2026 |
 
 - `main` and `personal/v3` hold the same website. `main` is what the public sees.
 - `rebuild/v2` is a separate website. **Never merge it into `main` or

@@ -1277,7 +1277,8 @@ Each step is a separate commit with a Vercel Preview deployment.
 
 17. Cloudflare Pages preparation (December 2026): static build with
     `npm run build:cloudflare`, contact form as a Pages Function, own public
-    address in `lib/site.ts`. See `docs/CLOUDFLARE.md`. Not launched.
+    address in `lib/site.ts`. See `docs/CLOUDFLARE.md`. Live since
+    30 December 2026 at https://services.saadkabeer.online.
 
 Content written to Sanity during V2 (owner-supplied values only): WhatsApp
 number and message, contact location, homepage label/headline/supporting text,

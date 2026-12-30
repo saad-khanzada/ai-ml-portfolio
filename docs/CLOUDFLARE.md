@@ -1,10 +1,10 @@
 # Services website on Cloudflare Pages
 
-Status on 29 December 2026: the Pages project `saad-kabeer-services` exists on the
-Free plan and builds `rebuild/v2` after every push. It is reachable only at the test
-address https://saad-kabeer-services.pages.dev, which asks search engines not to
-index it. **Not launched:** no custom domain, no DNS change. Adding the DNS record,
-publishing more articles and launching each need the owner's explicit approval.
+**Live since 30 December 2026** at https://services.saadkabeer.online, on the Pages
+project `saad-kabeer-services` (Free plan). Every push to `rebuild/v2` and every
+published change in Sanity `u5jaooze` updates the live website after the build, so
+test code changes before pushing. The address https://saad-kabeer-services.pages.dev
+shows the same website and asks search engines not to index it.
 
 ## The plan
 
@@ -86,16 +86,17 @@ npx wrangler pages dev out
    `u5jaooze`, and four copies of portfolio articles went back to drafts. The WhatsApp
    cost article (`whatsapp-business-api-cost-per-message-calculate`) stays a draft
    until its prices and rules are checked on Meta's own pages.
-6. Sanity (`u5jaooze`): add the new address to CORS with credentials, so that Studio
-   works there. The webhook "Rebuild services website" exists since 29 December 2026.
+6. Sanity (`u5jaooze`): done. The new address is in CORS with credentials, so that
+   Studio works there. The webhook "Rebuild services website" exists since 29 December 2026.
    It calls the Pages deploy hook "Sanity publish" when a published document is
    created, updated or deleted; drafts do not start a build. Each published change
    uses one of the 500 builds a month. The deploy hook address is a secret.
-7. Add the custom domain in the Pages project first, then the CNAME record
+7. Done on 30 December 2026: add the custom domain in the Pages project first, then the CNAME record
    `services` pointing to `<project>.pages.dev` at the DNS provider. The other order
    gives error 522.
-8. Check the live address, HTTPS, `sitemap.xml`, the contact form and Studio.
-   Add the address to Google Search Console.
+8. Done on 30 December 2026: check the live address, HTTPS, `sitemap.xml` and the
+   contact form. Still open for the owner: sign in to Studio once, and submit the
+   sitemap in Google Search Console.
 
 To go back: remove the CNAME record, or choose an earlier deployment in the Pages
 project ("Rollback"). The portfolio is not affected by either.

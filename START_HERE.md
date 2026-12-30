@@ -1,7 +1,7 @@
 # Website handover — start here
 
 > **Two websites live in this repository.** This branch, `rebuild/v2`, is the
-> parked AI Automation services website (Preview only). `main` (worked on via
+> AI Automation services website (live at services.saadkabeer.online). `main` (worked on via
 > `personal/v3`) is the live personal portfolio at saadkabeer.online. Read
 > [docs/TWO-WEBSITES.md](docs/TWO-WEBSITES.md) first. V2 change log: README
 > "V2 rebrand".
